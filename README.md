@@ -77,3 +77,6 @@ Teste direto seleciona 3D e habilita cinematografia explicitamente. Aguarda prep
 Uploaded CC0 ZIP extracted during assets build (requires unzip). Two independently skinned instances of the actual AnyMove warrior, tinted for teams; Idle, Run, Attack, Hit clips; physical chess pieces hidden during transformation and restored after the sequence. On-foot prototype, no horse or distinct king model. Knight mate only; other mates retain camera finale. GLB loaded on demand. Physical iPhone performance and visual direction pending. No Firebase changes.
 
 0.5.6 correction: CI rendered warriors but missed transient charge state; use capped frame-based cinematic clock and retain ordered evidence only after renderer.render. Assert all six rendered phases, not instantaneous polling. Slow software WebGL may lengthen playback. No asset or Firebase change.
+
+## 0.5.7 — direção cinematográfica
+Close lateral explícito com frustum próprio, transição de escala simultânea peça/personagem e iluminação dinâmica, ataque e reação com duração baseada nos clips originais. Queda separada do golpe. Preserva seis fases verificadas. Não é morph geométrico real; modelo a pé e adversário reutilizado. Homologação visual pendente.
