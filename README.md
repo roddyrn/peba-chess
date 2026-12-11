@@ -122,3 +122,6 @@ The game loads selected original candidate GLBs on demand from the existing repo
 
 ## 0.6.4 — Stockfish 19
 Pinned npm 19.0.2 Lite single-thread WASM, dedicated classic Worker, seven strength/time profiles (not calibrated Elo), 16 MB hash, lazy initialization, UCI game history, stale result cancellation and chess.js legality checks. Engine errors are explicit and retryable; no random fallback. Trainer hint uses same engine. Stockfish GPLv3 notices and corresponding source links are shipped in engine/. Cinematics unchanged.
+
+## 0.6.5 — Consolidated update
+Manual workflow dispatch to avoid repeated CI usage. New rook asset from previous commit. Pawn hides explicitly named pedestal meshes and measures visible bounds; combined geometry requires model-specific repair. Stockfish evaluation uses last completed search (clearly marked if previous position); post-game review analyzes at most 40 individual half-moves sequentially, cancellable. Move quality thresholds are approximate, not full engine classification. Knight choreography unchanged.
