@@ -1,6 +1,6 @@
 import defaults from './firebase-config.js';
 import {initializeApp,getApps,getApp} from 'firebase/app';
-import {getAuth,signInAnonymously} from 'firebase/auth';
+import {getAuth,signInAnonymously,setPersistence,browserLocalPersistence} from 'firebase/auth';
 import {getDatabase,ref,get,set,onValue,onDisconnect,serverTimestamp,push,remove,query,orderByChild,startAt,limitToLast} from 'firebase/database';
 const config={...defaults,...Object.fromEntries(Object.entries({apiKey:import.meta.env.VITE_FIREBASE_API_KEY,authDomain:import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,databaseURL:import.meta.env.VITE_FIREBASE_DATABASE_URL,projectId:import.meta.env.VITE_FIREBASE_PROJECT_ID,appId:import.meta.env.VITE_FIREBASE_APP_ID}).filter(([,v])=>v))};
 export const configured=Object.values(config).every(Boolean);
@@ -9,11 +9,15 @@ export function connect(){if(!pending)pending=init().catch(e=>{pending=null;thro
 async function init(){
  if(!configured)throw Error('Firebase não configurado.');
  const app=getApps().length?getApp():initializeApp(config),auth=getAuth(app);
- await auth.authStateReady();
+ await auth.authStateReady();try{await setPersistence(auth,browserLocalPersistence);}catch(e){console.warn('Persistent authentication unavailable',e);}
  const user=auth.currentUser||(await signInAnonymously(auth)).user,db=getDatabase(app);
  const rr=id=>ref(db,'gamesV2/'+id);const lobbyQuery=()=>query(ref(db,'lobbyV2'),orderByChild('expiresAt'),limitToLast(50));
  const normalize=r=>{if(!r)return null;const moves=r.moves||{};const ply=Object.keys(moves).filter(k=>moves[k]).length;return {...r,moves,ply,turn:ply%2?'b':'w'}};
  return {uid:user.uid,
+ async profile(uid=user.uid){return (await get(ref(db,'profilesV1/'+uid))).val()||null;},
+ async saveProfile(name){await set(ref(db,'profilesV1/'+user.uid),{name});},
+ async rating(uid=user.uid){return (await get(ref(db,'ratingsV1/'+uid))).val()||null;},
+ async leaderboard(){return (await get(query(ref(db,'ratingsV1'),orderByChild('elo'),limitToLast(50)))).val()||{};},
  async create(name){const id=crypto.randomUUID();await set(rr(id),{white:user.uid,whiteName:name,createdAt:serverTimestamp()});return id},
  async join(id){const r=(await get(rr(id))).val();if(!r)throw Error('Sala inexistente.');if(r.white===user.uid||r.black===user.uid)return normalize(r);if(r.black)throw Error('Sala ocupada.');await set(ref(db,'gamesV2/'+id+'/black'),user.uid);return normalize((await get(rr(id))).val())},
  watchLobby(fn,err){return onValue(lobbyQuery(),s=>fn(s.val()||{}),err)},

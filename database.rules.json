@@ -81,6 +81,33 @@
           ".validate": false
         }
       }
+    },
+    "profilesV1": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid === $uid && newData.exists()",
+        ".validate": "newData.hasChildren(['name'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "ratingsV1": {
+      ".read": "auth != null && query.orderByChild === 'elo' && query.limitToLast != null && query.limitToLast <= 50",
+      ".indexOn": [
+        "elo"
+      ],
+      "$uid": {
+        ".read": "auth != null",
+        ".write": false
+      }
+    },
+    "ratedResultsV1": {
+      ".read": false,
+      ".write": false
     }
   }
 }

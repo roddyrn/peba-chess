@@ -125,3 +125,6 @@ Pinned npm 19.0.2 Lite single-thread WASM, dedicated classic Worker, seven stren
 
 ## 0.6.5 — Consolidated update
 Manual workflow dispatch to avoid repeated CI usage. New rook asset from previous commit. Pawn hides explicitly named pedestal meshes and measures visible bounds; combined geometry requires model-specific repair. Stockfish evaluation uses last completed search (clearly marked if previous position); post-game review analyzes at most 40 individual half-moves sequentially, cancellable. Move quality thresholds are approximate, not full engine classification. Knight choreography unchanged.
+
+### Consolidated online profile/rating extension (0.6.5)
+Capture material uses conventional 1/3/3/5/9 values (not FIDE game points). Firebase anonymous UID persisted in browser storage; clearing data or changing browser can create new identity. Profile name owner-writable, ratings/results server-only. Cloud Function independently replays legal moves, rates completed online games once, initial Elo 1200 K32. Requires separate authorized Firebase deployment of database rules and functions, Blaze plan and correct RTDB instance/region; Pages alone does not activate it. No anti-collusion or engine cheating detection. Rankings are internal, not official FIDE. No CI dispatch for this commit.
