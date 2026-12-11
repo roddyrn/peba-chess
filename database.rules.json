@@ -2,43 +2,42 @@
   "rules": {
     ".read": false,
     ".write": false,
-    "rooms": {
+    "gamesV2": {
       "$id": {
-        ".read": "auth != null && (data.child('white').val() === auth.uid || data.child('black').val() === auth.uid || !data.child('black').exists())",
-        ".write": "auth != null && ((!data.exists() && newData.child('white').val() === auth.uid && !newData.child('black').exists() && newData.child('ply').val() === 0 && newData.child('turn').val() === 'w' && !newData.child('moves').exists()) || (data.exists() && newData.exists() && newData.child('whiteName').val() === data.child('whiteName').val() && newData.child('white').val() === data.child('white').val() && newData.child('createdAt').val() === data.child('createdAt').val() && ((!data.child('black').exists() && auth.uid !== data.child('white').val() && newData.child('black').val() === auth.uid && newData.child('ply').val() === data.child('ply').val() && newData.child('turn').val() === data.child('turn').val() && !newData.child('moves').exists()) || (data.child('black').exists() && newData.child('blackName').val() === data.child('blackName').val() && newData.child('black').val() === data.child('black').val() && ((data.child('turn').val() === 'w' && data.child('white').val() === auth.uid && newData.child('turn').val() === 'b') || (data.child('turn').val() === 'b' && data.child('black').val() === auth.uid && newData.child('turn').val() === 'w')) && newData.child('ply').val() === data.child('ply').val() + 1))))",
-        ".validate": "newData.hasChildren(['white','whiteName','createdAt','updatedAt','ply','turn'])",
+        ".read": "auth != null && (!data.child('black').exists() || data.child('white').val() === auth.uid || data.child('black').val() === auth.uid)",
+        ".write": "auth != null && !data.exists() && newData.child('white').val() === auth.uid && !newData.child('black').exists() && !newData.child('moves').exists() && $id.matches(/^[0-9a-f-]{36}$/)",
+        ".validate": "newData.hasChildren(['white','whiteName','createdAt'])",
         "white": {
-          ".validate": "newData.isString()"
-        },
-        "black": {
-          ".validate": "newData.isString() && newData.val() !== newData.parent().child('white').val()"
+          ".validate": "newData.isString() && newData.val() === auth.uid"
         },
         "whiteName": {
-          ".validate": "newData.isString() && newData.val().length <= 24"
-        },
-        "blackName": {
-          ".validate": "newData.isString() && newData.val().length <= 24"
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
         },
         "createdAt": {
-          ".validate": "newData.isNumber()"
+          ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
         },
-        "updatedAt": {
-          ".validate": "newData.isNumber()"
-        },
-        "ply": {
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
-        },
-        "turn": {
-          ".validate": "newData.val() === 'w' || newData.val() === 'b'"
+        "black": {
+          ".write": "auth != null && root.child('gamesV2').child($id).child('white').exists() && root.child('gamesV2').child($id).child('white').val() !== auth.uid && !data.exists() && newData.val() === auth.uid && root.child('gamesV2').child($id).child('createdAt').val() > now - 86400000",
+          ".validate": "newData.isString() && newData.val() === auth.uid"
         },
         "moves": {
-          "$ply": {
-            ".validate": "newData.hasChildren(['from','to']) && ((!data.exists() && $ply === (newData.parent().parent().child('ply').val() + '') ) || (data.exists() && newData.child('from').val() === data.child('from').val() && newData.child('to').val() === data.child('to').val() && newData.child('promotion').val() === data.child('promotion').val()))",
+          "$n": {
+            ".write": "auth != null && (root.child('gamesV2').child($id).child('white').val() === auth.uid || root.child('gamesV2').child($id).child('black').val() === auth.uid) && root.child('gamesV2').child($id).child('black').exists() && !data.exists() && newData.exists() && $n.matches(/^[1-9][0-9]{0,3}$/)",
+            ".validate": "newData.hasChildren(['from','to','by','previous','number']) && newData.child('number').isNumber() && newData.child('number').val() >= 1 && newData.child('number').val() <= 1000 && $n === (newData.child('number').val() + '') && newData.child('previous').val() === ((newData.child('number').val() - 1) + '') && (newData.child('number').val() === 1 || data.parent().child(newData.child('previous').val()).exists()) && ((newData.child('number').val() % 2 === 1 && auth.uid === root.child('gamesV2').child($id).child('white').val()) || (newData.child('number').val() % 2 === 0 && auth.uid === root.child('gamesV2').child($id).child('black').val()))",
             "from": {
               ".validate": "newData.isString() && newData.val().matches(/^[a-h][1-8]$/)"
             },
             "to": {
-              ".validate": "newData.isString() && newData.val().matches(/^[a-h][1-8]$/)"
+              ".validate": "newData.isString() && newData.val().matches(/^[a-h][1-8]$/) && newData.val() !== newData.parent().child('from').val()"
+            },
+            "by": {
+              ".validate": "newData.val() === auth.uid"
+            },
+            "previous": {
+              ".validate": "newData.isString()"
+            },
+            "number": {
+              ".validate": "newData.isNumber()"
             },
             "promotion": {
               ".validate": "newData.isString() && newData.val().matches(/^[qrbn]$/)"
@@ -53,12 +52,14 @@
         }
       }
     },
-    "presence": {
+    "presenceV2": {
       "$id": {
+        ".read": "auth != null && (root.child('gamesV2').child($id).child('white').val() === auth.uid || root.child('gamesV2').child($id).child('black').val() === auth.uid)",
         "$uid": {
-          ".read": "auth != null && auth.uid === $uid",
-          ".write": "auth != null && auth.uid === $uid",
-          ".validate": "newData.val() === true"
+          "$connection": {
+            ".write": "auth != null && auth.uid === $uid && (!newData.exists() || (auth != null && (root.child('gamesV2').child($id).child('white').val() === auth.uid || root.child('gamesV2').child($id).child('black').val() === auth.uid)))",
+            ".validate": "newData.val() === true"
+          }
         }
       }
     }

@@ -1,4 +1,4 @@
-# Peba Chess — Royal Edition 0.1.2
+# Peba Chess — Royal Edition 0.1.3
 Aplicação estática, sem servidor de aplicação próprio. Node 22 apenas para desenvolvimento/compilação.
 ```sh
 npm install
@@ -13,3 +13,6 @@ Crie projeto Spark, registre app Web, habilite Authentication anônimo e Realtim
 Primeira implementação: sala privada por UUID, autenticação anônima, sincronização de movimentos pelo RTDB, transação por turno e número do lance, replay e validação Chess.js no cliente, presença por onDisconnect. O código da sala é um convite; não há lobby público. Sem ranking, sem WebRTC, sem limpeza automática das salas, sem validação autoritativa de xadrez. Regras iniciais não são garantia antitrapaça; não usar para competição ou exposição pública antes de testes de segurança. O modo online depende de internet. PWA inicial com cache de shell e assets em produção HTTPS; instalação e offline em iOS/Android ainda não homologados.
 ## Gráficos
 Preservados da versão anterior: temas 2D, glifos, movimentos animados, áudio sintetizado, motor heurístico. Modelos 3D e Stockfish pendentes.
+
+## Segurança 0.1.3
+Novo namespace gamesV2, histórico append-only, bloqueio do namespace antigo, validação de número/ordem/autor do lance. Execute npm run test:rules (Java 21) exclusivamente no emulador demo-peba-chess. Regras antigas e novas não são compatíveis. Após CI aprovado, substituir integralmente as regras na console. Não há validação autoritativa da legalidade enxadrística; clientes detectam lances ilegais. Presença por conexão, diagnóstico e cópia de convite. Salas abertas expiram para ingresso em 24h; registros não são removidos automaticamente. Lobby público e WebRTC ainda pendentes.

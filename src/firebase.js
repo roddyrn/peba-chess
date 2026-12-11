@@ -1,18 +1,25 @@
 import defaults from './firebase-config.js';
 import {initializeApp,getApps,getApp} from 'firebase/app';
 import {getAuth,signInAnonymously} from 'firebase/auth';
-import {getDatabase,ref,get,set,onValue,runTransaction,onDisconnect,serverTimestamp} from 'firebase/database';
+import {getDatabase,ref,get,set,onValue,onDisconnect,serverTimestamp,push,remove} from 'firebase/database';
 const config={...defaults,...Object.fromEntries(Object.entries({apiKey:import.meta.env.VITE_FIREBASE_API_KEY,authDomain:import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,databaseURL:import.meta.env.VITE_FIREBASE_DATABASE_URL,projectId:import.meta.env.VITE_FIREBASE_PROJECT_ID,appId:import.meta.env.VITE_FIREBASE_APP_ID}).filter(([,v])=>v))};
 export const configured=Object.values(config).every(Boolean);
-export async function connect(){
- if(!configured)throw Error('Firebase ainda não configurado. Os modos locais continuam disponíveis.');
- const app=getApps().length?getApp():initializeApp(config),auth=getAuth(app);const user=(await signInAnonymously(auth)).user;const db=getDatabase(app);
- const roomRef=id=>ref(db,'rooms/'+id);
+let pending;
+export function connect(){if(!pending)pending=init().catch(e=>{pending=null;throw e});return pending}
+async function init(){
+ if(!configured)throw Error('Firebase não configurado.');
+ const app=getApps().length?getApp():initializeApp(config),auth=getAuth(app);
+ await auth.authStateReady();
+ const user=auth.currentUser||(await signInAnonymously(auth)).user,db=getDatabase(app);
+ const rr=id=>ref(db,'gamesV2/'+id);
+ const normalize=r=>{if(!r)return null;const moves=r.moves||{};const ply=Object.keys(moves).filter(k=>moves[k]).length;return {...r,moves,ply,turn:ply%2?'b':'w'}};
  return {uid:user.uid,
- async create(name){const id=globalThis.crypto.randomUUID();await set(roomRef(id),{white:user.uid,whiteName:name,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),ply:0,turn:'w'});return id},
- async join(id,name){const existing=(await get(roomRef(id))).val();if(existing&&(existing.white===user.uid||existing.black===user.uid))return existing;const result=await runTransaction(roomRef(id),r=>{if(!r)return;if(r.white===user.uid||r.black===user.uid)return;if(r.black)return;return {...r,black:user.uid,blackName:name,updatedAt:serverTimestamp()}});if(!result.committed)throw Error('Sala inexistente ou ocupada.');return result.snapshot.val()},
- watch(id,fn,err){return onValue(roomRef(id),s=>fn(s.val()),err)},
- async play(id,expected,m){const result=await runTransaction(roomRef(id),r=>{if(!r||!r.black||r.ply!==expected||(r.turn==='w'?r.white:r.black)!==user.uid)return;return {...r,ply:r.ply+1,turn:r.turn==='w'?'b':'w',moves:{...(r.moves||{}),[String(r.ply+1)]:{from:m.from,to:m.to,...(m.promotion?{promotion:m.promotion}:{})}},updatedAt:serverTimestamp()}});if(!result.committed)throw Error('Jogada não sincronizada. Aguarde a atualização.');},
- async presence(id){const p=ref(db,'presence/'+id+'/'+user.uid);await onDisconnect(p).remove();await set(p,true);return async()=>{await onDisconnect(p).cancel();await set(p,null)}}
+ async create(name){const id=crypto.randomUUID();await set(rr(id),{white:user.uid,whiteName:name,createdAt:serverTimestamp()});return id},
+ async join(id){const r=(await get(rr(id))).val();if(!r)throw Error('Sala inexistente.');if(r.white===user.uid||r.black===user.uid)return normalize(r);if(r.black)throw Error('Sala ocupada.');await set(ref(db,'gamesV2/'+id+'/black'),user.uid);return normalize((await get(rr(id))).val())},
+ watch(id,fn,err){return onValue(rr(id),s=>fn(normalize(s.val())),err)},
+ connection(fn){return onValue(ref(db,'.info/connected'),s=>fn(s.val()===true))},
+ async play(id,expected,m){const n=expected+1;await set(ref(db,'gamesV2/'+id+'/moves/'+n),{number:n,previous:String(expected),by:user.uid,from:m.from,to:m.to,...(m.promotion?{promotion:m.promotion}:{})})},
+ async presence(id){const p=push(ref(db,'presenceV2/'+id+'/'+user.uid));let active=true,queue=Promise.resolve();const unsub=onValue(ref(db,'.info/connected'),s=>{if(!s.val())return;queue=queue.then(async()=>{if(!active)return;await onDisconnect(p).remove();if(active)await set(p,true)}).catch(console.warn)});return async()=>{active=false;unsub();await queue;await remove(p);await onDisconnect(p).cancel()}},
+ watchPresence(id,fn,err){return onValue(ref(db,'presenceV2/'+id),s=>fn(s.val()||{}),err)}
  };
 }
