@@ -1,6 +1,9 @@
 name: Build and Pages
 on:
   workflow_dispatch:
+  push:
+    branches: [teste]
+    paths: ['.github/workflows/pages.yml', '.github/homologation.txt']
 concurrency:
   group: peba-pages-${{ github.ref }}
   cancel-in-progress: false
