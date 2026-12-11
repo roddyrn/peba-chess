@@ -25,3 +25,6 @@ Consulta autenticada por expiresAt limitada a 50 registros; expiração filtrada
 
 ## 0.2.0 — reforma visual
 Home separada, configuração antes de partida, menu contextual, lobby separado, escolha de cor, três tabuleiros e dois acabamentos de peças SVG originais. Arte vetorial 2D, não modelos 3D profissionais. Regras Firebase inalteradas. Academia ainda não disponível. Homologação visual no iPhone necessária.
+
+## 0.2.1
+Corrige handlers antigos que iniciavam lógica sem abrir a tela. Publicação exige testes Playwright no build estático, Chromium desktop e WebKit com emulação iPhone 13. Testes de lobby verificam navegação, não a conectividade real. Firebase inalterado.
