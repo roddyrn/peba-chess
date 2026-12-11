@@ -8,7 +8,7 @@ test('character studio renders distinct published models and protects candidates
  await page.locator('#pause').click();await expect(stage).toHaveAttribute('data-playing','false');
  await page.locator('#play').click();await expect(stage).toHaveAttribute('data-playing','true');
  await page.locator('[data-id=n]').click();await expect(stage).toHaveAttribute('data-model','animatedKnightInPlateArmour.glb',{timeout:60000});
- await expect(page.locator('#clip option')).toHaveCount(4);
+ await expect(page.locator('#clip option')).toHaveCount(9);for(const name of ['Idle','Run','Attack','Hit'])await expect(page.locator('#clip option').filter({hasText:new RegExp('^'+name+' ·')})).toHaveCount(1);
  await page.locator('[data-id=q]').click();await expect(stage).toHaveAttribute('data-state','candidate');
  await expect(page.locator('#localFile')).toBeVisible();await expect(page.locator('#license')).toContainText('Licença a verificar');
 });
