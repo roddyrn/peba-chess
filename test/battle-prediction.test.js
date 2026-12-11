@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {Chess} from 'chess.js';import {checkingActors,predictBattle} from '../src/battle-prediction.js';
+test('initial position prepares king only',()=>{assert.deepEqual(predictBattle(new Chess()).types,['k']);});
+test('predicts knight mate without mutating game',()=>{const game=new Chess('6nk/8/3N2K1/8/8/8/8/8 w - - 0 1');const fen=game.fen();const p=predictBattle(game);assert.ok(p.urgent.includes('n'));assert.equal(game.fen(),fen);assert.equal(game.history().length,0);game.move({from:'d6',to:'f7'});assert.deepEqual(checkingActors(game),[{square:'f7',type:'n'}]);});
+test('discovered rook check',()=>{const game=new Chess('4k3/8/8/8/4B3/8/8/K3R3 w - - 0 1');assert.ok(predictBattle(game).types.includes('r'));game.move({from:'e4',to:'d3'});assert.ok(checkingActors(game).some(a=>a.type==='r'&&a.square==='e1'));});
+test('double check',()=>{const game=new Chess('4k3/8/8/1B6/8/8/8/K3R3 b - - 0 1');assert.deepEqual(new Set(checkingActors(game).map(p=>p.type)),new Set(['b','r']));});

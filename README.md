@@ -89,3 +89,6 @@ Camera blends from actual board view into a moving lateral two-shot, progressive
 
 ## 0.5.10 — Battle preload
 Start fetching and decoding both battle GLBs once the 3D board is available with cinematics enabled; reuse the single in-flight/resolved promise when mate occurs. No preload on the home screen or ordinary 2D view. Retry on load failure, preserve final result fallback. Cache battle GLBs within current release in service worker; no forced install-time download. Record preload state and model wait time; browser test requires assets ready before mate and less than 1s model wait after ready. Actual first-render texture/shader GPU preparation and short games on slow networks may still add latency. 0.5.9 action/zoom retained. Independent battle lab test timeout expanded due to run 35 timeout; assertions retained.
+
+## 0.5.11 — Predictive battle preparation
+Prepare king and supported checking or mating attackers based on current position and legal checking moves. Detect discovered and double checks, reuse cached promises, leave unsupported attackers on camera-only finale. No GPU precompile or memory eviction yet. Tests cover prediction and pre-mate readiness.
