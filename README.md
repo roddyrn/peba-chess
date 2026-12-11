@@ -52,3 +52,6 @@ O cliente usa consulta limitada a 50 registros por expiresAt, sem startAt, e fil
 
 ## 0.4.5 — seleção WebKit
 O CI 0.4.4 confirmou que a consulta exata do lobby passa no emulador e que todos os testes Chromium passam. WebKit retornou user-select:auto no rótulo PRETAS, embora os eventos estivessem bloqueados. A regra CSS agora se aplica diretamente aos descendentes de main, preservando campos editáveis. Teste original mantido. Diagnóstico do lobby de produção permanece necessário.
+
+## 0.5.0 — Royal Battle rehearsal
+Independent battle.html camera rehearsal using approved chess meshes and a legal composed knight mate. Start/skip/reset controls. No humanoid models, horse rigs, transformation or combat animation yet. Candidate CC0 Quaternius assets are stylized and not approved for final art. No changes to gameplay or Firebase rules. Production-quality character acquisition remains a separate task.
