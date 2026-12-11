@@ -117,5 +117,8 @@ Mobile conservative framebuffer and shadow budget; skip optional offscreen GPU w
 ## 0.6.2 — Character facing calibration
 Correct king authored forward axis by 180 degrees based on physical-device screenshot; shared directional facing helper for real matches and arena, preserving strike yaw and defeat choreography. Other candidate offsets remain provisional. Physical visual validation pending.
 
-## 0.6.3 — Automatic candidate loading for homologation
+## 0.6.4 — Automatic candidate loading for homologation
 The game loads selected original candidate GLBs on demand from the existing repository commit, verifying size and SHA-256. In mate-test mode only king and selected attacker are preloaded. Normal matches preload only published king/knight, other attackers load at mate. Leaving play releases decoded remote candidates. No new binary copies in Pages; license verification remains outstanding. Knight/king choreography unchanged. Actual candidate browser tests added.
+
+## 0.6.4 — Stockfish 19
+Pinned npm 19.0.2 Lite single-thread WASM, dedicated classic Worker, seven strength/time profiles (not calibrated Elo), 16 MB hash, lazy initialization, UCI game history, stale result cancellation and chess.js legality checks. Engine errors are explicit and retryable; no random fallback. Trainer hint uses same engine. Stockfish GPLv3 notices and corresponding source links are shipped in engine/. Cinematics unchanged.

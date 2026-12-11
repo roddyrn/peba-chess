@@ -4,3 +4,5 @@ dist/
 .env.local
 
 model-audit/
+
+/public/engine/
