@@ -46,3 +46,6 @@ Solicita Fullscreen API no gesto de início de partida/entrada em sala. Em naveg
 
 ## 0.4.3 — atualização pelo endereço permanente
 A raiz consulta a publicação mais recente com cache no-store; release.json gerado pelo build identifica a revisão e os assets. Service worker consulta a rede primeiro para navegações, mantém fallback offline e usa cache para assets com hash. A home verifica a revisão e usa parâmetro temporário automático se necessário; remove-o após carregar a versão correspondente. Não recarrega partidas em andamento. O GitHub Pages/CDN pode levar tempo para propagar uma publicação; offline permanece a última revisão em cache. A primeira migração de clientes antigos pode exigir recarregar a página uma vez. Branch teste permanece a origem da publicação.
+
+## 0.4.4 — diagnóstico de lobby público
+O cliente usa consulta limitada a 50 registros por expiresAt, sem startAt, e filtra expiração localmente. Teste do emulador agora cobre a consulta exata do cliente. Diagnóstico distingue erro de permissão, autenticação/conexão e leitura do lobby. Regras do repositório permanecem 0.1.5; não há acesso administrativo ao Firebase de produção por este workflow. Em caso de PERMISSION_DENIED após autenticação, comparar as regras realmente publicadas com database.rules.json e confirmar a instância configurada. Não abrir leitura/escrita global.
