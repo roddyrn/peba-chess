@@ -49,3 +49,6 @@ A raiz consulta a publicação mais recente com cache no-store; release.json ger
 
 ## 0.4.4 — diagnóstico de lobby público
 O cliente usa consulta limitada a 50 registros por expiresAt, sem startAt, e filtra expiração localmente. Teste do emulador agora cobre a consulta exata do cliente. Diagnóstico distingue erro de permissão, autenticação/conexão e leitura do lobby. Regras do repositório permanecem 0.1.5; não há acesso administrativo ao Firebase de produção por este workflow. Em caso de PERMISSION_DENIED após autenticação, comparar as regras realmente publicadas com database.rules.json e confirmar a instância configurada. Não abrir leitura/escrita global.
+
+## 0.4.5 — seleção WebKit
+O CI 0.4.4 confirmou que a consulta exata do lobby passa no emulador e que todos os testes Chromium passam. WebKit retornou user-select:auto no rótulo PRETAS, embora os eventos estivessem bloqueados. A regra CSS agora se aplica diretamente aos descendentes de main, preservando campos editáveis. Teste original mantido. Diagnóstico do lobby de produção permanece necessário.
