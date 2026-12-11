@@ -1,6 +1,6 @@
 {
   "name": "peba-chess",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,12 +10,17 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test test/*.test.js",
     "test:rules": "firebase emulators:exec --only database --project demo-peba-chess \"node --test security/rules.test.js\"",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "assets": "node scripts/assets.mjs",
+    "prebuild": "npm run assets",
+    "prestart": "npm run assets",
+    "predev": "npm run assets"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
     "firebase": "^11.10.0",
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "three": "^0.180.0"
   },
   "devDependencies": {
     "vite": "^6.1.0",

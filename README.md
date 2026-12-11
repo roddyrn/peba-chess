@@ -28,3 +28,6 @@ Home separada, configuração antes de partida, menu contextual, lobby separado,
 
 ## 0.2.1
 Corrige handlers antigos que iniciavam lógica sem abrir a tela. Publicação exige testes Playwright no build estático, Chromium desktop e WebKit com emulação iPhone 13. Testes de lobby verificam navegação, não a conectividade real. Firebase inalterado.
+
+## 0.3.0 — Royal Studio 3D
+Three.js, 12 imported mesh variants (Poly Haven CC0, pinned source), studio environment lighting, physical materials, top/perspective camera, capture animation and particles, knight arc, advice arrow. Original texture maps not included; board uses real geometry with solid physical materials. Binary downloaded at build from pinned commit. 2D fallback. Actual iOS GPU performance and artistic quality require physical device validation. Existing Firebase rules unchanged.
