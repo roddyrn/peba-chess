@@ -69,3 +69,6 @@ A câmera ortográfica calcula a projeção dos limites do tabuleiro e altura m�
 
 ## 0.5.4 — teste direto do mate e heurística de finais
 Home oferece cenário legal de mate em um dentro do jogo real, sem Firebase. Botão executa lance pelo mesmo fluxo da partida e dispara resultado/câmera conforme configuração. Heurística adicional incentiva encurralar rei isolado e aproximar o rei atacante, penaliza revisitas em posições vantajosas. Não substitui Stockfish nem garante mate ótimo. Teste de resultado 2D incluído; animação física requer homologação.
+
+## 0.5.5 — verificação cinematográfica real
+Teste direto seleciona 3D e habilita cinematografia explicitamente. Aguarda preparação do renderizador, câmera e último lance. Motivos de fallback são exibidos em vez de ignorar silenciosamente a cena. Teste Chromium exige frames cinematográficos antes do modal. Partidas normais continuam respeitando redução de movimento. Personagens articulados ainda não integrados. Validação no iPhone pendente.

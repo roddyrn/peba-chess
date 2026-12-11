@@ -17,3 +17,5 @@ main,main *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 
 /* Give the board priority over decorative margins on portrait mobile. */
 @media(max-width:650px) and (orientation:portrait){main:has(#play:not([hidden])){padding-inline:max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right))}.play,.immersive .play{max-width:100%;width:100%}.play .game-head,.play .game-tools,.play .player,.play #advice,.play #legalMoves,.play #historyPanel,.play .immersive-notice{margin-inline:8px}.play #sceneHost{border-radius:6px}.play .game-head{padding-block:3px}.play .player{padding-block:4px}.play .immersive-notice{font-size:11px}}
+
+#resultCinema:empty{display:none}#resultCinema{font-size:13px;color:var(--muted)}
