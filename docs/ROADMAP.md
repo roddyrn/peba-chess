@@ -5,3 +5,5 @@
 Próximas etapas: modelos GLTF profissionais com licenças verificadas; renderização Three.js PBR; Stockfish WASM em worker; treinador validado com dados Lichess CC0; salas LAN autoritativas Socket.IO; reconexão, relógios e QR; PWA HTTPS e offline; testes Android/iOS; multiplayer mundial. Nenhuma dica em partidas competitivas.
 
 Critérios gráficos: peças Staunton detalhadas, madeira e mármore, sombras, captura/roque/promoção animados, câmera superior e perspectiva, redução de movimento e qualidade adaptativa. Não apresentar assets sem licença verificada como definitivos.
+
+0.1.1: migração estática, PWA inicial e salas privadas RTDB. WebRTC e descoberta pública são próximos incrementos; validar regras e reconexão antes de publicar. Sem servidor próprio.

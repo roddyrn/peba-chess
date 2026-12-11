@@ -1,0 +1,66 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$id": {
+        ".read": "auth != null && (data.child('white').val() === auth.uid || data.child('black').val() === auth.uid || !data.child('black').exists())",
+        ".write": "auth != null && ((!data.exists() && newData.child('white').val() === auth.uid && !newData.child('black').exists() && newData.child('ply').val() === 0 && newData.child('turn').val() === 'w' && !newData.child('moves').exists()) || (data.exists() && newData.exists() && newData.child('white').val() === data.child('white').val() && newData.child('createdAt').val() === data.child('createdAt').val() && ((!data.child('black').exists() && auth.uid !== data.child('white').val() && newData.child('black').val() === auth.uid && newData.child('ply').val() === data.child('ply').val() && newData.child('turn').val() === data.child('turn').val() && !newData.child('moves').exists()) || (data.child('black').exists() && newData.child('black').val() === data.child('black').val() && ((data.child('turn').val() === 'w' && data.child('white').val() === auth.uid && newData.child('turn').val() === 'b') || (data.child('turn').val() === 'b' && data.child('black').val() === auth.uid && newData.child('turn').val() === 'w')) && newData.child('ply').val() === data.child('ply').val() + 1))))",
+        ".validate": "newData.hasChildren(['white','whiteName','createdAt','updatedAt','ply','turn'])",
+        "white": {
+          ".validate": "newData.isString()"
+        },
+        "black": {
+          ".validate": "newData.isString() && newData.val() !== newData.parent().child('white').val()"
+        },
+        "whiteName": {
+          ".validate": "newData.isString() && newData.val().length <= 24"
+        },
+        "blackName": {
+          ".validate": "newData.isString() && newData.val().length <= 24"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "ply": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000"
+        },
+        "turn": {
+          ".validate": "newData.val() === 'w' || newData.val() === 'b'"
+        },
+        "moves": {
+          "$ply": {
+            ".validate": "newData.hasChildren(['from','to']) && (!data.exists() || newData.val() === data.val())",
+            "from": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-h][1-8]$/)"
+            },
+            "to": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-h][1-8]$/)"
+            },
+            "promotion": {
+              ".validate": "newData.val().matches(/^[qrbn]$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "presence": {
+      "$id": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === true"
+        }
+      }
+    }
+  }
+}

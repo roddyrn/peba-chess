@@ -1,14 +1,15 @@
-# Peba Chess — Royal Edition
-
-Versão 0.1.0, branch teste. Node.js 22+.
-
+# Peba Chess — Royal Edition 0.1.1
+Aplicação estática, sem servidor de aplicação próprio. Node 22 apenas para desenvolvimento/compilação.
 ```sh
 npm install
 npm test
 npm run build
-npm start
+npm run preview
 ```
-
-Abra http://localhost:5173. Outros dispositivos na rede podem acessar pelo IP do PC (porta 5173, firewall permitido). Nesta versão cada navegador joga independentemente; salas sincronizadas ainda não implementadas. Duelo no mesmo dispositivo e adversário heurístico experimental, não Stockfish. Gráficos 2D com glifos, temas e animação básica, não modelos 3D definitivos. Veja docs/ROADMAP.md.
-
-Dependências: chess.js (BSD-2-Clause), Vite (MIT), Express (MIT), Socket.IO (MIT, reservado para próxima etapa). Nenhum modelo externo incorporado.
+Ou npm start para desenvolvimento. Publicar dist em HTTPS. GitHub Pages: Settings > Pages > GitHub Actions; publicação somente main. Branch teste executa build/test.
+## Firebase
+Crie projeto Spark, registre app Web, habilite Authentication anônimo e Realtime Database em modo bloqueado. Copie .env.example para .env.local e preencha os cinco valores públicos do app. Publique database.rules.json na aba Rules do Realtime Database após revisão e testes no Emulator. Não use chaves de conta de serviço. Adicione as mesmas cinco variáveis em Settings > Secrets and variables > Actions > Variables para build de produção. Sem configuração o jogo local funciona normalmente.
+## Multiplayer
+Primeira implementação: sala privada por UUID, autenticação anônima, sincronização de movimentos pelo RTDB, transação por turno e número do lance, replay e validação Chess.js no cliente, presença por onDisconnect. O código da sala é um convite; não há lobby público. Sem ranking, sem WebRTC, sem limpeza automática das salas, sem validação autoritativa de xadrez. Regras iniciais não são garantia antitrapaça; não usar para competição ou exposição pública antes de testes de segurança. O modo online depende de internet. PWA inicial com cache de shell e assets em produção HTTPS; instalação e offline em iOS/Android ainda não homologados.
+## Gráficos
+Preservados da versão anterior: temas 2D, glifos, movimentos animados, áudio sintetizado, motor heurístico. Modelos 3D e Stockfish pendentes.
