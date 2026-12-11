@@ -104,3 +104,6 @@ Six provisional combat profiles share synchronized phases with distinct motion c
 
 ## 0.5.15 — Predictive GPU preparation
 Serialize shader compilation and tiny offscreen render for predicted published actors, reusing decoded GLB promises. No visible warm-up, no blocking mate on GPU preparation, no new candidate binaries. Track per-type GPU status/load time and readiness at mate; release temporary render targets, cloned materials and skeletons. GPU warm-up is best-effort; offscreen lighting/material variants and browser behavior may still require first-frame work. No LOD or full asset eviction yet; decoded cache currently bounded by the two published models. Physical iPhone benchmarks and CI pending.
+
+## 0.5.16 — Royal Battle Arena
+Independent two-actor arena with six selectable profiles per role; published knight/king loaded directly, other candidates opened locally. Native/procedural attack, timed defender recoil/defeat, camera close-up, adjustable distance/reach/scale/orientation, quality, pause/reset and JSON diagnostics. Collision/weapon contact is not physically validated. Accessory composition remains in Character Studio. No match or Firebase changes. Tests added; CI and physical device validation pending.

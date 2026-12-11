@@ -15,3 +15,5 @@ Critérios gráficos: peças Staunton detalhadas, madeira e mármore, sombras, c
 0.5.14: common choreography profiles and single-actor rehearsal for all six types; native clip resolution, conservative procedural upper-arm prototype. Next: validated rig mapping, actual two-actor duel, licensing and GPU preparation.
 
 0.5.15: serial offscreen GPU warm-up and cleanup for published actors; timing diagnostics. Next: two-character arena, candidate license verification, validated rigs, adaptive quality and physical-device benchmarks.
+
+0.5.16: two-character arena for choreography and timing approval. Final 0.6.0 gate: verified source/licenses, confirmed model/rig orientations and clips, performance on physical iPhone, successful CI and integration into real matches.
