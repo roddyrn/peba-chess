@@ -1,7 +1,7 @@
 import defaults from './firebase-config.js';
 import {initializeApp,getApps,getApp} from 'firebase/app';
 import {getAuth,signInAnonymously} from 'firebase/auth';
-import {getDatabase,ref,get,set,onValue,onDisconnect,serverTimestamp,push,remove} from 'firebase/database';
+import {getDatabase,ref,get,set,onValue,onDisconnect,serverTimestamp,push,remove,query,orderByChild,startAt,limitToLast} from 'firebase/database';
 const config={...defaults,...Object.fromEntries(Object.entries({apiKey:import.meta.env.VITE_FIREBASE_API_KEY,authDomain:import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,databaseURL:import.meta.env.VITE_FIREBASE_DATABASE_URL,projectId:import.meta.env.VITE_FIREBASE_PROJECT_ID,appId:import.meta.env.VITE_FIREBASE_APP_ID}).filter(([,v])=>v))};
 export const configured=Object.values(config).every(Boolean);
 let pending;
@@ -16,6 +16,8 @@ async function init(){
  return {uid:user.uid,
  async create(name){const id=crypto.randomUUID();await set(rr(id),{white:user.uid,whiteName:name,createdAt:serverTimestamp()});return id},
  async join(id){const r=(await get(rr(id))).val();if(!r)throw Error('Sala inexistente.');if(r.white===user.uid||r.black===user.uid)return normalize(r);if(r.black)throw Error('Sala ocupada.');await set(ref(db,'gamesV2/'+id+'/black'),user.uid);return normalize((await get(rr(id))).val())},
+ watchLobby(fn,err){return onValue(query(ref(db,'lobbyV2'),orderByChild('expiresAt'),startAt(Date.now()),limitToLast(50)),s=>fn(s.val()||{}),err)},
+ async advertise(id,name){const p=ref(db,'lobbyV2/'+id);let active=true,queue=Promise.resolve();const refresh=()=>{queue=queue.then(async()=>{if(!active)return;await onDisconnect(p).remove();if(active)await set(p,{name,expiresAt:Date.now()+120000})}).catch(console.warn)};const unsub=onValue(ref(db,'.info/connected'),s=>{if(s.val())refresh()});const timer=setInterval(refresh,45000);return async()=>{active=false;clearInterval(timer);unsub();await queue;await remove(p);await onDisconnect(p).cancel()}},
  watch(id,fn,err){return onValue(rr(id),s=>fn(normalize(s.val())),err)},
  connection(fn){return onValue(ref(db,'.info/connected'),s=>fn(s.val()===true))},
  async play(id,expected,m){const n=expected+1;await set(ref(db,'gamesV2/'+id+'/moves/'+n),{number:n,previous:String(expected),by:user.uid,from:m.from,to:m.to,...(m.promotion?{promotion:m.promotion}:{})})},

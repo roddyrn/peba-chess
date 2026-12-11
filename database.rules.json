@@ -62,6 +62,25 @@
           }
         }
       }
+    },
+    "lobbyV2": {
+      ".read": "auth != null && query.orderByChild === 'expiresAt' && query.startAt >= now - 60000 && query.limitToLast <= 50",
+      ".indexOn": [
+        "expiresAt"
+      ],
+      "$id": {
+        ".write": "auth != null && (root.child('gamesV2').child($id).child('white').val() === auth.uid) && (!newData.exists() || (!root.child('gamesV2').child($id).child('black').exists() && root.child('gamesV2').child($id).child('createdAt').val() > now - 86400000))",
+        ".validate": "newData.hasChildren(['name','expiresAt'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val() === root.child('gamesV2').child($id).child('whiteName').val()"
+        },
+        "expiresAt": {
+          ".validate": "newData.isNumber() && newData.val() > now && newData.val() <= now + 180000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     }
   }
 }

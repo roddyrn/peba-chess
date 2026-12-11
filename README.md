@@ -1,4 +1,4 @@
-# Peba Chess — Royal Edition 0.1.3
+# Peba Chess — Royal Edition 0.1.4
 Aplicação estática, sem servidor de aplicação próprio. Node 22 apenas para desenvolvimento/compilação.
 ```sh
 npm install
@@ -16,3 +16,6 @@ Preservados da versão anterior: temas 2D, glifos, movimentos animados, áudio s
 
 ## Segurança 0.1.3
 Novo namespace gamesV2, histórico append-only, bloqueio do namespace antigo, validação de número/ordem/autor do lance. Execute npm run test:rules (Java 21) exclusivamente no emulador demo-peba-chess. Regras antigas e novas não são compatíveis. Após CI aprovado, substituir integralmente as regras na console. Não há validação autoritativa da legalidade enxadrística; clientes detectam lances ilegais. Presença por conexão, diagnóstico e cópia de convite. Salas abertas expiram para ingresso em 24h; registros não são removidos automaticamente. Lobby público e WebRTC ainda pendentes.
+
+## Lobby 0.1.4
+Salas privadas continuam compatíveis com regras 0.1.3. Para descoberta pública, publicar regras 0.1.4 somente após CI aprovado. Anúncios opt-in, validade de 2 minutos, renovação a cada 45s, remoção ao sair/ingresso e onDisconnect. A lista é limitada a 50 e não equivale a uma lista de todos os jogadores online. Links e QR são gerados localmente. Não há identificação automática da mesma rede Wi-Fi; descoberta via internet. WebRTC pendente.
