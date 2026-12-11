@@ -61,7 +61,7 @@ jobs:
         run: |
           for attempt in $(seq 1 12); do
             if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/lab.html?revision=${{ github.sha }}" -o /tmp/peba-lab.html && grep -q 'ESTÚDIO 01.2' /tmp/peba-lab.html; then
-              echo 'Laboratory is publicly accessible'; exit 0
+              if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/studio02.html?revision=${{ github.sha }}" -o /tmp/peba-studio02.html && grep -q 'ESTÚDIO 02.0' /tmp/peba-studio02.html; then echo 'Both studios publicly accessible'; exit 0; fi
             fi
             sleep 5
           done
