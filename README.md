@@ -43,3 +43,6 @@ A arte do laboratório 01.2, homologada visualmente no iPhone, passa ao renderiz
 
 ## 0.4.2 — tela cheia
 Solicita Fullscreen API no gesto de início de partida/entrada em sala. Em navegadores sem suporte ou que negam a solicitação, usa layout imersivo dentro da área disponível, sem alegar ocultar barras nativas. PWA instalada oferece janela independente; não é possível sair programaticamente da janela standalone para o navegador. Botão no cabeçalho e no menu alterna apresentação sem reiniciar partida. Saída da partida restaura layout normal. Bloqueio de seleção 0.4.1 preservado. Homologação no iPhone físico pendente.
+
+## 0.4.3 — atualização pelo endereço permanente
+A raiz consulta a publicação mais recente com cache no-store; release.json gerado pelo build identifica a revisão e os assets. Service worker consulta a rede primeiro para navegações, mantém fallback offline e usa cache para assets com hash. A home verifica a revisão e usa parâmetro temporário automático se necessário; remove-o após carregar a versão correspondente. Não recarrega partidas em andamento. O GitHub Pages/CDN pode levar tempo para propagar uma publicação; offline permanece a última revisão em cache. A primeira migração de clientes antigos pode exigir recarregar a página uma vez. Branch teste permanece a origem da publicação.
