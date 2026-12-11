@@ -34,3 +34,6 @@ Three.js, 12 imported mesh variants (Poly Haven CC0, pinned source), studio envi
 
 ## 0.3.1
 Fix diagnostic model count on host, actual renderer triangle assertion, camera readiness and animation completion checks, target-square picking when selected, coordinated castling, delayed AI response and explicit fallback error. Screenshots from actual Chromium rendering before and after capture. WebKit 3D physical device still not verified. No Firebase changes.
+
+## Estúdio experimental 01
+Página independente lab.html: iluminação reduzida, madeira procedural (não fotográfica), mesa, câmera orbitável, aproximação, demonstração de captura. Não altera renderizador de partidas 0.3.1. Não inclui personagens animados nem assets HDRI fotográficos. Aprovação artística e validação em iPhone físico pendentes. Screenshots de CI são evidência técnica, não homologação artística.
