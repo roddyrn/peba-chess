@@ -113,3 +113,6 @@ Five legal direct mate scenarios (knight, queen, rook, bishop, pawn). King canno
 
 ## 0.6.1 — WebGL lifecycle stabilization
 Mobile conservative framebuffer and shadow budget; skip optional offscreen GPU warm-up on mobile while retaining GLB preload. Explicit scene resource disposal on leaving play; stale initialization guard; restart mate test recovers from context-loss fallback. GPU resource counters and repeated mate/context-loss regression test. Physical device validation pending; root cause of iPhone context loss not confirmed.
+
+## 0.6.2 — Character facing calibration
+Correct king authored forward axis by 180 degrees based on physical-device screenshot; shared directional facing helper for real matches and arena, preserving strike yaw and defeat choreography. Other candidate offsets remain provisional. Physical visual validation pending.

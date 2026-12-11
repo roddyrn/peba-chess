@@ -1,7 +1,7 @@
 // Provisional choreography, independent of model licensing and rig naming.
 export const combatProfiles=Object.freeze({
  n:{label:'Cavaleiro',height:1.65,forward:0,idle:'Idle',run:'Run',attack:'Attack',style:'slash',reach:1.05,windup:.22,lunge:.60,pitch:.20,yaw:.30,impact:1},
- k:{label:'Rei',height:1.85,forward:0,idle:'FIGHTIDLE_Root',run:'run_player_Root',style:'guard',reach:1.05,windup:.16,lunge:.24,pitch:.12,yaw:.18,impact:.7},
+ k:{label:'Rei',height:1.85,forward:Math.PI,idle:'FIGHTIDLE_Root',run:'run_player_Root',style:'guard',reach:1.05,windup:.16,lunge:.24,pitch:.12,yaw:.18,impact:.7},
  q:{label:'Rainha',height:1.85,forward:0,run:'run',walk:'walk',style:'sweep',reach:1.25,windup:.18,lunge:.48,pitch:.12,yaw:.70,impact:1.2},
  r:{label:'Torre',height:2.05,forward:0,style:'heavy',reach:1.0,windup:.32,lunge:.75,pitch:.36,yaw:.23,impact:1.4},
  b:{label:'Bispo',height:1.85,forward:0,style:'ceremonial',reach:1.35,windup:.16,lunge:.32,pitch:.10,yaw:.46,impact:.9},
@@ -19,3 +19,6 @@ export function resolveClips(type,clips){
  const get=n=>n?names.get(n.toLowerCase())||null:null;
  return {idle:get(p.idle),run:get(p.run)||get(p.walk),attack:get(p.attack),mode:get(p.attack)?'native':'procedural'};
 }
+
+// Heading is measured from +Z; forward corrects the GLB's authored facing axis.
+export function facingYaw(type,from,to,offset=0){const p=combatProfiles[type];if(!p)throw Error('Unknown character '+type);return Math.atan2(to.x-from.x,to.z-from.z)+p.forward+offset;}
