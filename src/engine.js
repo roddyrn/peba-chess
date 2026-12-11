@@ -1,0 +1,5 @@
+// Motor provisório de busca; Stockfish será integrado em uma etapa específica.
+const value={p:100,n:320,b:330,r:500,q:900,k:0};
+function evaluate(game){let score=0;for(const row of game.board())for(const p of row)if(p){const f=p.square.charCodeAt(0)-97,r=Number(p.square[1])-1;const center=14-4*(Math.abs(f-3.5)+Math.abs(r-3.5));score+=(p.color==='w'?1:-1)*(value[p.type]+(p.type==='k'?0:center));}return score;}
+function search(g,d,a,b){if(g.isCheckmate())return g.turn()==='w'?-100000-d:100000+d;if(g.isDraw())return 0;if(!d)return evaluate(g);const max=g.turn()==='w';let best=max?-Infinity:Infinity;for(const m of g.moves({verbose:true}).sort((x,y)=>Number(!!y.captured)-Number(!!x.captured))){g.move(m);const s=search(g,d-1,a,b);g.undo();if(max){best=Math.max(best,s);a=Math.max(a,best)}else{best=Math.min(best,s);b=Math.min(b,best)}if(b<=a)break;}return best;}
+export function recommend(g,depth=2){const color=g.turn();return g.moves({verbose:true}).map(m=>{g.move(m);const score=search(g,Math.max(0,depth-1),-Infinity,Infinity);g.undo();return {move:m,score:score*(color==='w'?1:-1)}}).sort((a,b)=>b.score-a.score);}

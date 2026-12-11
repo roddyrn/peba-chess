@@ -1,0 +1,7 @@
+# Royal Edition
+
+0.1.0: interface responsiva 2D, temas, regras chess.js, duelo presencial, motor heurístico provisório, dicas experimentais, sons sintetizados e animações. Não é Stockfish nem renderização 3D.
+
+Próximas etapas: modelos GLTF profissionais com licenças verificadas; renderização Three.js PBR; Stockfish WASM em worker; treinador validado com dados Lichess CC0; salas LAN autoritativas Socket.IO; reconexão, relógios e QR; PWA HTTPS e offline; testes Android/iOS; multiplayer mundial. Nenhuma dica em partidas competitivas.
+
+Critérios gráficos: peças Staunton detalhadas, madeira e mármore, sombras, captura/roque/promoção animados, câmera superior e perspectiva, redução de movimento e qualidade adaptativa. Não apresentar assets sem licença verificada como definitivos.
