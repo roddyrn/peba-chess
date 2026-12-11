@@ -72,3 +72,6 @@ Home oferece cenário legal de mate em um dentro do jogo real, sem Firebase. Bot
 
 ## 0.5.5 — verificação cinematográfica real
 Teste direto seleciona 3D e habilita cinematografia explicitamente. Aguarda preparação do renderizador, câmera e último lance. Motivos de fallback são exibidos em vez de ignorar silenciosamente a cena. Teste Chromium exige frames cinematográficos antes do modal. Partidas normais continuam respeitando redução de movimento. Personagens articulados ainda não integrados. Validação no iPhone pendente.
+
+## 0.5.6 — Knight Finisher prototype
+Uploaded CC0 ZIP extracted during assets build (requires unzip). Two independently skinned instances of the actual AnyMove warrior, tinted for teams; Idle, Run, Attack, Hit clips; physical chess pieces hidden during transformation and restored after the sequence. On-foot prototype, no horse or distinct king model. Knight mate only; other mates retain camera finale. GLB loaded on demand. Physical iPhone performance and visual direction pending. No Firebase changes.
