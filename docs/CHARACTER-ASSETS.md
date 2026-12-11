@@ -1,0 +1,13 @@
+# Royal Battle — candidate assets
+
+The five uploaded models are inspected automatically by `npm run audit:models` (also part of prebuild). The report is saved to model-audit/report.json and uploaded by CI as character-model-audit. It records GLB integrity, geometry, skins, animations, materials, texture references, metadata and SHA-256. Embedded metadata is not proof of license.
+
+| File | Role | Source / license |
+|---|---|---|
+| royal_queen.glb | Queen | Unverified |
+| royal_rook.glb | Rook | Unverified |
+| royal_bishop.glb | Bishop | Unverified |
+| royal_pawn.glb | Pawn | Unverified |
+| bishop_mitre.glb | Bishop accessory | Unverified |
+
+Do not publish these candidates to Pages or register them as combat actors until source URL, author, license and attribution obligations are recorded for each actual file. Existing knight and king credits remain in the build. Candidate GLBs are already in repository history; this gate prevents additional deployment, not prior repository exposure.

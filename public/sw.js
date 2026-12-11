@@ -1,4 +1,4 @@
-const CACHE='peba-0.5.11',root=new URL('./',self.location.href);
+const CACHE='peba-0.5.12',root=new URL('./',self.location.href);
 const local=p=>new URL(p,root);
 const fresh=req=>fetch(req,{cache:'no-store'});
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);const [response,release]=await Promise.all([fresh(root),fresh(local('release.json'))]);if(!response.ok||!release.ok)throw Error('Release unavailable');const meta=await release.json();if('peba-'+meta.version!==CACHE)throw Error('Release mismatch');await c.put(root,response);await c.addAll([...meta.assets.map(local),local('icon.svg'),local('manifest.webmanifest'),local('models/chess_set.gltf'),local('models/chess_set.bin')]);await self.skipWaiting()})()));

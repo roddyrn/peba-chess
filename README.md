@@ -92,3 +92,6 @@ Start fetching and decoding both battle GLBs once the 3D board is available with
 
 ## 0.5.11 — Predictive battle preparation
 Prepare king and supported checking or mating attackers based on current position and legal checking moves. Detect discovered and double checks, reuse cached promises, leave unsupported attackers on camera-only finale. No GPU precompile or memory eviction yet. Tests cover prediction and pre-mate readiness.
+
+## 0.5.12 — Candidate audit and rehearsal stabilization
+GLB candidates are inspected in prebuild with a JSON report in the CI artifact character-model-audit. New assets remain outside Pages deployment until provenance and licensing are verified. The independent rehearsal avoids continuous redraw of a static camera shot; its test exercises skip atomically and separately verifies natural completion. Existing real-game battle, prediction, board and Firebase unchanged. Physical device and CI validation pending.

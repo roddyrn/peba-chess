@@ -7,3 +7,5 @@ Próximas etapas: modelos GLTF profissionais com licenças verificadas; renderiz
 Critérios gráficos: peças Staunton detalhadas, madeira e mármore, sombras, captura/roque/promoção animados, câmera superior e perspectiva, redução de movimento e qualidade adaptativa. Não apresentar assets sem licença verificada como definitivos.
 
 0.1.1: migração estática, PWA inicial e salas privadas RTDB. WebRTC e descoberta pública são próximos incrementos; validar regras e reconexão antes de publicar. Sem servidor próprio.
+
+0.5.12: audit new GLB candidates, verify provenance before publishing, stabilize rehearsal. Next: Character Studio, per-character animation profiles, predictive GPU preparation and mobile validation.
