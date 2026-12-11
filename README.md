@@ -40,3 +40,6 @@ Página independente lab.html: iluminação reduzida, madeira procedural (não f
 
 ## 0.4.0 — Royal Edition: integração do Studio 01.2
 A arte do laboratório 01.2, homologada visualmente no iPhone, passa ao renderizador das partidas. Acabamento Prestige ouro/aço padrão, marfim/ébano opcional; tabuleiro completo, coordenadas, câmera orbitável, zoom, restauração, três níveis de qualidade e seleção por toque distinta de gestos. Studio 02 continua disponível separadamente: a captura de aprovação mostra 01.2, não 02, portanto o PBR fotográfico não foi imposto ao jogo nesta rodada. Regras, modos de jogo, treinador e Firebase preservados. Testes de navegador obrigatórios; partidas online reais e 3D em iPhone físico exigem homologação.
+
+## 0.4.2 — tela cheia
+Solicita Fullscreen API no gesto de início de partida/entrada em sala. Em navegadores sem suporte ou que negam a solicitação, usa layout imersivo dentro da área disponível, sem alegar ocultar barras nativas. PWA instalada oferece janela independente; não é possível sair programaticamente da janela standalone para o navegador. Botão no cabeçalho e no menu alterna apresentação sem reiniciar partida. Saída da partida restaura layout normal. Bloqueio de seleção 0.4.1 preservado. Homologação no iPhone físico pendente.
