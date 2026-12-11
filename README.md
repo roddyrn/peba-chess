@@ -63,3 +63,6 @@ Prioriza destinos legais no raycast da superfície, mantém a seleção ao tocar
 
 ## 0.5.2 — finalização de partidas
 Conecta xeque-mate real à câmera cinematográfica das peças físicas, com foco no atacante efetivo e rei derrotado, opção de pular e resultado modal. Empate/2D/reduced motion mostram resultado direto. Não captura rei, não altera FEN, não inclui guerreiros articulados. Teste de mate real em 2D; validação cinematográfica em dispositivo físico pendente.
+
+## 0.5.3 — enquadramento adaptativo
+A câmera ortográfica calcula a projeção dos limites do tabuleiro e altura máxima das peças em função da orientação e proporção do canvas, sem incluir a mesa decorativa. Enquadramento inicial mais elevado, margens móveis reduzidas, restauração ao iniciar nova partida. Zoom manual pode ampliar além dos limites. Teste verifica quatro cantos visíveis e ocupação horizontal superior a 83% nas câmeras padrão. Cinemática, Firebase e laboratórios preservados.
