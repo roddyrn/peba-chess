@@ -17,3 +17,5 @@ Critérios gráficos: peças Staunton detalhadas, madeira e mármore, sombras, c
 0.5.15: serial offscreen GPU warm-up and cleanup for published actors; timing diagnostics. Next: two-character arena, candidate license verification, validated rigs, adaptive quality and physical-device benchmarks.
 
 0.5.16: two-character arena for choreography and timing approval. Final 0.6.0 gate: verified source/licenses, confirmed model/rig orientations and clips, performance on physical iPhone, successful CI and integration into real matches.
+
+0.6.0 integration candidate: real-match local registration and five direct mate scenarios. Public candidate distribution remains blocked by exact license provenance; visual and device approval pending.

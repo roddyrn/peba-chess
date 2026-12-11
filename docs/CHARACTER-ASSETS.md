@@ -13,3 +13,5 @@ The five uploaded models are inspected automatically by `npm run audit:models` (
 Do not publish these candidates to Pages or register them as combat actors until source URL, author, license and attribution obligations are recorded for each actual file. Existing knight and king credits remain in the build. Candidate GLBs are already in repository history; this gate prevents additional deployment, not prior repository exposure.
 
 Character Studio exposes technical inventory without publishing candidate binaries; use the original local GLB file to preview a candidate. The mitre can be positioned manually for evaluation, not yet attached to a head bone.
+
+Prior selection discussions mentioned multiple alternatives per filename, including CC0 female knight options and CC BY medieval characters. They do not identify the exact uploaded binaries reliably. The 0.6.0 session import verifies SHA-256 against the audited original and does not publish or upload the file. This is not license verification.
