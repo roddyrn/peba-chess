@@ -66,3 +66,6 @@ Conecta xeque-mate real à câmera cinematográfica das peças físicas, com foc
 
 ## 0.5.3 — enquadramento adaptativo
 A câmera ortográfica calcula a projeção dos limites do tabuleiro e altura máxima das peças em função da orientação e proporção do canvas, sem incluir a mesa decorativa. Enquadramento inicial mais elevado, margens móveis reduzidas, restauração ao iniciar nova partida. Zoom manual pode ampliar além dos limites. Teste verifica quatro cantos visíveis e ocupação horizontal superior a 83% nas câmeras padrão. Cinemática, Firebase e laboratórios preservados.
+
+## 0.5.4 — teste direto do mate e heurística de finais
+Home oferece cenário legal de mate em um dentro do jogo real, sem Firebase. Botão executa lance pelo mesmo fluxo da partida e dispara resultado/câmera conforme configuração. Heurística adicional incentiva encurralar rei isolado e aproximar o rei atacante, penaliza revisitas em posições vantajosas. Não substitui Stockfish nem garante mate ótimo. Teste de resultado 2D incluído; animação física requer homologação.
