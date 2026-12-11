@@ -1,0 +1,21 @@
+// Provisional choreography, independent of model licensing and rig naming.
+export const combatProfiles=Object.freeze({
+ n:{label:'Cavaleiro',height:1.65,forward:0,idle:'Idle',run:'Run',attack:'Attack',style:'slash',reach:1.05,windup:.22,lunge:.60,pitch:.20,yaw:.30,impact:1},
+ k:{label:'Rei',height:1.85,forward:0,idle:'FIGHTIDLE_Root',run:'run_player_Root',style:'guard',reach:1.05,windup:.16,lunge:.24,pitch:.12,yaw:.18,impact:.7},
+ q:{label:'Rainha',height:1.85,forward:0,run:'run',walk:'walk',style:'sweep',reach:1.25,windup:.18,lunge:.48,pitch:.12,yaw:.70,impact:1.2},
+ r:{label:'Torre',height:2.05,forward:0,style:'heavy',reach:1.0,windup:.32,lunge:.75,pitch:.36,yaw:.23,impact:1.4},
+ b:{label:'Bispo',height:1.85,forward:0,style:'ceremonial',reach:1.35,windup:.16,lunge:.32,pitch:.10,yaw:.46,impact:.9},
+ p:{label:'Peão',height:1.60,forward:0,style:'thrust',reach:.95,windup:.20,lunge:.68,pitch:.25,yaw:.12,impact:.8}
+});
+const smooth=(a,b,t)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)};
+export function combatPose(type,t){
+ const p=combatProfiles[type];if(!p)throw Error('Unknown combat profile '+type);
+ const wind=smooth(5,5.9,t)*(1-smooth(5.9,6.5,t)),strike=smooth(5.9,6.5,t)*(1-smooth(6.65,7.5,t));
+ return {phase:t<1?'reveal':t<3?'transform':t<5?'charge':t<6.5?'attack':t<8?'hit':'defeat',advance:smooth(3,5,t),offset:p.lunge*strike-p.windup*wind,pitch:p.pitch*strike-.13*wind,yaw:-p.yaw*wind+.12*strike,impact:p.impact*Math.max(0,1-(t-6.5)*4)*(t>=6.5?1:0),wind,strike};
+}
+export function resolveClips(type,clips){
+ const p=combatProfiles[type];if(!p)throw Error('Unknown combat profile '+type);
+ const names=new Map(clips.map(c=>[c.name.toLowerCase(),c.name]));
+ const get=n=>n?names.get(n.toLowerCase())||null:null;
+ return {idle:get(p.idle),run:get(p.run)||get(p.walk),attack:get(p.attack),mode:get(p.attack)?'native':'procedural'};
+}

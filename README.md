@@ -98,3 +98,6 @@ GLB candidates are inspected in prebuild with a JSON report in the CI artifact c
 
 ## 0.5.13 — Royal Character Studio
 Independent characters.html with live king/knight, candidate inventory, local GLB import, native clip playback, orbit, lighting, scale/orientation/height, team tint, manual accessory placement and JSON diagnostic export. Candidate binaries remain outside Pages pending license verification. Local import does not upload files. Manual mitre placement is not bone attachment. No changes to match or Firebase. CI and physical device validation pending.
+
+## 0.5.14 — Universal combat rehearsal
+Six provisional combat profiles share synchronized phases with distinct motion coefficients. Existing knight match uses the same preserved root-motion coefficients. Character Studio can rehearse native or experimental procedural attacks on local candidates; conservative upper-arm mapping skips ambiguous rigs and reports mapped count. No retargeting or verified weapon contact yet; single-actor rehearsal, not a duel. Candidate binaries remain outside Pages until license verification. Full match activation of new actors is deferred until visual validation and licensing.
