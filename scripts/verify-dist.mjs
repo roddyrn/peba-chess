@@ -1,7 +1,7 @@
 import {readFile,stat} from 'node:fs/promises';import {createHash} from 'node:crypto';for(const name of ['index.html','lab.html','models/chess_set.gltf','models/chess_set.bin']){const p='dist/'+name;if(!(await stat(p)).size)throw Error('Empty: '+p);console.log('OK',p)}const h=await readFile('dist/lab.html','utf8');if(!h.includes('ESTÚDIO 01.2'))throw Error('Incorrect lab build');for(const m of h.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)){await stat('dist/'+m[1]);console.log('OK',m[1])}const bin=await readFile('dist/models/chess_set.bin');if(createHash('sha256').update(bin).digest('hex')!=='c73476fd032a2cb4a9c256f70573eed260708132fdc42fec161c6216711560b3')throw Error('Model integrity check failed');
 for(const name of ['studio02.html','textures/wood-diff.jpg','textures/wood-nor.jpg','textures/wood-rough.jpg'])if(!(await stat('dist/'+name)).size)throw Error('Missing '+name);if(!(await readFile('dist/studio02.html','utf8')).includes('ESTÚDIO 02.0'))throw Error('Incorrect studio revision');
 
-if(!(await readFile('dist/index.html','utf8')).includes('0.5.0'))throw Error('Incorrect game revision');
+if(!(await readFile('dist/index.html','utf8')).includes('0.5.1'))throw Error('Incorrect game revision');
 
 const release=JSON.parse(await readFile('dist/release.json','utf8'));const expected=(await readFile('VERSION','utf8')).trim();if(release.version!==expected)throw Error('Release manifest mismatch');for(const name of release.assets)await stat('dist/'+name);if(!(await readFile('dist/sw.js','utf8')).includes("peba-"+expected))throw Error('Service worker cache version mismatch');
 
