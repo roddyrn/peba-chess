@@ -55,3 +55,5 @@ O CI 0.4.4 confirmou que a consulta exata do lobby passa no emulador e que todos
 
 ## 0.5.0 — Royal Battle rehearsal
 Independent battle.html camera rehearsal using approved chess meshes and a legal composed knight mate. Start/skip/reset controls. No humanoid models, horse rigs, transformation or combat animation yet. Candidate CC0 Quaternius assets are stylized and not approved for final art. No changes to gameplay or Firebase rules. Production-quality character acquisition remains a separate task.
+
+Royal Battle 01 correction: replace black rook on g8 with black knight to avoid initial check on white king g6; retain d6-f7 mate and test legality before playback. No game or Firebase changes.
