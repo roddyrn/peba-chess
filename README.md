@@ -101,3 +101,6 @@ Independent characters.html with live king/knight, candidate inventory, local GL
 
 ## 0.5.14 — Universal combat rehearsal
 Six provisional combat profiles share synchronized phases with distinct motion coefficients. Existing knight match uses the same preserved root-motion coefficients. Character Studio can rehearse native or experimental procedural attacks on local candidates; conservative upper-arm mapping skips ambiguous rigs and reports mapped count. No retargeting or verified weapon contact yet; single-actor rehearsal, not a duel. Candidate binaries remain outside Pages until license verification. Full match activation of new actors is deferred until visual validation and licensing.
+
+## 0.5.15 — Predictive GPU preparation
+Serialize shader compilation and tiny offscreen render for predicted published actors, reusing decoded GLB promises. No visible warm-up, no blocking mate on GPU preparation, no new candidate binaries. Track per-type GPU status/load time and readiness at mate; release temporary render targets, cloned materials and skeletons. GPU warm-up is best-effort; offscreen lighting/material variants and browser behavior may still require first-frame work. No LOD or full asset eviction yet; decoded cache currently bounded by the two published models. Physical iPhone benchmarks and CI pending.
