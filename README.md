@@ -37,3 +37,6 @@ Fix diagnostic model count on host, actual renderer triangle assertion, camera r
 
 ## Estúdio experimental 01
 Página independente lab.html: iluminação reduzida, madeira procedural (não fotográfica), mesa, câmera orbitável, aproximação, demonstração de captura. Não altera renderizador de partidas 0.3.1. Não inclui personagens animados nem assets HDRI fotográficos. Aprovação artística e validação em iPhone físico pendentes. Screenshots de CI são evidência técnica, não homologação artística.
+
+## 0.4.0 — Royal Edition: integração do Studio 01.2
+A arte do laboratório 01.2, homologada visualmente no iPhone, passa ao renderizador das partidas. Acabamento Prestige ouro/aço padrão, marfim/ébano opcional; tabuleiro completo, coordenadas, câmera orbitável, zoom, restauração, três níveis de qualidade e seleção por toque distinta de gestos. Studio 02 continua disponível separadamente: a captura de aprovação mostra 01.2, não 02, portanto o PBR fotográfico não foi imposto ao jogo nesta rodada. Regras, modos de jogo, treinador e Firebase preservados. Testes de navegador obrigatórios; partidas online reais e 3D em iPhone físico exigem homologação.
