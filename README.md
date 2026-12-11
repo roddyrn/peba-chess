@@ -116,3 +116,6 @@ Mobile conservative framebuffer and shadow budget; skip optional offscreen GPU w
 
 ## 0.6.2 — Character facing calibration
 Correct king authored forward axis by 180 degrees based on physical-device screenshot; shared directional facing helper for real matches and arena, preserving strike yaw and defeat choreography. Other candidate offsets remain provisional. Physical visual validation pending.
+
+## 0.6.3 — Automatic candidate loading for homologation
+The game loads selected original candidate GLBs on demand from the existing repository commit, verifying size and SHA-256. In mate-test mode only king and selected attacker are preloaded. Normal matches preload only published king/knight, other attackers load at mate. Leaving play releases decoded remote candidates. No new binary copies in Pages; license verification remains outstanding. Knight/king choreography unchanged. Actual candidate browser tests added.

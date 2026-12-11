@@ -15,3 +15,5 @@ Do not publish these candidates to Pages or register them as combat actors until
 Character Studio exposes technical inventory without publishing candidate binaries; use the original local GLB file to preview a candidate. The mitre can be positioned manually for evaluation, not yet attached to a head bone.
 
 Prior selection discussions mentioned multiple alternatives per filename, including CC0 female knight options and CC BY medieval characters. They do not identify the exact uploaded binaries reliably. The 0.6.0 session import verifies SHA-256 against the audited original and does not publish or upload the file. This is not license verification.
+
+0.6.3: the game reads existing public repository candidate files directly by immutable commit URL for owner-directed homologation, validates byte count and SHA-256, and does not copy the binaries into Pages. This is not license verification or a grant of redistribution rights. Before public release, record exact provenance and license or replace candidates. Local import remains optional.
