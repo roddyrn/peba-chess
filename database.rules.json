@@ -64,7 +64,7 @@
       }
     },
     "lobbyV2": {
-      ".read": "auth != null && query.orderByChild === 'expiresAt' && query.startAt >= now - 60000 && query.limitToLast <= 50",
+      ".read": "auth != null && query.orderByChild === 'expiresAt' && query.limitToLast != null && query.limitToLast <= 50",
       ".indexOn": [
         "expiresAt"
       ],

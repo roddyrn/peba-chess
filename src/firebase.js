@@ -16,7 +16,7 @@ async function init(){
  return {uid:user.uid,
  async create(name){const id=crypto.randomUUID();await set(rr(id),{white:user.uid,whiteName:name,createdAt:serverTimestamp()});return id},
  async join(id){const r=(await get(rr(id))).val();if(!r)throw Error('Sala inexistente.');if(r.white===user.uid||r.black===user.uid)return normalize(r);if(r.black)throw Error('Sala ocupada.');await set(ref(db,'gamesV2/'+id+'/black'),user.uid);return normalize((await get(rr(id))).val())},
- watchLobby(fn,err){return onValue(query(ref(db,'lobbyV2'),orderByChild('expiresAt'),startAt(Date.now()),limitToLast(50)),s=>fn(s.val()||{}),err)},
+ watchLobby(fn,err){return onValue(query(ref(db,'lobbyV2'),orderByChild('expiresAt'),limitToLast(50)),s=>fn(s.val()||{}),err)},
  async advertise(id,name){const p=ref(db,'lobbyV2/'+id);let active=true,queue=Promise.resolve();const refresh=()=>{queue=queue.then(async()=>{if(!active)return;await onDisconnect(p).remove();if(active)await set(p,{name,expiresAt:Date.now()+120000})}).catch(console.warn)};const unsub=onValue(ref(db,'.info/connected'),s=>{if(s.val())refresh()});const timer=setInterval(refresh,45000);return async()=>{active=false;clearInterval(timer);unsub();await queue;await remove(p);await onDisconnect(p).cancel()}},
  watch(id,fn,err){return onValue(rr(id),s=>fn(normalize(s.val())),err)},
  connection(fn){return onValue(ref(db,'.info/connected'),s=>fn(s.val()===true))},

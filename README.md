@@ -19,3 +19,6 @@ Novo namespace gamesV2, histórico append-only, bloqueio do namespace antigo, va
 
 ## Lobby 0.1.4
 Salas privadas continuam compatíveis com regras 0.1.3. Para descoberta pública, publicar regras 0.1.4 somente após CI aprovado. Anúncios opt-in, validade de 2 minutos, renovação a cada 45s, remoção ao sair/ingresso e onDisconnect. A lista é limitada a 50 e não equivale a uma lista de todos os jogadores online. Links e QR são gerados localmente. Não há identificação automática da mesma rede Wi-Fi; descoberta via internet. WebRTC pendente.
+
+## 0.1.5 — correção do lobby
+Consulta autenticada por expiresAt limitada a 50 registros; expiração filtrada no cliente. Não depende de relógio do cliente para autorizar leitura. WebRTC adiado. GitHub Pages publica branch teste para homologação temporária; main permanece intacta. Não usar para partidas competitivas.
