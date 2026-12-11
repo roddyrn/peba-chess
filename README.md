@@ -75,3 +75,5 @@ Teste direto seleciona 3D e habilita cinematografia explicitamente. Aguarda prep
 
 ## 0.5.6 — Knight Finisher prototype
 Uploaded CC0 ZIP extracted during assets build (requires unzip). Two independently skinned instances of the actual AnyMove warrior, tinted for teams; Idle, Run, Attack, Hit clips; physical chess pieces hidden during transformation and restored after the sequence. On-foot prototype, no horse or distinct king model. Knight mate only; other mates retain camera finale. GLB loaded on demand. Physical iPhone performance and visual direction pending. No Firebase changes.
+
+0.5.6 correction: CI rendered warriors but missed transient charge state; use capped frame-based cinematic clock and retain ordered evidence only after renderer.render. Assert all six rendered phases, not instantaneous polling. Slow software WebGL may lengthen playback. No asset or Firebase change.
