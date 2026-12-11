@@ -110,3 +110,6 @@ Independent two-actor arena with six selectable profiles per role; published kni
 
 ## 0.6.0 — Royal Battle integration candidate
 Five legal direct mate scenarios (knight, queen, rook, bishop, pawn). King cannot legally deliver a direct check. Actual match engine accepts audited candidate GLBs imported locally for the current page session; SHA-256 must match inventory. No candidate binary is published. Missing candidates retain physical-piece cinematic. Native attack where available, otherwise experimental procedural strike with conservative arm mapping. Provenance verification, actual candidate browser validation, accessory binding, and physical iPhone approval remain release gates. Not a fully homologated release.
+
+## 0.6.1 — WebGL lifecycle stabilization
+Mobile conservative framebuffer and shadow budget; skip optional offscreen GPU warm-up on mobile while retaining GLB preload. Explicit scene resource disposal on leaving play; stale initialization guard; restart mate test recovers from context-loss fallback. GPU resource counters and repeated mate/context-loss regression test. Physical device validation pending; root cause of iPhone context loss not confirmed.
