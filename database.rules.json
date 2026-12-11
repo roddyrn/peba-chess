@@ -5,7 +5,7 @@
     "gamesV2": {
       "$id": {
         ".read": "auth != null && (!data.child('black').exists() || data.child('white').val() === auth.uid || data.child('black').val() === auth.uid)",
-        ".write": "auth != null && !data.exists() && newData.child('white').val() === auth.uid && !newData.child('black').exists() && !newData.child('moves').exists() && $id.matches(/^[0-9a-f-]{36}$/)",
+        ".write": "auth != null && !data.exists() && newData.child('white').val() === auth.uid && !newData.child('black').exists() && !newData.child('moves').exists() && $id.matches(/^[0-9a-f-]{36}$/) && !newData.child('confirmations').exists()",
         ".validate": "newData.hasChildren(['white','whiteName','createdAt'])",
         "white": {
           ".validate": "newData.isString() && newData.val() === auth.uid"
@@ -22,7 +22,7 @@
         },
         "moves": {
           "$n": {
-            ".write": "auth != null && (root.child('gamesV2').child($id).child('white').val() === auth.uid || root.child('gamesV2').child($id).child('black').val() === auth.uid) && root.child('gamesV2').child($id).child('black').exists() && !data.exists() && newData.exists() && $n.matches(/^[1-9][0-9]{0,3}$/)",
+            ".write": "auth != null && (root.child('gamesV2').child($id).child('white').val() === auth.uid || root.child('gamesV2').child($id).child('black').val() === auth.uid) && root.child('gamesV2').child($id).child('black').exists() && !data.exists() && newData.exists() && $n.matches(/^[1-9][0-9]{0,3}$/) && !root.child('gamesV2').child($id).child('confirmations').exists()",
             ".validate": "newData.hasChildren(['from','to','by','previous','number']) && newData.child('number').isNumber() && newData.child('number').val() >= 1 && newData.child('number').val() <= 1000 && $n === (newData.child('number').val() + '') && newData.child('previous').val() === ((newData.child('number').val() - 1) + '') && (newData.child('number').val() === 1 || data.parent().child(newData.child('previous').val()).exists()) && ((newData.child('number').val() % 2 === 1 && auth.uid === root.child('gamesV2').child($id).child('white').val()) || (newData.child('number').val() % 2 === 0 && auth.uid === root.child('gamesV2').child($id).child('black').val()))",
             "from": {
               ".validate": "newData.isString() && newData.val().matches(/^[a-h][1-8]$/)"
@@ -49,6 +49,24 @@
         },
         "$other": {
           ".validate": false
+        },
+        "confirmations": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && root.child('gamesV2').child($id).child('black').exists() && (root.child('gamesV2').child($id).child('white').val() === $uid || root.child('gamesV2').child($id).child('black').val() === $uid)",
+            ".validate": "newData.hasChildren(['score','ply','digest']) && root.child('gamesV2').child($id).child('moves').child(newData.child('ply').val() + '').exists() && !root.child('gamesV2').child($id).child('moves').child((newData.child('ply').val() + 1) + '').exists()",
+            "score": {
+              ".validate": "newData.val() === 0 || newData.val() === 0.5 || newData.val() === 1"
+            },
+            "ply": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000"
+            },
+            "digest": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-f0-9]{64}$/)"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
         }
       }
     },
@@ -95,19 +113,37 @@
         }
       }
     },
-    "ratingsV1": {
-      ".read": "auth != null && query.orderByChild === 'elo' && query.limitToLast != null && query.limitToLast <= 50",
+    "clubResultsV1": {
+      ".read": "auth != null && query.orderByChild === 'completedAt' && query.limitToLast != null && query.limitToLast <= 500",
       ".indexOn": [
-        "elo"
+        "completedAt"
       ],
-      "$uid": {
+      "$id": {
         ".read": "auth != null",
-        ".write": false
+        ".write": "auth != null && !data.exists() && newData.exists() && (root.child('gamesV2').child($id).child('white').val() === auth.uid || root.child('gamesV2').child($id).child('black').val() === auth.uid) && root.child('gamesV2').child($id).child('confirmations').child(root.child('gamesV2').child($id).child('white').val()).exists() && root.child('gamesV2').child($id).child('confirmations').child(root.child('gamesV2').child($id).child('black').val()).exists() && root.child('gamesV2').child($id).child('confirmations').child(root.child('gamesV2').child($id).child('white').val()).child('score').val() === root.child('gamesV2').child($id).child('confirmations').child(root.child('gamesV2').child($id).child('black').val()).child('score').val() && root.child('gamesV2').child($id).child('confirmations').child(root.child('gamesV2').child($id).child('white').val()).child('ply').val() === root.child('gamesV2').child($id).child('confirmations').child(root.child('gamesV2').child($id).child('black').val()).child('ply').val() && root.child('gamesV2').child($id).child('confirmations').child(root.child('gamesV2').child($id).child('white').val()).child('digest').val() === root.child('gamesV2').child($id).child('confirmations').child(root.child('gamesV2').child($id).child('black').val()).child('digest').val()",
+        ".validate": "newData.hasChildren(['white','black','score','ply','digest','completedAt']) && newData.child('white').val() === root.child('gamesV2').child($id).child('white').val() && newData.child('black').val() === root.child('gamesV2').child($id).child('black').val() && newData.child('score').val() === root.child('gamesV2').child($id).child('confirmations').child(root.child('gamesV2').child($id).child('white').val()).child('score').val() && newData.child('ply').val() === root.child('gamesV2').child($id).child('confirmations').child(root.child('gamesV2').child($id).child('white').val()).child('ply').val() && newData.child('digest').val() === root.child('gamesV2').child($id).child('confirmations').child(root.child('gamesV2').child($id).child('white').val()).child('digest').val()",
+        "white": {
+          ".validate": "newData.isString()"
+        },
+        "black": {
+          ".validate": "newData.isString()"
+        },
+        "score": {
+          ".validate": "newData.val() === 0 || newData.val() === 0.5 || newData.val() === 1"
+        },
+        "ply": {
+          ".validate": "newData.isNumber()"
+        },
+        "digest": {
+          ".validate": "newData.isString()"
+        },
+        "completedAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 60000"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
-    },
-    "ratedResultsV1": {
-      ".read": false,
-      ".write": false
     }
   }
 }

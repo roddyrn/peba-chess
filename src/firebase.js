@@ -1,3 +1,4 @@
+import {replayRatings,RESULT_LIMIT} from './ranking.js';
 import defaults from './firebase-config.js';
 import {initializeApp,getApps,getApp} from 'firebase/app';
 import {getAuth,signInAnonymously,setPersistence,browserLocalPersistence} from 'firebase/auth';
@@ -13,11 +14,14 @@ async function init(){
  const user=auth.currentUser||(await signInAnonymously(auth)).user,db=getDatabase(app);
  const rr=id=>ref(db,'gamesV2/'+id);const lobbyQuery=()=>query(ref(db,'lobbyV2'),orderByChild('expiresAt'),limitToLast(50));
  const normalize=r=>{if(!r)return null;const moves=r.moves||{};const ply=Object.keys(moves).filter(k=>moves[k]).length;return {...r,moves,ply,turn:ply%2?'b':'w'}};
+ const resultsQuery=()=>query(ref(db,'clubResultsV1'),orderByChild('completedAt'),limitToLast(RESULT_LIMIT));let ratingCache=null;const rankings=async(force=false)=>{if(force||!ratingCache||Date.now()-ratingCache.time>15000){const rows=(await get(resultsQuery())).val()||{};ratingCache={time:Date.now(),ratings:replayRatings(rows)};}return ratingCache.ratings;};
  return {uid:user.uid,
  async profile(uid=user.uid){return (await get(ref(db,'profilesV1/'+uid))).val()||null;},
  async saveProfile(name){await set(ref(db,'profilesV1/'+user.uid),{name});},
- async rating(uid=user.uid){return (await get(ref(db,'ratingsV1/'+uid))).val()||null;},
- async leaderboard(){return (await get(query(ref(db,'ratingsV1'),orderByChild('elo'),limitToLast(50)))).val()||{};},
+ async rating(uid=user.uid){return (await rankings())[uid]||null;},
+ async leaderboard(){return Object.fromEntries(Object.entries(await rankings(true)).sort((a,b)=>b[1].elo-a[1].elo||a[0].localeCompare(b[0])).slice(0,50));},
+ async confirmResult(id,proof){const p=ref(db,'gamesV2/'+id+'/confirmations/'+user.uid),existing=(await get(p)).val();if(existing){if(existing.digest!==proof.digest||existing.ply!==proof.ply||existing.score!==proof.score)throw Error('Confirmação anterior divergente');return;}try{await set(p,proof);}catch(e){const saved=(await get(p)).val();if(!saved||saved.digest!==proof.digest||saved.ply!==proof.ply||saved.score!==proof.score)throw e;}},
+ async publishResult(id,r,proof){const a=r.confirmations?.[r.white],b=r.confirmations?.[r.black];if(!a||!b||[a,b].some(x=>x.digest!==proof.digest||x.ply!==proof.ply||x.score!==proof.score))return false;const p=ref(db,'clubResultsV1/'+id);if(!(await get(p)).exists())try{await set(p,{white:r.white,black:r.black,...proof,completedAt:serverTimestamp()});}catch(e){if(!(await get(p)).exists())throw e;}ratingCache=null;return true;},
  async create(name){const id=crypto.randomUUID();await set(rr(id),{white:user.uid,whiteName:name,createdAt:serverTimestamp()});return id},
  async join(id){const r=(await get(rr(id))).val();if(!r)throw Error('Sala inexistente.');if(r.white===user.uid||r.black===user.uid)return normalize(r);if(r.black)throw Error('Sala ocupada.');await set(ref(db,'gamesV2/'+id+'/black'),user.uid);return normalize((await get(rr(id))).val())},
  watchLobby(fn,err){return onValue(lobbyQuery(),s=>fn(s.val()||{}),err)},
