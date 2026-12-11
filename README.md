@@ -22,3 +22,6 @@ Salas privadas continuam compatíveis com regras 0.1.3. Para descoberta pública
 
 ## 0.1.5 — correção do lobby
 Consulta autenticada por expiresAt limitada a 50 registros; expiração filtrada no cliente. Não depende de relógio do cliente para autorizar leitura. WebRTC adiado. GitHub Pages publica branch teste para homologação temporária; main permanece intacta. Não usar para partidas competitivas.
+
+## 0.2.0 — reforma visual
+Home separada, configuração antes de partida, menu contextual, lobby separado, escolha de cor, três tabuleiros e dois acabamentos de peças SVG originais. Arte vetorial 2D, não modelos 3D profissionais. Regras Firebase inalteradas. Academia ainda não disponível. Homologação visual no iPhone necessária.
