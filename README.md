@@ -31,3 +31,6 @@ Corrige handlers antigos que iniciavam lógica sem abrir a tela. Publicação ex
 
 ## 0.3.0 — Royal Studio 3D
 Three.js, 12 imported mesh variants (Poly Haven CC0, pinned source), studio environment lighting, physical materials, top/perspective camera, capture animation and particles, knight arc, advice arrow. Original texture maps not included; board uses real geometry with solid physical materials. Binary downloaded at build from pinned commit. 2D fallback. Actual iOS GPU performance and artistic quality require physical device validation. Existing Firebase rules unchanged.
+
+## 0.3.1
+Fix diagnostic model count on host, actual renderer triangle assertion, camera readiness and animation completion checks, target-square picking when selected, coordinated castling, delayed AI response and explicit fallback error. Screenshots from actual Chromium rendering before and after capture. WebKit 3D physical device still not verified. No Firebase changes.
