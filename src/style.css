@@ -12,3 +12,5 @@ main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 main,main *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main input,main textarea,main [contenteditable="true"],main [contenteditable="true"] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 
 #legalMoves{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}#legalDestinations{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}#legalDestinations button{min-height:44px;min-width:44px;padding:6px 10px;color:var(--gold)}#applyHint{display:block;width:100%;margin-top:10px;color:var(--gold)}
+
+#finaleBanner{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--gold);padding:8px 0}#matchResult{text-align:center}#matchResult h2{font-size:38px;color:var(--gold)}#resultWinner{font-size:22px}#resultDetail{color:var(--muted)}

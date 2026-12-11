@@ -60,3 +60,6 @@ Royal Battle 01 correction: replace black rook on g8 with black knight to avoid 
 
 ## 0.5.1 — interação em xeque
 Prioriza destinos legais no raycast da superfície, mantém a seleção ao tocar novamente na peça sugerida, destaca seta acima da geometria, limita zoom máximo e disponibiliza botões explícitos de destinos legais e execução da sugestão. Teste de regressão com Bb5+ e c6. A posição da captura do usuário não foi reproduzida integralmente; correção física em iPhone ainda requer homologação. Royal Battle 01 permanece intacto.
+
+## 0.5.2 — finalização de partidas
+Conecta xeque-mate real à câmera cinematográfica das peças físicas, com foco no atacante efetivo e rei derrotado, opção de pular e resultado modal. Empate/2D/reduced motion mostram resultado direto. Não captura rei, não altera FEN, não inclui guerreiros articulados. Teste de mate real em 2D; validação cinematográfica em dispositivo físico pendente.
