@@ -80,3 +80,6 @@ Uploaded CC0 ZIP extracted during assets build (requires unzip). Two independent
 
 ## 0.5.7 — direção cinematográfica
 Close lateral explícito com frustum próprio, transição de escala simultânea peça/personagem e iluminação dinâmica, ataque e reação com duração baseada nos clips originais. Queda separada do golpe. Preserva seis fases verificadas. Não é morph geométrico real; modelo a pé e adversário reutilizado. Homologação visual pendente.
+
+## 0.5.8 — Royal King
+Independent character registry (n and k), distinct articulated king model, dual GLB loading with no duplicate-warrior fallback, independent model normalization and team tint. Armored King by [Calviking073](https://sketchfab.com/Calviking073), [source](https://sketchfab.com/3d-models/armored-king-e3978fb660cf47278485d44eeba488ef), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original GLB retained; runtime scaling, tint, procedural recoil and fall. Native king combat idle, walk and run; no native hit/fall clip. Knight-only character finale retained until other attackers have dedicated profiles. Both model identities required by browser test. Visual orientation and physical iPhone performance pending homologation.
