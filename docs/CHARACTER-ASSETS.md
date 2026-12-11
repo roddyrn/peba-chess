@@ -11,3 +11,5 @@ The five uploaded models are inspected automatically by `npm run audit:models` (
 | bishop_mitre.glb | Bishop accessory | Unverified |
 
 Do not publish these candidates to Pages or register them as combat actors until source URL, author, license and attribution obligations are recorded for each actual file. Existing knight and king credits remain in the build. Candidate GLBs are already in repository history; this gate prevents additional deployment, not prior repository exposure.
+
+Character Studio exposes technical inventory without publishing candidate binaries; use the original local GLB file to preview a candidate. The mitre can be positioned manually for evaluation, not yet attached to a head bone.

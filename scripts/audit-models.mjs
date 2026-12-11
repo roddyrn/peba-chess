@@ -32,6 +32,6 @@ export async function auditModels(){
  const root=new URL('../',import.meta.url),dir=new URL('model-audit/',root);await mkdir(dir,{recursive:true});
  const report={schema:1,models:[],releasePolicy:'New candidates are audited but not copied to public/dist until source and license are verified.'};
  for(const file of candidates){const info=inspectGlb(await readFile(new URL(file,root)),file);report.models.push({...info,licenseStatus:'unverified'});console.log(file,JSON.stringify({triangles:info.triangles,skins:info.skins.length,animations:info.animations.map(a=>a.name),textures:info.textures,external:info.externalResources}));}
- await writeFile(new URL('report.json',dir),JSON.stringify(report,null,2)+'\n');return report;
+ await writeFile(new URL('report.json',dir),JSON.stringify(report,null,2)+'\n');const publicDir=new URL('public/models/',root);await mkdir(publicDir,{recursive:true});await writeFile(new URL('character-inventory.json',publicDir),JSON.stringify({models:report.models.map(({file,bytes,sha256,triangles,meshes,skins,animations,textures,extensionsRequired,externalResources,licenseStatus})=>({file,bytes,sha256,triangles,meshes,skins,animations,textures,extensionsRequired,externalResources,licenseStatus}))},null,2)+'\n');return report;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await auditModels();

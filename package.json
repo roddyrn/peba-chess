@@ -1,6 +1,6 @@
 {
   "name": "peba-chess",
-  "version": "0.5.12",
+  "version": "0.5.13",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,8 +13,8 @@
     "test:e2e": "playwright test",
     "assets": "node scripts/assets.mjs",
     "prebuild": "npm run assets && npm run audit:models",
-    "prestart": "npm run assets",
-    "predev": "npm run assets",
+    "prestart": "npm run assets && npm run audit:models",
+    "predev": "npm run assets && npm run audit:models",
     "audit:models": "node scripts/audit-models.mjs"
   },
   "dependencies": {

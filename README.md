@@ -95,3 +95,6 @@ Prepare king and supported checking or mating attackers based on current positio
 
 ## 0.5.12 — Candidate audit and rehearsal stabilization
 GLB candidates are inspected in prebuild with a JSON report in the CI artifact character-model-audit. New assets remain outside Pages deployment until provenance and licensing are verified. The independent rehearsal avoids continuous redraw of a static camera shot; its test exercises skip atomically and separately verifies natural completion. Existing real-game battle, prediction, board and Firebase unchanged. Physical device and CI validation pending.
+
+## 0.5.13 — Royal Character Studio
+Independent characters.html with live king/knight, candidate inventory, local GLB import, native clip playback, orbit, lighting, scale/orientation/height, team tint, manual accessory placement and JSON diagnostic export. Candidate binaries remain outside Pages pending license verification. Local import does not upload files. Manual mitre placement is not bone attachment. No changes to match or Firebase. CI and physical device validation pending.

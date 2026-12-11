@@ -9,3 +9,5 @@ Critérios gráficos: peças Staunton detalhadas, madeira e mármore, sombras, c
 0.1.1: migração estática, PWA inicial e salas privadas RTDB. WebRTC e descoberta pública são próximos incrementos; validar regras e reconexão antes de publicar. Sem servidor próprio.
 
 0.5.12: audit new GLB candidates, verify provenance before publishing, stabilize rehearsal. Next: Character Studio, per-character animation profiles, predictive GPU preparation and mobile validation.
+
+0.5.13: independent Character Studio, local candidate inspection, native clips and manual accessory composition. Next: verify licenses, assign character combat profiles and integrate distinct choreography.
