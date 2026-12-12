@@ -143,3 +143,6 @@ Six procedural strike signatures, shared strength-dependent defender recoil, reu
 
 ### 0.6.8 presentation package (pending homologation)
 Portrait-aware cinematic orbit and framing margin, expanded actor framing envelope, mobile alternate-frame shadow refresh during finale, synthesized character-dependent Web Audio cues on canonical battle timeline, and reduced-motion-aware result dialog transition. Audio uses existing sound preference and an unlocked AudioContext; no external sound assets. Workflow version assertions remain unchanged until authorized homologation. No trigger file touched. Build and device validation pending.
+
+### 0.6.9 homologation
+Online lobby separates identity, nickname editing, ranking and matchmaking; profile/rating reads are independent, with explicit save feedback. Mate finale preloads immediate mating candidates and attempts board cinematic if character loading fails. Production database rules reported published by owner; deployment not performed by this workflow. Physical validation pending.
