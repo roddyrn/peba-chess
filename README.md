@@ -152,3 +152,6 @@ All non-combatant pieces remain visible and stationary in their final board posi
 
 ### Firebase web key rotation
 Set VITE_FIREBASE_API_KEY in GitHub Actions repository variables before publishing; for local development use .env.local (ignored by Git). No hardcoded fallback key. Firebase Web keys remain visible in compiled browser JavaScript; restrict API and website access, and enforce database rules. Test anonymous login, profile persistence and multiplayer with the new key before revoking the old key. Existing Git history may contain the revoked key. Keep the same Firebase project.
+
+### Account recovery (next homologation)
+Enable Email/Password provider in Firebase Authentication. Anonymous players may link email/password with linkWithCredential, preserving their UID and ledger-derived Elo. Existing accounts sign in explicitly; no client-side merging or score transfer. Password reset and email verification use Firebase Auth. Account switching is blocked in active rooms; passwords are never stored in RTDB. Physical and end-to-end authentication testing pending. Historical unlinked accounts cannot be recovered by nickname alone.
