@@ -4,11 +4,11 @@ import {initializeApp,getApps,getApp} from 'firebase/app';
 import {getAuth,signInAnonymously,setPersistence,browserLocalPersistence} from 'firebase/auth';
 import {getDatabase,ref,get,set,onValue,onDisconnect,serverTimestamp,push,remove,query,orderByChild,startAt,limitToLast} from 'firebase/database';
 const config={...defaults,...Object.fromEntries(Object.entries({apiKey:import.meta.env.VITE_FIREBASE_API_KEY,authDomain:import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,databaseURL:import.meta.env.VITE_FIREBASE_DATABASE_URL,projectId:import.meta.env.VITE_FIREBASE_PROJECT_ID,appId:import.meta.env.VITE_FIREBASE_APP_ID}).filter(([,v])=>v))};
-export const configured=Object.values(config).every(Boolean);
+export const configured=Boolean(config.apiKey&&config.authDomain&&config.databaseURL&&config.projectId&&config.appId);
 let pending;
 export function connect(){if(!pending)pending=init().catch(e=>{pending=null;throw e});return pending}
 async function init(){
- if(!configured)throw Error('Firebase não configurado.');
+ if(!configured)throw Error('Firebase não configurado. Verifique VITE_FIREBASE_API_KEY no ambiente de compilação.');
  const app=getApps().length?getApp():initializeApp(config),auth=getAuth(app);
  await auth.authStateReady();try{await setPersistence(auth,browserLocalPersistence);}catch(e){console.warn('Persistent authentication unavailable',e);}
  const user=auth.currentUser||(await signInAnonymously(auth)).user,db=getDatabase(app);
