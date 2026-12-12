@@ -5,7 +5,7 @@
     "gamesV2": {
       "$id": {
         ".read": "auth != null && (!data.child('black').exists() || data.child('white').val() === auth.uid || data.child('black').val() === auth.uid)",
-        ".write": "auth != null && !data.exists() && newData.child('white').val() === auth.uid && !newData.child('black').exists() && !newData.child('moves').exists() && $id.matches(/^[0-9a-f-]{36}$/) && !newData.child('confirmations').exists() && !newData.child('ending').exists() && !newData.child('actions').exists() && !newData.child('startedAt').exists() && !newData.child('rematch').exists() && !newData.child('rematchOffer').exists()",
+        ".write": "auth != null && !data.exists() && newData.child('white').val() === auth.uid && !newData.child('black').exists() && !newData.child('moves').exists() && $id.matches(/^[0-9a-f-]{36}$/) && !newData.child('confirmations').exists() && !newData.child('ending').exists() && !newData.child('actions').exists() && !newData.child('startedAt').exists() && !newData.child('rematch').exists() && !newData.child('rematchOffer').exists() && !newData.child('rematchAccept').exists()",
         ".validate": "newData.hasChildren(['white','whiteName','createdAt'])",
         "white": {
           ".validate": "newData.isString() && newData.val() === auth.uid"
@@ -110,11 +110,15 @@
           }
         },
         "rematch": {
-          ".write": "auth != null && root.child('gamesV2').child($id).child('black').val() === auth.uid && (root.child('gamesV2').child($id).child('ending').exists() || root.child('clubResultsV1').child($id).exists()) && !data.exists() && newData.exists() && root.child('gamesV2').child($id).child('rematchOffer').exists()",
+          ".write": "auth != null && root.child('gamesV2').child($id).child('black').val() === auth.uid && (root.child('gamesV2').child($id).child('ending').exists() || root.child('clubResultsV1').child($id).exists()) && !data.exists() && newData.exists() && root.child('gamesV2').child($id).child('rematchOffer').exists() && root.child('gamesV2').child($id).child('rematchAccept').exists()",
           ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f-]{36}$/) && newData.val() !== $id && root.child('gamesV2').child(newData.val()).child('white').val() === auth.uid"
         },
         "rematchOffer": {
           ".write": "auth != null && (root.child('gamesV2').child($id).child('white').val() === auth.uid || root.child('gamesV2').child($id).child('black').val() === auth.uid) && (root.child('gamesV2').child($id).child('ending').exists() || root.child('clubResultsV1').child($id).exists()) && !data.exists() && newData.exists()",
+          ".validate": "newData.val() === auth.uid"
+        },
+        "rematchAccept": {
+          ".write": "auth != null && (root.child('gamesV2').child($id).child('white').val() === auth.uid || root.child('gamesV2').child($id).child('black').val() === auth.uid) && (root.child('gamesV2').child($id).child('ending').exists() || root.child('clubResultsV1').child($id).exists()) && root.child('gamesV2').child($id).child('rematchOffer').exists() && root.child('gamesV2').child($id).child('rematchOffer').val() !== auth.uid && !data.exists() && newData.exists()",
           ".validate": "newData.val() === auth.uid"
         }
       }
