@@ -44,6 +44,7 @@ async function init(){
  watch(id,fn,err){return onValue(rr(id),s=>fn(normalize(s.val())),err)},
  connection(fn){return onValue(ref(db,'.info/connected'),s=>fn(s.val()===true))},
  async offerRematch(id){await set(ref(db,'gamesV2/'+id+'/rematchOffer'),requireUser());},
+ async acceptRematch(id){await set(ref(db,'gamesV2/'+id+'/rematchAccept'),requireUser());},
  async linkRematch(id,next){await set(ref(db,'gamesV2/'+id+'/rematch'),next);},
  async action(id,kind,ply){const uid=requireUser();await set(ref(db,'gamesV2/'+id+'/actions/'+uid),{kind,ply});},
  async end(id,kind,ply){await set(ref(db,'gamesV2/'+id+'/ending'),{kind,ply,by:requireUser()});},
