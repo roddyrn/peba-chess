@@ -1,3 +1,4 @@
+import {currentLanguage} from './i18n.js';
 import {replayRatings,RESULT_LIMIT} from './ranking.js';
 import defaults from './firebase-config.js';
 import {initializeApp,getApps,getApp} from 'firebase/app';
@@ -12,7 +13,7 @@ export async function connectGuest(){const client=await connect();if(client.uid)
 async function init(){
  if(!configured)throw Error('Firebase não configurado. Verifique VITE_FIREBASE_API_KEY no ambiente de compilação.');
  const app=getApps().length?getApp():initializeApp(config),auth=getAuth(app);
- const db=getDatabase(app);if(emulator&&!auth.emulatorConfig){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});connectDatabaseEmulator(db,'127.0.0.1',9000);}auth.languageCode='pt-BR';
+ const db=getDatabase(app);if(emulator&&!auth.emulatorConfig){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});connectDatabaseEmulator(db,'127.0.0.1',9000);}auth.languageCode=currentLanguage()==='pt'?'pt-BR':currentLanguage();
  await auth.authStateReady();try{await setPersistence(auth,browserLocalPersistence);}catch(e){console.warn('Persistent authentication unavailable',e);}
  const user=auth.currentUser;const requireUser=()=>{if(!user||auth.currentUser?.uid!==user.uid)throw Error('Entre em uma conta ou inicie uma partida online.');return user.uid;};
  const rr=id=>ref(db,'gamesV2/'+id);const lobbyQuery=()=>query(ref(db,'lobbyV2'),orderByChild('expiresAt'),limitToLast(50));
@@ -23,9 +24,9 @@ async function init(){
  async refreshIdentity(){if(user&&auth.currentUser?.uid===requireUser())await reload(auth.currentUser);return this.identity();},
  identity(){const current=auth.currentUser;return {uid:current?.uid||null,anonymous:current?.isAnonymous||false,email:current?.email||'',verified:current?.emailVerified||false};},
  async protect(email,password){if(auth.currentUser?.uid!==requireUser()||!auth.currentUser.isAnonymous)throw Error('Conta já protegida ou sessão alterada.');const result=await linkWithCredential(auth.currentUser,EmailAuthProvider.credential(email,password));if(result.user.uid!==requireUser())throw Error('Identidade divergente');return result.user.uid;},
- async verifyEmail(){if(auth.currentUser?.uid!==requireUser())throw Error('Sessão alterada');await sendEmailVerification(auth.currentUser);},
+ async verifyEmail(){if(auth.currentUser?.uid!==requireUser())throw Error('Sessão alterada');auth.languageCode=currentLanguage()==='pt'?'pt-BR':currentLanguage();await sendEmailVerification(auth.currentUser);},
  async recover(email,password){await signInWithEmailAndPassword(auth,email,password);pending=null;return connect();},
- async resetPassword(email){await sendPasswordResetEmail(auth,email);},
+ async resetPassword(email){auth.languageCode=currentLanguage()==='pt'?'pt-BR':currentLanguage();await sendPasswordResetEmail(auth,email);},
  async guest(){await signOut(auth);pending=null;return connect();},
  async profile(uid=user?.uid){if(!uid)return null;return (await get(ref(db,'profilesV1/'+uid))).val()||null;},
  async achievements(){const uid=requireUser();return Object.keys((await get(ref(db,'achievementsV1/'+uid))).val()||{});},
