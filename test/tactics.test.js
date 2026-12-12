@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Chess} from 'chess.js';
+import {detectMove,tacticalOpportunities,matchTechniques,previewLine,attackMap} from '../src/tactics.js';
+const titles=(fen,move)=>detectMove(fen,move).map(t=>t.title);
+test('both castling variants use legal positions',()=>{const f='r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1';assert.ok(titles(f,'O-O').includes('Roque pequeno'));assert.ok(titles(f,'O-O-O').includes('Roque grande'));});
+test('en passant and underpromotion',()=>{assert.ok(titles('4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1','exd6').includes('En passant'));assert.ok(titles('4k3/P7/8/8/8/8/8/4K3 w - - 0 1','a8=N').includes('Subpromoção'));});
+test('knight fork and legal preview preserve original board',()=>{const f='2q3k1/8/8/5N2/8/8/8/6K1 w - - 0 1';assert.ok(titles(f,'Ne7+').includes('Garfo de cavalo'));assert.ok(tacticalOpportunities(f).some(x=>x.title==='Garfo de cavalo'));const frames=previewLine(f,['Ne7+','Kf7','Nxc8']);assert.equal(frames[0].fen,f);assert.equal(frames.length,4);assert.equal(previewLine(f,['e2e4']).length,1);});
+test('back rank mate and full match audit',()=>{const g=new Chess('6k1/5ppp/8/8/8/8/8/4R1K1 w - - 0 1');const m=g.move('Re8#');assert.ok(titles(m.before,m).includes('Mate do corredor'));assert.ok(matchTechniques([m]).some(t=>t.ply===1&&t.color==='w'&&t.title==='Mate do corredor'));});
+test('attack map has 64 squares',()=>{const a=attackMap(new Chess().fen());assert.equal(Object.keys(a).length,64);assert.ok(a.e3.w.includes('d2'));});
