@@ -158,3 +158,6 @@ Enable Email/Password provider in Firebase Authentication. Anonymous players may
 
 ### 0.6.12 visitor identity
 Publish database.rules.json before visitor lobby/ranking validation. Only bounded public lobby and result queries and individual nickname profiles become publicly readable; no email or password is stored in those paths. All writes remain authenticated. Guest account created only on explicit room creation/join, not browsing or nickname save. Local preview at 127.0.0.1:4173 targets demo Firebase emulators; npm run test:e2e starts both emulators. No automatic cleanup; before launch export Authentication users and RTDB, identify test UIDs and dependent records, and delete only approved test data using console/Admin SDK in a trusted environment. Never delete real ranked guests automatically.
+
+### Player preferences
+Explicit changes to board, pieces, 2D/3D, camera, graphics quality, cinematic, sound, computer level, side and coach are saved in versioned localStorage and restored on startup without Firebase. Diagnostic mate tests do not overwrite saved values. Restore defaults from settings. Preferences are per browser/device, not synchronized across devices.
