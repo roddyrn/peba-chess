@@ -275,3 +275,10 @@ function paintPieceThemeGallery(){const gallery=$('pieceThemeGallery'),preview=$
 let soundPreviewEpoch=0;
 async function previewThemeSound(event){const token=++soundPreviewEpoch,status=$('soundPreviewStatus');if(!$('sound').checked){status.textContent=translate('Ative os efeitos sonoros para ouvir.');return;}royalAudio.unlock();try{if(royalAudio.ctx?.state!=='running')await royalAudio.ctx?.resume();if(token!==soundPreviewEpoch)return;if(royalAudio.ctx?.state!=='running'){status.textContent=translate('Toque novamente para ativar o áudio.');return;}royalAudio.play(event,'n');status.textContent=translate(event==='move'?'Prévia de movimento':'Prévia de captura');}catch{status.textContent=translate('Áudio indisponível.');}}
 $('previewMoveSound').onclick=()=>previewThemeSound('move');$('previewCaptureSound').onclick=()=>previewThemeSound('capture');
+
+// Restore PGN controls lost during the academy block replacement.
+$('importPGN').onclick=()=>{$('pgnError').textContent='';$('pgnDialog').showModal();};
+$('cancelPGN').onclick=()=>$('pgnDialog').close();
+$('loadPGN').onclick=()=>{try{const g=importPGN($('pgnText').value);const history=g.history({verbose:true}),initial=history[0]?.before||g.fen();generation++;stockfish.close();leave();stopAcademy();school=null;academy=null;game.load(initial);for(const m of history)game.move({from:m.from,to:m.to,...(m.promotion?{promotion:m.promotion}:{})});for(const [key,value] of Object.entries(g.getHeaders()))game.setHeader(key,value);mode='local';imported=true;matchClock=null;clockOutcome=null;humanColor='w';flipped=false;last=game.history({verbose:true}).at(-1)||null;selected=hintMove=null;busy=false;$('pgnDialog').close();openLocalBoard('PGN');}catch(e){$('pgnError').textContent=translate('PGN inválido')+': '+e.message;}};
+function exportCurrentPGN(){const blob=new Blob([game.pgn()],{type:'application/x-chess-pgn;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='peba-chess.pgn';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+$('exportGame').onclick=$('exportResult').onclick=exportCurrentPGN;
