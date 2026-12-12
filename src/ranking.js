@@ -1,7 +1,9 @@
 export const values=Object.freeze({p:1,n:3,b:3,r:5,q:9,k:0});
 export function capturedMaterial(history){const result={w:{pieces:[],points:0},b:{pieces:[],points:0}};for(const m of history){if(m.captured&&values[m.captured]!==undefined&&result[m.color]){result[m.color].pieces.push(m.captured);result[m.color].points+=values[m.captured];}}for(const c of ['w','b'])result[c].pieces.sort((a,b)=>values[b]-values[a]);return result;}
 export function elo(a,b,score,k=32){return Math.round(k*(score-1/(1+10**((b-a)/400))));}
-export function rankName(r){return r>=2400?'Elite':r>=2000?'Especialista':r>=1600?'Avançado':r>=1200?'Intermediário':'Aprendiz';}
+export const rankTiers=Object.freeze([{min:-Infinity,name:'Escudeiro'},{min:800,name:'Soldado'},{min:1000,name:'Cavaleiro'},{min:1300,name:'Barão'},{min:1500,name:'Visconde'},{min:1700,name:'Conde'},{min:1900,name:'Marquês'},{min:2100,name:'Duque'},{min:2300,name:'Príncipe'},{min:2500,name:'Rei'},{min:2700,name:'Imperador'}].map(Object.freeze));
+export function rankName(r){return Number.isFinite(r)?rankTiers.findLast(t=>r>=t.min).name:'Não classificado';}
+export function resultKind(winner,human){return !winner?'draw':human&&human!==winner?'defeat':'victory';}
 
 export const RESULT_LIMIT=500;
 export function replayRatings(rows){const ratings=Object.create(null),initial=()=>({elo:1200,games:0,wins:0,draws:0,losses:0});for(const [id,r] of Object.entries(rows||{}).sort((a,b)=>a[1].completedAt-b[1].completedAt||a[0].localeCompare(b[0]))){if(!r.white||!r.black||r.white===r.black||![0,.5,1].includes(r.score))continue;const a=ratings[r.white]??=initial(),b=ratings[r.black]??=initial(),d=elo(a.elo,b.elo,r.score);for(const [p,score,delta] of [[a,r.score,d],[b,1-r.score,-d]]){p.elo+=delta;p.games++;p.wins+=Number(score===1);p.draws+=Number(score===.5);p.losses+=Number(score===0);}}return ratings;}
