@@ -1,6 +1,6 @@
 /* Public Firebase web app identifiers; authorization is enforced by database rules. */
 export default {
-  "apiKey": "AIzaSyCxCzvAhMqR4c1SP_jJc7cv5SVf8SOEhJs",
+  "apiKey": "",
   "authDomain": "peba-chess.firebaseapp.com",
   "databaseURL": "https://peba-chess-default-rtdb.firebaseio.com",
   "projectId": "peba-chess",
