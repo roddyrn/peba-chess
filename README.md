@@ -149,3 +149,6 @@ Online lobby separates identity, nickname editing, ranking and matchmaking; prof
 
 ### Next homologation: preserve board during mate cinematic
 All non-combatant pieces remain visible and stationary in their final board positions, including natural foreground occlusion. Only the two transforming pieces shrink/hide as their warrior models appear. Added visibility counters and regression coverage. No workflow trigger changed.
+
+### Firebase web key rotation
+Set VITE_FIREBASE_API_KEY in GitHub Actions repository variables before publishing; for local development use .env.local (ignored by Git). No hardcoded fallback key. Firebase Web keys remain visible in compiled browser JavaScript; restrict API and website access, and enforce database rules. Test anonymous login, profile persistence and multiplayer with the new key before revoking the old key. Existing Git history may contain the revoked key. Keep the same Firebase project.
