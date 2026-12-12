@@ -155,3 +155,6 @@ Set VITE_FIREBASE_API_KEY in GitHub Actions repository variables before publishi
 
 ### Account recovery (next homologation)
 Enable Email/Password provider in Firebase Authentication. Anonymous players may link email/password with linkWithCredential, preserving their UID and ledger-derived Elo. Existing accounts sign in explicitly; no client-side merging or score transfer. Password reset and email verification use Firebase Auth. Account switching is blocked in active rooms; passwords are never stored in RTDB. Physical and end-to-end authentication testing pending. Historical unlinked accounts cannot be recovered by nickname alone.
+
+### 0.6.12 visitor identity
+Publish database.rules.json before visitor lobby/ranking validation. Only bounded public lobby and result queries and individual nickname profiles become publicly readable; no email or password is stored in those paths. All writes remain authenticated. Guest account created only on explicit room creation/join, not browsing or nickname save. Local preview at 127.0.0.1:4173 targets demo Firebase emulators; npm run test:e2e starts both emulators. No automatic cleanup; before launch export Authentication users and RTDB, identify test UIDs and dependent records, and delete only approved test data using console/Admin SDK in a trusted environment. Never delete real ranked guests automatically.
