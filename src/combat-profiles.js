@@ -29,3 +29,6 @@ export function cinematicTime(elapsed){const t=Math.max(0,elapsed);return t<=1.2
 
 // Shared defender response: intensity scales recoil, not the final grounded fall.
 export function defenderPose(type,t){const power=combatProfiles[type].impact;const recoil=smooth(6.5,6.82,t)*(1-.35*smooth(6.82,7.8,t)),fall=smooth(8,9.5,t);return {recoil,fall,pitch:-.43*power*recoil*(1-fall)-Math.PI/2*fall,roll:.19*power*recoil*(1-fall),offset:(.22+.13*power)*smooth(6.5,7.35,t),lift:.10*Math.sin(Math.PI*fall),flash:power*Math.max(0,1-(t-6.5)*4)*(t>=6.5?1:0)};}
+
+// Portrait framing angles favor depth rather than pushing characters off narrow screens.
+export function cinematicCamera(t,aspect){const narrow=Math.max(0,Math.min(1,(1.1-aspect)/.65)),approach=smooth(0,2.8,t),action=smooth(3.5,6,t),out=smooth(8.1,10.2,t);return {angle:.72*(1-approach)-.24*action+.30*out+narrow*.50*approach*(1-out),center:.5+.05*action*(1-out),height:.98-.26*out,margin:1.13+narrow*.06};}
