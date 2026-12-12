@@ -8,3 +8,7 @@ export function replaySnapshot(s){if(!s||!['local','computer'].includes(s.mode)|
 export function importPGN(text){if(typeof text!=='string'||text.length>150000)throw Error('Invalid PGN');const g=new Chess();g.loadPgn(text,{strict:false});if(!g.history().length)throw Error('Empty PGN');return g;}
 export function quality(loss){return loss===null?'Indeterminado':loss>=250?'Erro grave':loss>=120?'Erro':loss>=60?'Imprecisão':loss<=15?'Excelente lance':'Bom lance';}
 export function accuracy(losses){const valid=losses.filter(v=>Number.isFinite(v)&&v>=0);return valid.length?Math.round(valid.reduce((a,v)=>a+100*Math.exp(-v/180),0)/valid.length):null;}
+
+// Reconstruct a synchronized clock exclusively from committed server timestamps.
+export function onlineClock(room){if(!room?.black||!room.startedAt||!timeControls[room.control])return null;let c=newClock(room.control,room.startedAt);for(let i=1;i<=room.ply;i++){const m=room.moves[i];if(!Number.isFinite(m.at)||m.at<c.at)return null;const next=advanceClock(c,c.turn,m.at);if(next.turn===c.turn)return null;c=next;}return c;}
+export function onlineOutcome(room){const end=room?.ending;if(!end)return null;if(end.kind==='resign')return {reason:'Desistência',winner:end.by===room.white?'b':'w'};if(end.kind==='draw')return {reason:'Empate por acordo',winner:null};if(end.kind==='flag')return {reason:'Tempo esgotado',winner:room.turn==='w'?'b':'w'};return null;}
