@@ -22,3 +22,7 @@ export function resolveClips(type,clips){
 
 // Heading is measured from +Z; forward corrects the GLB's authored facing axis.
 export function facingYaw(type,from,to,offset=0){const p=combatProfiles[type];if(!p)throw Error('Unknown character '+type);return Math.atan2(to.x-from.x,to.z-from.z)+p.forward+offset;}
+
+// Canonical choreography stays shared by game and arena; compress only the reveal/approach.
+export const cinematicDuration=8.4;
+export function cinematicTime(elapsed){const t=Math.max(0,elapsed);return t<=1.2?t*2.5:t<=2.5?3+(t-1.2)*2/1.3:t+2.5;}
