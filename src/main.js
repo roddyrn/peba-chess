@@ -286,3 +286,5 @@ function exportCurrentPGN(){const blob=new Blob([game.pgn()],{type:'application/
 $('exportGame').onclick=$('exportResult').onclick=exportCurrentPGN;
 
 installDifficultyLab();
+function paintDifficultyTarget(){const p=difficultyProfiles[$('level').value];$('difficultyTarget').textContent=p?.target==='Máximo'?translate('Força máxima da engine'):translate('Meta de força (não calibrada)')+' · '+p?.target+' Elo';}
+$('level').addEventListener('change',paintDifficultyTarget);$('resetPreferences').addEventListener('click',paintDifficultyTarget);document.addEventListener('peba-language',paintDifficultyTarget);paintDifficultyTarget();
