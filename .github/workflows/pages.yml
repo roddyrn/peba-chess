@@ -45,6 +45,7 @@ jobs:
           name: character-model-audit
           path: model-audit/report.json
           if-no-files-found: warn
+      - run: npm run build:qa
       - run: node scripts/verify-dist.mjs
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
@@ -72,11 +73,11 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Verify live laboratory
+      - name: Verify public player release
         run: |
           for attempt in $(seq 1 12); do
-            if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/lab.html?revision=${{ github.sha }}" -o /tmp/peba-lab.html && grep -q 'ESTÚDIO 01.2' /tmp/peba-lab.html; then
-              if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/studio02.html?revision=${{ github.sha }}" -o /tmp/peba-studio02.html && grep -q 'ESTÚDIO 02.0' /tmp/peba-studio02.html; then if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/?revision=${{ github.sha }}" -o /tmp/peba-game.html && grep -q 'PEBA CHESS · 0.6.23' /tmp/peba-game.html; then if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/release.json?revision=${{ github.sha }}" -o /tmp/peba-release.json && python -c 'import json; assert json.load(open("/tmp/peba-release.json"))["version"] == "0.6.23"'; then if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/battle.html?revision=${{ github.sha }}" -o /tmp/peba-battle.html && grep -q 'ROYAL BATTLE 01' /tmp/peba-battle.html; then if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/characters.html?revision=${{ github.sha }}" -o /tmp/peba-characters.html && grep -q 'ROYAL CHARACTER STUDIO' /tmp/peba-characters.html; then if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/arena.html?revision=${{ github.sha }}" -o /tmp/peba-arena.html && grep -q 'ROYAL BATTLE ARENA' /tmp/peba-arena.html; then echo 'Game and all studios accessible'; exit 0; fi; fi; fi; fi; fi; fi
+            if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/?revision=${{ github.sha }}" -o /tmp/peba-game.html && grep -q 'PEBA CHESS · 0.6.24' /tmp/peba-game.html && ! grep -q 'id="difficultyDiagnostics"' /tmp/peba-game.html && curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/release.json?revision=${{ github.sha }}" -o /tmp/peba-release.json && python -c 'import json; assert json.load(open("/tmp/peba-release.json"))["version"] == "0.6.24"'; then
+              echo 'Player release verified'; exit 0
             fi
             sleep 5
           done
