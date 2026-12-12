@@ -140,3 +140,6 @@ Compressed reveal/approach with shared canonical timeline, earlier strike, tight
 
 ### 0.6.7 combat refinement (pending homologation)
 Six procedural strike signatures, shared strength-dependent defender recoil, reusable 24-point impact effect and dynamic fill light in game, arena GPU resource counters, corrected one-shot arena animation flags and reach clamp. Existing 0.6.6 timing and pawn/rook changes preserved. Workflow version must be updated to 0.6.7 when homologation is authorized; no trigger touched. No physical-device validation yet.
+
+### 0.6.8 presentation package (pending homologation)
+Portrait-aware cinematic orbit and framing margin, expanded actor framing envelope, mobile alternate-frame shadow refresh during finale, synthesized character-dependent Web Audio cues on canonical battle timeline, and reduced-motion-aware result dialog transition. Audio uses existing sound preference and an unlocked AudioContext; no external sound assets. Workflow version assertions remain unchanged until authorized homologation. No trigger file touched. Build and device validation pending.
