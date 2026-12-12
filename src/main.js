@@ -190,15 +190,17 @@ window.addEventListener('resize',()=>{if(tacticActive)paintTactic2d();});
 initLanguage();paintMedals();document.addEventListener('peba-language',()=>{paintMedals();if(!$('play').hidden)syncOpenings(mode==='computer'&&$('coach').checked&&!game.isGameOver());});
 $('profileAchievements').onclick=$('openAchievements').onclick=async()=>{try{if(configured)net??=await connect();}catch{}paintMedals();$('achievementsDialog').showModal();void syncMedals();};$('closeAchievements').onclick=()=>$('achievementsDialog').close();
 
-function refreshAudioSettings(){royalAudio.configure({music:$('music').checked,effects:$('sound').checked,musicVolume:Number($('musicVolume').value),effectsVolume:Number($('effectsVolume').value)});$('toggleHomeMusic').setAttribute('aria-pressed',String($('music').checked));$('toggleHomeMusic').textContent=$('music').checked?'Música dos menus: ligada':'Música dos menus: desligada';}
+function refreshAudioSettings(){royalAudio.configure({music:$('music').checked,effects:$('sound').checked,musicVolume:Number($('musicVolume').value),effectsVolume:Number($('effectsVolume').value)});$('toggleHomeMusic').setAttribute('aria-pressed',String($('music').checked));updateMusicIcon();}
 for(const id of ['music','sound','musicVolume','effectsVolume'])$(id).addEventListener('change',refreshAudioSettings);
-$('toggleHomeMusic').onclick=()=>{$('music').checked=!$('music').checked;$('music').dispatchEvent(new Event('change'));};
+function updateMusicIcon(){const b=$('toggleHomeMusic'),enabled=$('music').checked,running=royalAudio.ctx?.state==='running';const label=enabled?(running?'Música dos menus: ligada':'Toque para ativar o áudio'):'Música dos menus: desligada';b.title=translate(label);b.setAttribute('aria-label',translate(label));b.dataset.audio=enabled&&!running?'blocked':'ready';}
+royalAudio.onState=updateMusicIcon;
+$('toggleHomeMusic').onclick=()=>{if($('music').checked&&$('toggleHomeMusic').dataset.audio==='blocked'){royalAudio.unlock();return;}$('music').checked=!$('music').checked;$('music').dispatchEvent(new Event('change'));if($('music').checked)royalAudio.unlock();};
 refreshAudioSettings();
 royalAudio.setScreen([...document.querySelectorAll('.screen')].find(x=>!x.hidden)?.id||'home');
-document.addEventListener('pointerdown',()=>royalAudio.unlock(),{capture:true});document.addEventListener('keydown',()=>royalAudio.unlock(),{capture:true});
-document.addEventListener('click',e=>{royalAudio.unlock();const b=e.target.closest?.('button,summary');if(b&&!b.closest('#board,#sceneHost,#legalDestinations')&&!b.disabled)royalAudio.play('ui');},true);
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.target.closest?.('#toggleHomeMusic'))royalAudio.unlock();},{capture:true});document.addEventListener('touchend',e=>{if(!e.target.closest?.('#toggleHomeMusic'))royalAudio.unlock();},{capture:true,passive:true});document.addEventListener('keydown',()=>royalAudio.unlock(),{capture:true});
+document.addEventListener('click',e=>{if(!e.target.closest?.('#toggleHomeMusic'))royalAudio.unlock();const b=e.target.closest?.('button,summary');if(b&&!b.closest('#board,#sceneHost,#legalDestinations')&&!b.disabled)royalAudio.play('ui');},true);
 document.addEventListener('change',e=>{if(e.target.matches('select,input[type=checkbox]'))royalAudio.play('ui');});
-document.addEventListener('visibilitychange',()=>royalAudio.setHidden(document.hidden));
+document.addEventListener('visibilitychange',()=>{royalAudio.setHidden(document.hidden);updateMusicIcon();});window.addEventListener('pageshow',()=>{royalAudio.setHidden(document.hidden);updateMusicIcon();});
 
 function stopLessonAuto(){clearInterval(lessonTimer);lessonTimer=null;const b=$('tacticAuto');if(b){b.textContent='▶';b.setAttribute('aria-pressed','false');}}
 $('tacticAuto').onclick=()=>{if(lessonTimer){stopLessonAuto();return;}if(!tacticActive)return;if(tacticStep>=tacticFrames.length-1){tacticStep=0;drawTactic();}$('tacticAuto').textContent='Ⅱ';$('tacticAuto').setAttribute('aria-pressed','true');lessonTimer=setInterval(()=>{if(!tacticActive||tacticStep>=tacticFrames.length-1){stopLessonAuto();return;}tacticStep++;drawTactic();},Number($('tacticSpeed').value));};
