@@ -1,3 +1,4 @@
+import {medalSVG} from './medal-art.js';
 import {medals,earnedMedals,readMedals,storeMedals} from './achievements.js';
 import {initLanguage,currentLanguage,translate} from './i18n.js';
 import {proveMate,assessCandidate} from './tactical-validation.js';
@@ -117,8 +118,10 @@ function renderLegalMoves(targets){const panel=$('legalMoves'),list=$('legalDest
 var finaleKey,finaleTimer,finaleEpoch=0;
 function cancelFinale(){$('sceneHost').dataset.finale='idle';finaleEpoch++;clearTimeout(finaleTimer);finaleKey=null;scene3d?.stopFinale();if($('matchResult').open)$('matchResult').close();$('finaleBanner').hidden=true;}
 function medalOwner(){return net?.uid||'device';}
-function paintMedals(){const list=$('medalList'),ids=readMedals(medalOwner());list.replaceChildren();for(const [id,labels] of Object.entries(medals)){const tile=document.createElement('div');tile.className='medal-tile'+(ids.includes(id)?' earned':'');tile.dataset.noTranslate='true';const title=document.createElement('strong');title.textContent=(ids.includes(id)?'◆ ':'◇ ')+labels[['pt','en','es'].indexOf(currentLanguage())];tile.append(title);list.append(tile);}$('medalCount').textContent=ids.length+' / '+Object.keys(medals).length;}
-function awardFinishedMatch(){const panel=$('resultMedals');panel.replaceChildren();panel.hidden=true;if(mode!=='computer'&&mode!=='online')return;const color=mode==='computer'?humanColor:myColor;if(!color)return;const ids=earnedMedals(game.history({verbose:true}),color);if(!ids.length)return;const fresh=storeMedals(medalOwner(),ids);if(!fresh.length)return;panel.hidden=false;const heading=document.createElement('strong');heading.textContent='Nova conquista';panel.append(heading);for(const id of fresh){const p=document.createElement('p');p.dataset.noTranslate='true';p.textContent='◆ '+medals[id][['pt','en','es'].indexOf(currentLanguage())];panel.append(p);}paintMedals();}
+const medalStates={pt:['Bloqueada','Conquistada','Finalize uma partida com esta técnica de xeque-mate.'],en:['Locked','Earned','Finish a game with this checkmate technique.'],es:['Bloqueada','Conseguida','Finaliza una partida con esta técnica de mate.']};
+function makeMedalTile(id,earned,celebrate=false){const lang=currentLanguage(),index=['pt','en','es'].indexOf(lang),labels=medalStates[lang]||medalStates.pt,tile=document.createElement('article');tile.className='medal-tile '+(earned?'earned':'locked')+(celebrate?' just-earned':'');tile.dataset.medal=id;tile.dataset.noTranslate='true';const art=document.createElement('div');art.className='medal-art';art.innerHTML=medalSVG(id);const title=document.createElement('strong');title.textContent=medals[id][index<0?0:index];const state=document.createElement('small');state.className='medal-state';state.textContent=labels[earned?1:0];tile.setAttribute('aria-label',title.textContent+' · '+state.textContent);tile.title=labels[2];tile.append(art,title,state);return tile;}
+function paintMedals(){const list=$('medalList'),ids=readMedals(medalOwner());list.replaceChildren(...Object.keys(medals).map(id=>makeMedalTile(id,ids.includes(id))));const count=ids.length+' / '+Object.keys(medals).length;$('medalCount').textContent=count;$('profileMedalCount').textContent=count;}
+function awardFinishedMatch(){const panel=$('resultMedals');panel.replaceChildren();panel.hidden=true;if(mode!=='computer'&&mode!=='online')return;const color=mode==='computer'?humanColor:myColor;if(!color)return;const ids=earnedMedals(game.history({verbose:true}),color);if(!ids.length)return;const fresh=storeMedals(medalOwner(),ids);if(!fresh.length)return;panel.hidden=false;const heading=document.createElement('strong');heading.textContent='Nova conquista';const gallery=document.createElement('div');gallery.className='medal-celebration';gallery.append(...fresh.map(id=>makeMedalTile(id,true,true)));panel.append(heading,gallery);paintMedals();}
 function queueFinale(){
  if($('play').hidden||!game.isGameOver())return;
  const key=game.fen();if(finaleKey===key)return;finaleKey=key;
@@ -171,4 +174,4 @@ $('tacticPrev').onclick=()=>{if(tacticStep>0){tacticStep--;drawTactic();}};$('ta
 window.addEventListener('resize',()=>{if(tacticActive)paintTactic2d();});
 
 initLanguage();paintMedals();document.addEventListener('peba-language',paintMedals);
-$('openAchievements').onclick=async()=>{try{if(configured)net??=await connect();}catch{}paintMedals();$('achievementsDialog').showModal();};$('closeAchievements').onclick=()=>$('achievementsDialog').close();
+$('profileAchievements').onclick=$('openAchievements').onclick=async()=>{try{if(configured)net??=await connect();}catch{}paintMedals();$('achievementsDialog').showModal();};$('closeAchievements').onclick=()=>$('achievementsDialog').close();
