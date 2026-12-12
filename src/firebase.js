@@ -14,7 +14,7 @@ async function init(){
  const app=getApps().length?getApp():initializeApp(config),auth=getAuth(app);
  const db=getDatabase(app);if(emulator&&!auth.emulatorConfig){connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});connectDatabaseEmulator(db,'127.0.0.1',9000);}auth.languageCode='pt-BR';
  await auth.authStateReady();try{await setPersistence(auth,browserLocalPersistence);}catch(e){console.warn('Persistent authentication unavailable',e);}
- const user=auth.currentUser;const requireUser=()=>{if(!user||auth.currentUser?.uid!==requireUser())throw Error('Entre em uma conta ou inicie uma partida online.');return requireUser();};
+ const user=auth.currentUser;const requireUser=()=>{if(!user||auth.currentUser?.uid!==user.uid)throw Error('Entre em uma conta ou inicie uma partida online.');return user.uid;};
  const rr=id=>ref(db,'gamesV2/'+id);const lobbyQuery=()=>query(ref(db,'lobbyV2'),orderByChild('expiresAt'),limitToLast(50));
  const normalize=r=>{if(!r)return null;const moves=r.moves||{};const ply=Object.keys(moves).filter(k=>moves[k]).length;return {...r,moves,ply,turn:ply%2?'b':'w'}};
  const resultsQuery=()=>query(ref(db,'clubResultsV1'),orderByChild('completedAt'),limitToLast(RESULT_LIMIT));let ratingCache=null;const rankings=async(force=false)=>{if(force||!ratingCache||Date.now()-ratingCache.time>15000){const rows=(await get(resultsQuery())).val()||{};ratingCache={time:Date.now(),ratings:replayRatings(rows)};}return ratingCache.ratings;};
