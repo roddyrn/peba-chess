@@ -82,7 +82,7 @@
       }
     },
     "lobbyV2": {
-      ".read": "auth != null && query.orderByChild === 'expiresAt' && query.limitToLast != null && query.limitToLast <= 50",
+      ".read": "query.orderByChild === 'expiresAt' && query.limitToLast != null && query.limitToLast <= 50",
       ".indexOn": [
         "expiresAt"
       ],
@@ -102,7 +102,7 @@
     },
     "profilesV1": {
       "$uid": {
-        ".read": "auth != null",
+        ".read": "true",
         ".write": "auth != null && auth.uid === $uid && newData.exists()",
         ".validate": "newData.hasChildren(['name'])",
         "name": {
@@ -114,7 +114,7 @@
       }
     },
     "clubResultsV1": {
-      ".read": "auth != null && query.orderByChild === 'completedAt' && query.limitToLast != null && query.limitToLast <= 500",
+      ".read": "query.orderByChild === 'completedAt' && query.limitToLast != null && query.limitToLast <= 500",
       ".indexOn": [
         "completedAt"
       ],
