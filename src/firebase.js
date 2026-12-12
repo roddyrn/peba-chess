@@ -28,6 +28,8 @@ async function init(){
  async resetPassword(email){await sendPasswordResetEmail(auth,email);},
  async guest(){await signOut(auth);pending=null;return connect();},
  async profile(uid=user?.uid){if(!uid)return null;return (await get(ref(db,'profilesV1/'+uid))).val()||null;},
+ async achievements(){const uid=requireUser();return Object.keys((await get(ref(db,'achievementsV1/'+uid))).val()||{});},
+ async saveAchievements(ids){const uid=requireUser();await Promise.all(ids.map(async id=>{const p=ref(db,'achievementsV1/'+uid+'/'+id);if((await get(p)).exists())return;try{await set(p,true);}catch(e){if(!(await get(p)).exists())throw e;}}));},
  async saveProfile(name){await set(ref(db,'profilesV1/'+requireUser()),{name});},
  async rating(uid=user?.uid){if(!uid)return null;return (await rankings())[uid]||null;},
  async leaderboard(){return Object.fromEntries(Object.entries(await rankings(true)).sort((a,b)=>b[1].elo-a[1].elo||a[0].localeCompare(b[0])).slice(0,50));},
