@@ -56,7 +56,7 @@
         "confirmations": {
           "$uid": {
             ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && root.child('gamesV2').child($id).child('black').exists() && (root.child('gamesV2').child($id).child('white').val() === $uid || root.child('gamesV2').child($id).child('black').val() === $uid)",
-            ".validate": "newData.hasChildren(['score','ply','digest']) && root.child('gamesV2').child($id).child('moves').child(newData.child('ply').val() + '').exists() && !root.child('gamesV2').child($id).child('moves').child((newData.child('ply').val() + 1) + '').exists()",
+            ".validate": "newData.hasChildren(['score','ply','digest']) && root.child('gamesV2').child($id).child('moves').child(newData.child('ply').val() + '').exists() && !root.child('gamesV2').child($id).child('moves').child((newData.child('ply').val() + 1) + '').exists() && (!root.child('gamesV2').child($id).child('ending').exists() || (root.child('gamesV2').child($id).child('ending').child('ply').val() === newData.child('ply').val() && newData.child('score').val() === (root.child('gamesV2').child($id).child('ending').child('kind').val() === 'draw' ? 0.5 : (root.child('gamesV2').child($id).child('ending').child('by').val() === root.child('gamesV2').child($id).child('white').val() ? 0 : 1))))",
             "score": {
               ".validate": "newData.val() === 0 || newData.val() === 0.5 || newData.val() === 1"
             },
