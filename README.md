@@ -137,3 +137,6 @@ Pawn GLB audited node 82 / mesh 4 `Cylinder001__0` removed from visibility and b
 
 ### 0.6.6 cinematic package (not yet homologated)
 Compressed reveal/approach with shared canonical timeline, earlier strike, tighter camera, short-distance reach protection, distance-dependent rook gait, one-shot arena attacks/reactions, and corrected rook fixture routing. Existing pawn/rook adjustments retained. Workflow live version assertions remain at 0.6.5 deliberately until the next authorized homologation trigger; update them to 0.6.6 before that run. No trigger file touched.
+
+### 0.6.7 combat refinement (pending homologation)
+Six procedural strike signatures, shared strength-dependent defender recoil, reusable 24-point impact effect and dynamic fill light in game, arena GPU resource counters, corrected one-shot arena animation flags and reach clamp. Existing 0.6.6 timing and pawn/rook changes preserved. Workflow version must be updated to 0.6.7 when homologation is authorized; no trigger touched. No physical-device validation yet.
