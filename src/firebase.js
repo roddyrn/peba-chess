@@ -43,6 +43,8 @@ async function init(){
  async advertise(id,name){const p=ref(db,'lobbyV2/'+id);let active=true,queue=Promise.resolve();const refresh=()=>{queue=queue.then(async()=>{if(!active)return;await onDisconnect(p).remove();if(active)await set(p,{name,expiresAt:Date.now()+120000})}).catch(console.warn)};const unsub=onValue(ref(db,'.info/connected'),s=>{if(s.val())refresh()});const timer=setInterval(refresh,45000);return async()=>{active=false;clearInterval(timer);unsub();await queue;await remove(p);await onDisconnect(p).cancel()}},
  watch(id,fn,err){return onValue(rr(id),s=>fn(normalize(s.val())),err)},
  connection(fn){return onValue(ref(db,'.info/connected'),s=>fn(s.val()===true))},
+ async offerRematch(id){await set(ref(db,'gamesV2/'+id+'/rematchOffer'),requireUser());},
+ async linkRematch(id,next){await set(ref(db,'gamesV2/'+id+'/rematch'),next);},
  async action(id,kind,ply){const uid=requireUser();await set(ref(db,'gamesV2/'+id+'/actions/'+uid),{kind,ply});},
  async end(id,kind,ply){await set(ref(db,'gamesV2/'+id+'/ending'),{kind,ply,by:requireUser()});},
  watchTime(fn){return onValue(ref(db,'.info/serverTimeOffset'),s=>fn(Number(s.val())||0));},
