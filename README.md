@@ -134,3 +134,6 @@ No Cloud Functions, Blaze, paid API or billing dependency. Firebase Spark Authen
 
 ### 0.6.5 physical-device corrections (pending next homologation)
 Pawn GLB audited node 82 / mesh 4 `Cylinder001__0` removed from visibility and bounds in gameplay and arena. Other pawn accessories preserved: no evidence they are display supports. Rook authored forward corrected by PI; actual GLB only has Idle, so a procedural gait uses named thigh and lower-leg bones, with pose restoration before mixer update. Physical device verification still required. No workflow trigger modified.
+
+### 0.6.6 cinematic package (not yet homologated)
+Compressed reveal/approach with shared canonical timeline, earlier strike, tighter camera, short-distance reach protection, distance-dependent rook gait, one-shot arena attacks/reactions, and corrected rook fixture routing. Existing pawn/rook adjustments retained. Workflow live version assertions remain at 0.6.5 deliberately until the next authorized homologation trigger; update them to 0.6.6 before that run. No trigger file touched.
