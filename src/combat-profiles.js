@@ -26,3 +26,6 @@ export function facingYaw(type,from,to,offset=0){const p=combatProfiles[type];if
 // Canonical choreography stays shared by game and arena; compress only the reveal/approach.
 export const cinematicDuration=8.4;
 export function cinematicTime(elapsed){const t=Math.max(0,elapsed);return t<=1.2?t*2.5:t<=2.5?3+(t-1.2)*2/1.3:t+2.5;}
+
+// Shared defender response: intensity scales recoil, not the final grounded fall.
+export function defenderPose(type,t){const power=combatProfiles[type].impact;const recoil=smooth(6.5,6.82,t)*(1-.35*smooth(6.82,7.8,t)),fall=smooth(8,9.5,t);return {recoil,fall,pitch:-.43*power*recoil*(1-fall)-Math.PI/2*fall,roll:.19*power*recoil*(1-fall),offset:(.22+.13*power)*smooth(6.5,7.35,t),lift:.10*Math.sin(Math.PI*fall),flash:power*Math.max(0,1-(t-6.5)*4)*(t>=6.5?1:0)};}
