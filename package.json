@@ -1,6 +1,6 @@
 {
   "name": "peba-chess",
-  "version": "0.6.23",
+  "version": "0.6.24",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,7 +16,8 @@
     "prestart": "npm run assets && npm run audit:models && npm run engine:assets",
     "predev": "npm run assets && npm run audit:models && npm run engine:assets",
     "audit:models": "node scripts/audit-models.mjs",
-    "engine:assets": "node scripts/stockfish-assets.mjs"
+    "engine:assets": "node scripts/stockfish-assets.mjs",
+    "build:qa": "vite build --mode qa"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
