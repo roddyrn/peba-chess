@@ -77,5 +77,6 @@ export const extraRows = [
 ['Confirmando resultado para o ranking…','Confirming result for rankings…','Confirmando resultado para la clasificación…'],['Resultado registrado no ranking do clube.','Result recorded in the club ranking.','Resultado registrado en la clasificación del club.'],
 ['Aguardando confirmação do adversário para classificar.','Waiting for opponent confirmation to rank.','Esperando confirmación del rival para clasificar.'],
 ['Última avaliação calculada · posição anterior','Last evaluation · previous position','Última evaluación · posición anterior'],
-['Analisando posições com Stockfish…','Analyzing positions with Stockfish…','Analizando posiciones con Stockfish…']
+['Analisando posições com Stockfish…','Analyzing positions with Stockfish…','Analizando posiciones con Stockfish…'],
+['Abertura ainda não identificada','Opening not yet identified','Apertura aún no identificada'],['Abertura identificada','Identified opening','Apertura identificada'],['Continuações teóricas possíveis','Possible theoretical continuations','Continuaciones teóricas posibles'],['Variante teórica · respostas ilustrativas, não obrigatórias','Theoretical line · illustrative, non-forced replies','Variante teórica · respuestas ilustrativas, no forzadas']
 ];
