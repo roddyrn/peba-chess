@@ -146,3 +146,6 @@ Portrait-aware cinematic orbit and framing margin, expanded actor framing envelo
 
 ### 0.6.9 homologation
 Online lobby separates identity, nickname editing, ranking and matchmaking; profile/rating reads are independent, with explicit save feedback. Mate finale preloads immediate mating candidates and attempts board cinematic if character loading fails. Production database rules reported published by owner; deployment not performed by this workflow. Physical validation pending.
+
+### Next homologation: preserve board during mate cinematic
+All non-combatant pieces remain visible and stationary in their final board positions, including natural foreground occlusion. Only the two transforming pieces shrink/hide as their warrior models appear. Added visibility counters and regression coverage. No workflow trigger changed.
