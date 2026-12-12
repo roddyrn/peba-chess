@@ -1,1 +1,1 @@
-0.6.13 — homologação após correção da consulta de contas no emulador Auth — 2026-12-12
+0.6.16 — corrigir acesso ao diagnóstico nos seis testes cinematográficos (Action #64)
