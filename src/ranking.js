@@ -9,7 +9,7 @@ export const RESULT_LIMIT=500;
 // Fixed UTC transition; historical results retain the original starting rating and K.
 export const RATING_CUTOVER=Date.UTC(2026,11,13,0,0,0);
 export const INITIAL_ELO=600;
-export function ratingK(p){return p.games<10?80:p.games<30?40:p.elo>=2400?16:32;}
+export function ratingK(p){return !p.legacy&&p.games<10?80:!p.legacy&&p.games<30?40:p.elo>=2400?16:32;}
 export function ratingTitle(p){return !p?'Não classificado':p.provisional?'Em classificação':rankName(p.elo);}
 export function replayRatings(rows){const ratings=Object.create(null);for(const [id,r] of Object.entries(rows||{}).sort((a,b)=>a[1].completedAt-b[1].completedAt||a[0].localeCompare(b[0]))){if(!r.white||!r.black||r.white===r.black||![0,.5,1].includes(r.score)||!Number.isFinite(r.completedAt))continue;const legacy=r.completedAt<RATING_CUTOVER,initial=()=>({elo:legacy?1200:INITIAL_ELO,games:0,wins:0,draws:0,losses:0,legacy,provisional:!legacy});const a=ratings[r.white]??=initial(),b=ratings[r.black]??=initial();const da=elo(a.elo,b.elo,r.score,legacy?32:ratingK(a)),db=legacy?-da:elo(b.elo,a.elo,1-r.score,ratingK(b));for(const [p,score,delta] of [[a,r.score,da],[b,1-r.score,db]]){p.elo=legacy?p.elo+delta:Math.max(100,p.elo+delta);p.games++;p.wins+=Number(score===1);p.draws+=Number(score===.5);p.losses+=Number(score===0);p.provisional=!p.legacy&&p.games<10;}}return ratings;}
 
