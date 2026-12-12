@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {automaticLanguage,translate,countryLanguage} from '../src/i18n.js';
+test('automatic locale respects browser and uses country fallback',()=>{assert.equal(automaticLanguage(['pt-BR'],'US'),'pt');assert.equal(automaticLanguage(['ja-JP'],'MX'),'ja');assert.equal(automaticLanguage([],'US'),'en');assert.equal(countryLanguage('br'),'pt');});
+test('chess terms and variable messages preserve notation',()=>{assert.equal(translate('Garfo de cavalo','en'),'Knight fork');assert.equal(translate('Garfo de cavalo · Nf7','es'),'Horquilla de caballo · Nf7');assert.equal(translate('Xeque-mate — Brancas vencem','en'),'Checkmate — White wins');assert.equal(translate('Brancas jogam · Xeque','en'),'White to move · Check');assert.equal(translate('Preparação · Não existe resposta legal ao xeque.','en'),'Preparation · There is no legal response to the check.');});
+
+test('extended locale selection and fallback',()=>{assert.equal(countryLanguage('DE'),'de');assert.equal(translate('Nova partida','fr'),'Nouvelle partie');assert.equal(translate('Garfo de cavalo','ja'),'Knight fork');});

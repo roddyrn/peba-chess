@@ -1,0 +1,10 @@
+// Original vector artwork. No external asset dependencies.
+const shapes={
+p:'<circle cx="50" cy="26" r="13"/><path d="M39 39 Q44 57 31 73 L69 73 Q56 57 61 39 Z"/>',
+r:'<path d="M25 21 H37 V32 H44 V21 H56 V32 H63 V21 H75 V39 L65 48 L65 67 L72 74 H28 L35 67 V48 L25 39 Z"/><path d="M35 49 H65 M35 64 H65" fill="none"/>',
+n:'<path d="M28 74 Q27 58 45 48 L38 43 L25 48 L20 39 L39 20 L43 11 L51 21 Q74 23 77 49 L75 74 Z"/><path d="M48 31 Q61 32 64 53 M30 39 L35 36" fill="none"/><circle cx="44" cy="30" r="2.4" fill="var(--ink)"/>',
+b:'<path d="M50 13 Q70 27 62 43 Q60 49 55 51 Q57 64 70 74 H30 Q43 64 45 51 Q30 44 38 29 Z"/><circle cx="50" cy="12" r="4"/><path d="M57 23 L45 38" fill="none"/>',
+q:'<path d="M22 28 L38 48 L50 22 L62 48 L78 28 L67 70 L33 70 Z"/><circle cx="22" cy="25" r="4"/><circle cx="50" cy="19" r="4"/><circle cx="78" cy="25" r="4"/><path d="M34 58 H66" fill="none"/>',
+k:'<path d="M47 10 H53 V19 H62 V25 H53 V34 H47 V25 H38 V19 H47 Z"/><path d="M50 37 Q33 20 26 39 Q22 51 40 62 L34 74 H66 L60 62 Q78 51 74 39 Q67 20 50 37 Z"/><path d="M50 37 V58 M39 63 H61" fill="none"/>'
+};
+export function pieceSVG(type,color,style='classic',id='p'){const white=color==='w';const metal=style==='metal';const pal=metal?(white?['#fff5cc','#b39a56','#70592a']:['#bac5cb','#49565e','#202b33']):(white?['#fff9e9','#dfcba8','#8d7451']:['#66645c','#292a27','#0c0e0d']);const ink=white?'#6e5639':'#0c0e0d';return '<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="--ink:'+ink+'"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="'+pal[2]+'"/><stop offset=".35" stop-color="'+pal[0]+'"/><stop offset=".65" stop-color="'+pal[1]+'"/><stop offset="1" stop-color="'+pal[2]+'"/></linearGradient></defs><g fill="url(#'+id+')" stroke="'+ink+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">'+shapes[type]+'<path d="M30 72 H70 L74 78 H26 Z"/><path d="M26 78 H74 Q80 81 79 88 H21 Q20 81 26 78 Z"/><path d="M21 88 H79 V92 H21 Z"/></g><path d="M29 82 H69" stroke="'+pal[0]+'" opacity=".65" stroke-width="1.5" fill="none"/></svg>'}

@@ -1,0 +1,1 @@
+0.6.16 — corrigir acesso ao diagnóstico nos seis testes cinematográficos (Action #64)

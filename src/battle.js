@@ -1,0 +1,11 @@
+import {Chess} from 'chess.js';import {createScene} from './battle-scene.js';import {initial,createMate,squarePosition} from './battle-plan.js';import './battle.css';
+const $=id=>document.getElementById(id),host=$('battleHost');let scene,game=new Chess(initial),last=null,epoch=0,playing=false;
+function sync(){scene.sync({fen:game.fen(),pieces:game.board().flat().filter(Boolean),selected:null,targets:[],move:last,hint:null,check:game.isCheck()?game.board().flat().find(p=>p?.type==='k'&&p.color===game.turn())?.square:null,flipped:false,style:'metal',theme:'royal',camera:'angle'})}
+function buttons(){ $('playBattle').disabled=!scene||playing;$('skipBattle').disabled=!playing;$('resetBattle').disabled=!scene; }
+function reset(){epoch++;playing=false;game=new Chess(initial);last=null;scene.releaseShot();sync();$('caption').textContent='Pronto · cavalo d6 → f7';$('result').textContent='';host.dataset.phase='ready';buttons()}
+function finish(){epoch++;playing=false;const mate=createMate();game=mate.game;last=mate.move;scene.releaseShot();sync();$('caption').textContent='Xeque-mate';$('result').textContent='Brancas vencem · '+last.san;host.dataset.phase='complete';buttons()}
+async function play(){reset();const token=++epoch;playing=true;buttons();const phase=(id,label)=>{host.dataset.phase=id;$('caption').textContent=label};const wait=ms=>new Promise(r=>setTimeout(r,ms));const at=(sq,dx,dy,dz,zoom)=>{const [x,,z]=squarePosition(sq);scene.shot([x+dx,dy,z+dz],[x,.5,z],zoom)};
+phase('reveal','01 · Revelação do cavalo');at('d6',3,4,5,1.55);await wait(1800);if(token!==epoch)return;
+const mate=createMate();game=mate.game;last=mate.move;sync();phase('move','02 · O lance decisivo');scene.shot([0,12,10],[0,.1,0],1);await wait(1600);if(token!==epoch)return;
+phase('king','03 · O rei em xeque-mate');at('h8',-3,4,5,1.55);await wait(2400);if(token!==epoch)return;finish()}
+$('playBattle').onclick=play;$('skipBattle').onclick=finish;$('resetBattle').onclick=reset;async function boot(){try{createMate();scene=await createScene(host,()=>{});reset()}catch(e){$('caption').textContent='Falha: '+e.message;host.dataset.phase='error'}}boot();host.addEventListener('scene-lost',()=>{epoch++;playing=false;scene?.dispose();scene=null;buttons();$('caption').textContent='Contexto gráfico perdido. Reabra a página.'});

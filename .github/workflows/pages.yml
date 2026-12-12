@@ -1,0 +1,83 @@
+name: Build and Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [teste]
+    paths: ['.github/workflows/pages.yml', '.github/homologation.txt']
+concurrency:
+  group: peba-pages-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm test
+      - run: npm run test:rules
+      - name: Validate Firebase web configuration
+        env:
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+        run: |
+          if [[ ! "$VITE_FIREBASE_API_KEY" =~ ^AIza[A-Za-z0-9_-]{35}$ ]]; then
+            echo '::error::Missing or malformed VITE_FIREBASE_API_KEY repository variable'
+            exit 1
+          fi
+      - run: npm run build
+        env:
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_DATABASE_URL: ${{ vars.VITE_FIREBASE_DATABASE_URL }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: character-model-audit
+          path: model-audit/report.json
+          if-no-files-found: warn
+      - run: node scripts/verify-dist.mjs
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-test-results
+          path: test-results/
+          if-no-files-found: ignore
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/teste'
+        with:
+          path: dist
+  deploy:
+    if: github.ref == 'refs/heads/teste'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify live laboratory
+        run: |
+          for attempt in $(seq 1 12); do
+            if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/lab.html?revision=${{ github.sha }}" -o /tmp/peba-lab.html && grep -q 'ESTÚDIO 01.2' /tmp/peba-lab.html; then
+              if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/studio02.html?revision=${{ github.sha }}" -o /tmp/peba-studio02.html && grep -q 'ESTÚDIO 02.0' /tmp/peba-studio02.html; then if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/?revision=${{ github.sha }}" -o /tmp/peba-game.html && grep -q 'PEBA CHESS · 0.6.19' /tmp/peba-game.html; then if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/release.json?revision=${{ github.sha }}" -o /tmp/peba-release.json && python -c 'import json; assert json.load(open("/tmp/peba-release.json"))["version"] == "0.6.19"'; then if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/battle.html?revision=${{ github.sha }}" -o /tmp/peba-battle.html && grep -q 'ROYAL BATTLE 01' /tmp/peba-battle.html; then if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/characters.html?revision=${{ github.sha }}" -o /tmp/peba-characters.html && grep -q 'ROYAL CHARACTER STUDIO' /tmp/peba-characters.html; then if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/arena.html?revision=${{ github.sha }}" -o /tmp/peba-arena.html && grep -q 'ROYAL BATTLE ARENA' /tmp/peba-arena.html; then echo 'Game and all studios accessible'; exit 0; fi; fi; fi; fi; fi; fi
+            fi
+            sleep 5
+          done
+          exit 1

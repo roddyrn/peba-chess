@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {inspectGlb} from '../scripts/audit-models.mjs';
+function glb(json){const payload=Buffer.from(JSON.stringify(json));const size=Math.ceil(payload.length/4)*4;const b=Buffer.alloc(20+size,32);b.write('glTF');b.writeUInt32LE(2,4);b.writeUInt32LE(b.length,8);b.writeUInt32LE(size,12);b.writeUInt32LE(0x4e4f534a,16);payload.copy(b,20);return b}
+test('audits geometry, rig, animation and external references',()=>{const r=inspectGlb(glb({asset:{version:'2.0'},accessors:[{count:6},{max:[2.5]}],meshes:[{primitives:[{attributes:{POSITION:0}}]}],nodes:[{mesh:0,skin:0}],skins:[{joints:[0,1]}],animations:[{name:'Attack',samplers:[{input:1}],channels:[{target:{path:'rotation'}}]}],images:[{uri:'texture.png'}]}),'test.glb');assert.equal(r.triangles,2);assert.equal(r.skinnedNodes,1);assert.equal(r.skins[0].joints,2);assert.equal(r.animations[0].durationSeconds,2.5);assert.deepEqual(r.externalResources,['texture.png']);});
+test('rejects corrupted header and truncated chunk',()=>{assert.throws(()=>inspectGlb(Buffer.alloc(20),'bad.glb'));const b=glb({asset:{version:'2.0'}});b.writeUInt32LE(9999,12);assert.throws(()=>inspectGlb(b,'bad.glb'));});

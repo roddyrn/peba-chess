@@ -1,0 +1,3 @@
+Chess Set geometry by Riley Queen / Poly Haven, CC0 1.0 https://polyhaven.com/a/chess_set
+Geometry distribution: https://github.com/Mike1934F/3d-chess/tree/ddd2bdd7845794c6e4ed25115c06df86a5b344d6/assets
+Only geometry is reused. Materials and game integration are original to Peba Chess. Original Poly Haven texture maps are not included.
