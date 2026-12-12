@@ -6,3 +6,6 @@ dist/
 model-audit/
 
 /public/engine/
+
+.env.*
+!.env.example
