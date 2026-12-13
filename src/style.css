@@ -130,3 +130,10 @@ main:has(#home:not([hidden])){min-height:100dvh;display:flex;flex-direction:colu
 @media(max-width:650px){#home .home-secondary{padding-top:12px;gap:0 5px}#home .home-secondary>button{font-size:11px;padding-inline:5px}#home footer{padding-top:5px}}
 
 #board.drag-mode{touch-action:none}#board.drag-mode .piece{cursor:grab}#board .drag-source .piece{opacity:.25}#board .drag-hover{outline:2px solid #c9ad78;outline-offset:-2px}.piece-drag-ghost{position:fixed!important;z-index:10000;pointer-events:none!important;transform:translate(-50%,-50%);display:grid;place-items:center;filter:drop-shadow(0 5px 6px #0008)}.piece-drag-ghost svg{width:90%;height:90%}
+
+/* Keep native iOS input focus at normal viewport scale. */
+#pgnDialog{box-sizing:border-box;max-width:calc(100vw - 24px);max-height:85dvh;overflow:auto;overscroll-behavior:contain}
+#pgnText{box-sizing:border-box;display:block;width:100%;max-width:100%;font:400 16px/1.45 system-ui,sans-serif;min-height:120px;max-height:40dvh;padding:10px;border:1px solid var(--line);border-radius:8px;overflow:auto}
+#offlineDialog textarea{font-size:16px}
+.home-tools{flex-shrink:0}
+@media(max-width:360px){.mast .brand{font-size:15px;letter-spacing:.10em}.home-tools{gap:3px}}
