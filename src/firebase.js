@@ -3,7 +3,7 @@ import {replayRatings,RESULT_LIMIT} from './ranking.js';
 import defaults from './firebase-config.js';
 import {initializeApp,getApps,getApp} from 'firebase/app';
 import {getAuth,signInAnonymously,setPersistence,browserLocalPersistence,EmailAuthProvider,linkWithCredential,signInWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,signOut,connectAuthEmulator,reload} from 'firebase/auth';
-import {getDatabase,connectDatabaseEmulator,ref,get,set,onValue,onDisconnect,serverTimestamp,push,remove,query,orderByChild,startAt,limitToLast} from 'firebase/database';
+import {getDatabase,connectDatabaseEmulator,ref,get,set,onValue,onDisconnect,serverTimestamp,push,remove,query,orderByChild,startAt,endBefore,limitToLast} from 'firebase/database';
 const emulator=location.hostname==='127.0.0.1'&&location.port==='4173';
 const config=emulator?{apiKey:'demo-peba-key',authDomain:'demo-peba-chess.firebaseapp.com',databaseURL:'https://demo-peba-chess-default-rtdb.firebaseio.com',projectId:'demo-peba-chess',appId:'demo-peba-app'}:{...defaults,...Object.fromEntries(Object.entries({apiKey:import.meta.env.VITE_FIREBASE_API_KEY,authDomain:import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,databaseURL:import.meta.env.VITE_FIREBASE_DATABASE_URL,projectId:import.meta.env.VITE_FIREBASE_PROJECT_ID,appId:import.meta.env.VITE_FIREBASE_APP_ID}).filter(([,v])=>v))};
 export const configured=Boolean(config.apiKey&&config.authDomain&&config.databaseURL&&config.projectId&&config.appId);
@@ -18,7 +18,7 @@ async function init(){
  const user=auth.currentUser;const requireUser=()=>{if(!user||auth.currentUser?.uid!==user.uid)throw Error('Entre em uma conta ou inicie uma partida online.');return user.uid;};
  const rr=id=>ref(db,'gamesV2/'+id);const lobbyQuery=()=>query(ref(db,'lobbyV2'),orderByChild('expiresAt'),limitToLast(50));
  const normalize=r=>{if(!r)return null;const moves=r.moves||{};const ply=Object.keys(moves).filter(k=>moves[k]).length;return {...r,moves,ply,turn:ply%2?'b':'w'}};
- const resultsQuery=()=>query(ref(db,'clubResultsV1'),orderByChild('completedAt'),limitToLast(RESULT_LIMIT));let ratingCache=null;const rankings=async(force=false)=>{if(force||!ratingCache||Date.now()-ratingCache.time>15000){const rows=(await get(resultsQuery())).val()||{};ratingCache={time:Date.now(),ratings:replayRatings(rows)};}return ratingCache.ratings;};
+ async function allResults(){const rows=Object.create(null);let cursor=null;for(;;){const q=query(ref(db,'clubResultsV1'),orderByChild('completedAt'),...(cursor?[endBefore(cursor.time,cursor.id)]:[]),limitToLast(RESULT_LIMIT));const snap=await get(q);let first=null,count=0;snap.forEach(child=>{const row=child.val();first??={time:row.completedAt,id:child.key};rows[child.key]=row;count++;});if(count<RESULT_LIMIT)break;if(!first||first.id===cursor?.id)throw Error('Paginação do ranking inválida');cursor=first;}return rows;}let ratingCache=null;const rankings=async(force=false)=>{if(force||!ratingCache||Date.now()-ratingCache.time>15000){const rows=await allResults();ratingCache={time:Date.now(),ratings:replayRatings(rows)};}return ratingCache.ratings;};
  return {uid:user?.uid||null,
  async startGuest(){if(!auth.currentUser)await signInAnonymously(auth);pending=null;return connect();},
  async refreshIdentity(){if(user&&auth.currentUser?.uid===requireUser())await reload(auth.currentUser);return this.identity();},
