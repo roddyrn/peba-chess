@@ -76,7 +76,7 @@ jobs:
       - name: Verify public player release
         run: |
           for attempt in $(seq 1 12); do
-            if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/?revision=${{ github.sha }}" -o /tmp/peba-game.html && grep -q 'PEBA CHESS · 0.6.28' /tmp/peba-game.html && ! grep -q 'id="difficultyDiagnostics"' /tmp/peba-game.html && curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/release.json?revision=${{ github.sha }}" -o /tmp/peba-release.json && python -c 'import json; assert json.load(open("/tmp/peba-release.json"))["version"] == "0.6.28"'; then
+            if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/?revision=${{ github.sha }}" -o /tmp/peba-game.html && grep -q 'PEBA CHESS · 0.6.29' /tmp/peba-game.html && ! grep -q 'id="difficultyDiagnostics"' /tmp/peba-game.html && curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/release.json?revision=${{ github.sha }}" -o /tmp/peba-release.json && python -c 'import json; assert json.load(open("/tmp/peba-release.json"))["version"] == "0.6.29"'; then
               echo 'Player release verified'; exit 0
             fi
             sleep 5
