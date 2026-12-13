@@ -1,2 +1,2 @@
 mode=selective:achievements
-0.6.47 — seleção local de arquivo PGN, validação, importação e concessão de Cronista Real.
+0.6.48 — celebrações sequenciais de 3 segundos, nove conquistas de vitória, níveis de dificuldade e regras Firebase.
