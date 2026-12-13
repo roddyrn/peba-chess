@@ -1,3 +1,4 @@
+import {installOfflineAssets} from './offline-assets.js';
 import {createOfflineMatch,replayOffline,applyOfflineMove,applyOfflineAction,offlineDigest,loadOfflineSaved,storeOfflineSaved,offlineRecords,cleanProfile,recoverOfflineState} from './offline-match.js';
 import {installOfflinePairing} from './offline-ui.js';
 import {opponentMove,difficultyProfiles} from './difficulty.js';
@@ -243,7 +244,7 @@ $('tacticPrev').onclick=()=>{if(tacticStep>0){tacticStep--;drawTactic();}};$('ta
 
 window.addEventListener('resize',()=>{if(tacticActive)paintTactic2d();});
 
-initLanguage();installPwaAssistant();installOfflinePairing({profile:offlineProfile,saved:loadOfflineSaved,prepare:prepareOffline,start:startOffline,state:offlineState,message:offlineMessage});paintPieceThemeGallery();paintMedals();document.addEventListener('peba-language',()=>{paintPieceThemeGallery();paintMedals();if(!$('play').hidden){paintAcademy();paintPlayerLabels();paintSelection();syncOpenings(mode==='computer'&&$('coach').checked&&!game.isGameOver());}});
+initLanguage();installPwaAssistant();installOfflineAssets(__PEBA_VERSION__);installOfflinePairing({profile:offlineProfile,saved:loadOfflineSaved,prepare:prepareOffline,start:startOffline,state:offlineState,message:offlineMessage});paintPieceThemeGallery();paintMedals();document.addEventListener('peba-language',()=>{paintPieceThemeGallery();paintMedals();if(!$('play').hidden){paintAcademy();paintPlayerLabels();paintSelection();syncOpenings(mode==='computer'&&$('coach').checked&&!game.isGameOver());}});
 $('profileAchievements').onclick=$('openAchievements').onclick=async()=>{try{if(configured)net??=await connect();}catch{}paintMedals();$('achievementsDialog').showModal();void syncMedals();};$('closeAchievements').onclick=()=>$('achievementsDialog').close();
 
 function refreshAudioSettings(){royalAudio.configure({music:$('music').checked,effects:$('sound').checked,musicVolume:Number($('musicVolume').value),effectsVolume:Number($('effectsVolume').value),effectTheme:$('soundTheme').value});$('toggleHomeMusic').setAttribute('aria-pressed',String($('music').checked));updateMusicIcon();}
