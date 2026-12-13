@@ -67,3 +67,5 @@ main,main *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none
 #accountFeedback:not(:empty){padding:10px;border:1px solid #8b826b;border-radius:8px;overflow-wrap:anywhere;color:#f2e7d0;background:#292b27}#accountFeedback[data-kind=error]{border-color:#c77d70;color:#ffd1c7}#accountFeedback[data-kind=warning]{border-color:#c9ad78;color:#f7dfac}#accountFeedback[data-kind=success]{border-color:#79a68b;color:#c4eed1}
 
 .protected-status:not([hidden]){color:#c4eed1;border:1px solid #79a68b;border-radius:8px;padding:8px 10px;font-size:.9rem}#installDialog p{line-height:1.5}#installApp:not([hidden]){border-color:#c7ab7c;color:#e4c995}
+
+#offlineDialog{max-height:85dvh;overflow:auto}#offlineDialog textarea{width:100%;font-size:.78rem;word-break:break-all}#offlineQR,#offlineVideo{display:block;max-width:100%;width:300px;margin:10px auto;border-radius:8px}#offlineQR[hidden],#offlineVideo[hidden]{display:none}.offline-actions{display:flex;gap:8px;flex-wrap:wrap}#offlineStatus{padding:10px;border:1px solid #8b826b;border-radius:8px;overflow-wrap:anywhere}
