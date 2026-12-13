@@ -16,7 +16,8 @@ export function validOfflineMessage(m){
  case 'start':case 'resume':return record(p)&&state(p.state)&&['w','b'].includes(p.hostColor);
  case 'move':return record(p)&&ply(p.ply)&&record(p.move)&&square(p.move.from)&&square(p.move.to)&&p.move.from!==p.move.to&&(p.move.promotion===undefined||['q','r','b','n'].includes(p.move.promotion))&&Number.isInteger(p.spent)&&p.spent>=0&&p.spent<=86400000&&digest(p.digest);
  case 'action':return record(p)&&ply(p.ply)&&['draw','decline','accept','resign','flag'].includes(p.kind)&&digest(p.digest);
- case 'ack':case 'sync':return record(p)&&digest(p.digest);
+ case 'ack':return record(p)&&digest(p.digest);
+ case 'sync':return record(p)&&digest(p.digest)&&(p.state===undefined||state(p.state));
  case 'rematch':return record(p)&&(p.offer===true&&p.accept===undefined||p.accept===true&&p.offer===undefined&&state(p.state));
  default:return false;
  }
