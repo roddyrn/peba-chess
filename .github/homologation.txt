@@ -1,2 +1,2 @@
 mode=selective:navigation
-0.6.41 — resgate retroativo de conquistas, painel de conta protegida clicável, verificação de identidade e prevenção de duplicidades.
+0.6.41 — correção do ciclo de vida WebRTC na recuperação, renegociação de identidade e diagnóstico de transporte após Action 93.
