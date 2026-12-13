@@ -3,8 +3,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const shots=[
  {t:0,p:[8,12,13],look:[0,0,0]}, {t:5,p:[-6,8,11],look:[0,.1,0]},
- {t:10,p:[-5,3.4,6.5],look:[.5,.65,0]}, {t:16,p:[3.4,2.2,5.1],look:[.5,.95,0]},
- {t:22,p:[2.6,1.75,4.1],look:[.5,1,0]}, {t:26,p:[2.6,1.75,4.1],look:[.5,1,0]}
+ {t:10,p:[-5,3.4,6.5],look:[.5,.65,0]}, {t:16,p:[3.4,2.2,5.1],look:[.5,.95,.5]},
+ {t:22,p:[2.6,1.75,4.1],look:[.5,1,.5]}, {t:26,p:[2.6,1.75,4.1],look:[.5,1,.5]}
 ];
 const smooth=x=>x*x*(3-2*x);
 export function homeShot(time){const t=Math.max(0,Math.min(26,time));let i=0;while(i<shots.length-2&&t>shots[i+1].t)i++;const a=shots[i],b=shots[i+1],u=smooth((t-a.t)/(b.t-a.t));return {p:a.p.map((v,j)=>v+(b.p[j]-v)*u),look:a.look.map((v,j)=>v+(b.look[j]-v)*u),fade:t<1?smooth(t):t>24?smooth((26-t)/2):1};}
@@ -33,7 +33,7 @@ export async function createHomeCinema(host,active){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');let elapsed=0,prev=0,w=0,h=0,last=0;
  function draw(now){if(disposed)return;if(!active()){dispose();return;}raf=requestAnimationFrame(draw);if(document.hidden){prev=0;return;}if(prev)elapsed+=Math.min(.1,(now-prev)/1000);prev=now;if(now-last<40&&w===host.clientWidth&&h===host.clientHeight)return;last=now;
  if(w!==host.clientWidth||h!==host.clientHeight){w=host.clientWidth;h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<.8?48:40;camera.updateProjectionMatrix();}
- const t=reduced.matches?22:elapsed%26,s=homeShot(t);camera.position.set(...s.p);camera.lookAt(...s.look);renderer.domElement.style.opacity=String(reduced.matches?1:s.fade);host.dataset.phase=t>=16?'king':t>=5?'approach':'wide';renderer.shadowMap.needsUpdate=true;renderer.render(scene,camera);}
- raf=requestAnimationFrame(draw);return {dispose};
+ const t=reduced.matches?22:elapsed%26,s=homeShot(t);camera.position.set(...s.p);camera.lookAt(...s.look);renderer.domElement.style.opacity=String(reduced.matches?1:s.fade);host.dataset.phase=t>=16?'king':t>=5?'approach':'wide';renderer.render(scene,camera);}
+ renderer.shadowMap.needsUpdate=true;raf=requestAnimationFrame(draw);return {dispose};
  }catch(e){dispose();throw e;}
 }
