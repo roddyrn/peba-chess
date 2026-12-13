@@ -1,2 +1,2 @@
 mode=quick
-0.6.33 — animação automática em loop; remoção do botão de câmera.
+0.6.34 — tela inicial compacta, título próximo da marca e rodapé visível.
