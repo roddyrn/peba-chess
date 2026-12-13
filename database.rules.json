@@ -239,6 +239,96 @@
           }
         }
       }
+    },
+    "achievementDetailsV1": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$medal": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && root.child('achievementsV1').child($uid).child($medal).val() === true",
+          ".validate": "$medal.matches(/^(checkmate|backrank|smothered|arabian|kingqueen|kingrook|doublecheck|discovered|promotion|underpromotion|castle|enpassant|firstwin|strategist|royaloffer|comeback|guardian|archivist|blindmaster|resilience|triplecrown|invincible|shortcastle|longcastle|passantmove|queenpromotion|knightpromotion|bishoppromotion|rookpromotion|knightfork|doubleattack|discoveredattack|discoveredcheck|doublecheckmove|absolutepin|relativepin|kingskewer|potentialskewer|defenderremoval|kingrestriction|centercontrol|development|openfile|seventhrank|doubledrooks|passedpawn|fianchetto|halfopenfile|opposition|sacmate|materialrecovered|deflection|zwischenzug|damiano|epaulettes|anastasia|hookmate|boden|balestra|rookbishopmate|bishopknightmate|knightbishopmate|bishopsmate|laddermate|opening_carokann|opening_caroadvance|opening_caroexchange|opening_italian|opening_pianissimo|opening_twoknights|opening_ruylopez|opening_berlin|opening_morphy|opening_dutch|opening_leningrad|opening_sicilian|opening_najdorf|opening_dragon|opening_french|opening_frenchadvance|opening_scandinavian|opening_alekhine|opening_pirc|opening_petrov|opening_philidor|opening_scotch|opening_fourknights|opening_vienna|opening_kingsgambit|opening_queensgambit|opening_qgaccepted|opening_qgdeclined|opening_slav|opening_london|opening_kingsindian|opening_grunfeld|opening_nimzoindian|opening_queensindian|opening_benko|opening_english|opening_reti|opening_bird|opening_nimzolarsen)$/) && newData.hasChildren(['at','mode'])",
+          "at": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= now + 86400000"
+          },
+          "mode": {
+            ".validate": "newData.isString() && newData.val().matches(/^(computer|online|offline|account|pgn|school|recovery)$/)"
+          },
+          "matchId": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "opponent": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "level": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          },
+          "color": {
+            ".validate": "newData.isString() && newData.val().length <= 1"
+          },
+          "move": {
+            ".validate": "newData.isString() && newData.val().length <= 24"
+          },
+          "opening": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "eco": {
+            ".validate": "newData.isString() && newData.val().length <= 8"
+          },
+          "control": {
+            ".validate": "newData.isString() && newData.val().length <= 24"
+          },
+          "outcome": {
+            ".validate": "newData.isString() && newData.val().length <= 16"
+          },
+          "white": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "black": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "event": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "line": {
+            ".validate": "newData.isString() && newData.val().length <= 512"
+          },
+          "fen": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "source": {
+            ".validate": "newData.isString() && newData.val().length <= 24"
+          },
+          "ply": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "elo": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "opponentElo": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "wins": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "losses": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "attempted": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "correct": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "errors": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "hints": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }
