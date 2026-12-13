@@ -793,3 +793,5 @@ export const updateRows=[
 ];
 
 updateRows.push(['Animar câmera','Animate camera','Animar cámara'],['Pausar câmera','Pause camera','Pausar cámara']);
+
+updateRows.push(['Movimentação das peças','Piece movement','Movimiento de piezas'],['Dois toques (selecionar e mover)','Two taps (select and move)','Dos toques (seleccionar y mover)'],['Arrastar e soltar','Drag and drop','Arrastrar y soltar']);

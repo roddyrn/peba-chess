@@ -1,2 +1,2 @@
-mode=quick
-0.6.35 — links secundários agrupados junto ao rodapé.
+mode=selective:navigation
+0.6.36 — preferência de interação por dois toques ou arraste 2D/3D.
