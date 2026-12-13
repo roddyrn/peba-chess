@@ -10,7 +10,7 @@ on:
       suite:
         description: 'Grupo de testes para modalidade seletiva'
         type: choice
-        options: [navigation, engine, visuals]
+        options: [navigation, engine, visuals, achievements]
         default: navigation
   push:
     branches: [teste]
@@ -47,10 +47,11 @@ jobs:
               mode=selective:navigation) mode=selective; suite=navigation ;;
               mode=selective:engine) mode=selective; suite=engine ;;
               mode=selective:visuals) mode=selective; suite=visuals ;;
+              mode=selective:achievements) mode=selective; suite=achievements ;;
             esac
           fi
           case "$mode" in quick|selective|full) ;; *) exit 1 ;; esac
-          case "$suite" in navigation|engine|visuals) ;; *) exit 1 ;; esac
+          case "$suite" in navigation|engine|visuals|achievements) ;; *) exit 1 ;; esac
           version="$(tr -d '[:space:]' < VERSION)"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -80,7 +81,7 @@ jobs:
       - run: npm test
         if: steps.plan.outputs.mode != 'quick'
       - run: npm run test:rules
-        if: steps.plan.outputs.mode == 'full'
+        if: steps.plan.outputs.mode == 'full' || steps.plan.outputs.suite == 'achievements'
       - name: Validate Firebase web configuration
         env:
           VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
@@ -125,6 +126,7 @@ jobs:
             navigation) npx firebase emulators:exec --only auth,database --project demo-peba-chess "npx playwright test e2e/navigation.spec.js" ;; 
             engine) npx firebase emulators:exec --only auth,database --project demo-peba-chess "npx playwright test e2e/stockfish.spec.js" ;;
             visuals) npx firebase emulators:exec --only auth,database --project demo-peba-chess "npx playwright test e2e/navigation.spec.js --grep 'royal home|theme|music|visual|cinematic|selection'" ;;
+            achievements) npx firebase emulators:exec --only auth,database --project demo-peba-chess "npx playwright test e2e/navigation.spec.js --grep 'achievement|medal|multiplayer|online.*room|public.*room'" ;;
             *) exit 1 ;;
           esac
       - uses: actions/upload-artifact@v4
