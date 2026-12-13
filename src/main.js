@@ -269,10 +269,20 @@ royalAudio.onState=updateMusicIcon;
 $('toggleHomeMusic').onclick=()=>{if($('music').checked&&$('toggleHomeMusic').dataset.audio==='blocked'){royalAudio.unlock();return;}$('music').checked=!$('music').checked;$('music').dispatchEvent(new Event('change'));if($('music').checked)royalAudio.unlock();};
 refreshAudioSettings();
 royalAudio.setScreen([...document.querySelectorAll('.screen')].find(x=>!x.hidden)?.id||'home');
-document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.target.closest?.('#toggleHomeMusic'))royalAudio.unlock();},{capture:true});document.addEventListener('touchend',e=>{if(!e.target.closest?.('#toggleHomeMusic'))royalAudio.unlock();},{capture:true,passive:true});document.addEventListener('keydown',()=>royalAudio.unlock(),{capture:true});
-document.addEventListener('click',e=>{if(!e.target.closest?.('#toggleHomeMusic'))royalAudio.unlock();const b=e.target.closest?.('button,summary');if(b&&!b.closest('#board,#sceneHost,#legalDestinations')&&!b.disabled)royalAudio.play('ui');},true);
+royalAudio.setHidden(document.hidden);
+const unlockOnGesture=e=>{if(e.isTrusted&&!e.target.closest?.('#toggleHomeMusic')&&royalAudio.ctx?.state!=='running')royalAudio.unlock();};
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')unlockOnGesture(e);},{capture:true});
+document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')unlockOnGesture(e);},{capture:true});
+document.addEventListener('touchend',unlockOnGesture,{capture:true,passive:true});
+document.addEventListener('keydown',unlockOnGesture,{capture:true});
+document.addEventListener('click',e=>{unlockOnGesture(e);const b=e.target.closest?.('button,summary');if(b&&!b.closest('#board,#sceneHost,#legalDestinations')&&!b.disabled)royalAudio.play('ui');},true);
 document.addEventListener('change',e=>{if(e.target.matches('select,input[type=checkbox]'))royalAudio.play('ui');});
-document.addEventListener('visibilitychange',()=>{royalAudio.setHidden(document.hidden);updateMusicIcon();});window.addEventListener('pageshow',()=>{royalAudio.setHidden(document.hidden);updateMusicIcon();});
+function resumeRoyalAudio(){royalAudio.setHidden(document.hidden);if(!document.hidden)royalAudio.resumeVisible();updateMusicIcon();}
+document.addEventListener('visibilitychange',resumeRoyalAudio);
+window.addEventListener('pageshow',resumeRoyalAudio);
+window.addEventListener('focus',()=>{if(!document.hidden&&royalAudio.ctx?.state!=='running')resumeRoyalAudio();});
+window.addEventListener('pagehide',()=>royalAudio.setHidden(true));
+resumeRoyalAudio();
 
 function stopLessonAuto(){clearInterval(lessonTimer);lessonTimer=null;const b=$('tacticAuto');if(b){b.textContent='▶';b.setAttribute('aria-pressed','false');}}
 $('tacticAuto').onclick=()=>{if(lessonTimer){stopLessonAuto();return;}if(!tacticActive)return;if(tacticStep>=tacticFrames.length-1){tacticStep=0;drawTactic();}$('tacticAuto').textContent='Ⅱ';$('tacticAuto').setAttribute('aria-pressed','true');lessonTimer=setInterval(()=>{if(!tacticActive||tacticStep>=tacticFrames.length-1){stopLessonAuto();return;}tacticStep++;drawTactic();},Number($('tacticSpeed').value));};
