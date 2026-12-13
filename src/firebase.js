@@ -29,6 +29,8 @@ async function init(){
  async resetPassword(email){auth.languageCode=currentLanguage()==='pt'?'pt-BR':currentLanguage();await sendPasswordResetEmail(auth,email);},
  async guest(){await signOut(auth);pending=null;return connect();},
  async profile(uid=user?.uid){if(!uid)return null;return (await get(ref(db,'profilesV1/'+uid))).val()||null;},
+ async achievementDetails(){const uid=requireUser();return (await get(ref(db,'achievementDetailsV1/'+uid))).val()||{};},
+ async saveAchievementDetails(details){const uid=requireUser();await Promise.all(Object.entries(details).map(async ([id,value])=>{const p=ref(db,'achievementDetailsV1/'+uid+'/'+id);if((await get(p)).exists())return;try{await set(p,value);}catch(e){if(!(await get(p)).exists())throw e;}}));},
  async achievements(){const uid=requireUser();return Object.keys((await get(ref(db,'achievementsV1/'+uid))).val()||{});},
  async saveAchievements(ids){const uid=requireUser();await Promise.all(ids.map(async id=>{const p=ref(db,'achievementsV1/'+uid+'/'+id);if((await get(p)).exists())return;try{await set(p,true);}catch(e){if(!(await get(p)).exists())throw e;}}));},
  async saveProfile(name){await set(ref(db,'profilesV1/'+requireUser()),{name});},
