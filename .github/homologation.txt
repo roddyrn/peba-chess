@@ -1,2 +1,2 @@
-mode=selective:navigation
-0.6.31 — revisão de idiomas e mensagens de novas funcionalidades.
+mode=selective:visuals
+0.6.32 — controle explícito de câmera e enquadramento do rei completo.

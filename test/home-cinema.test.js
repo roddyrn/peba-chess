@@ -1,2 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {homeShot,HOME_LOOP} from '../src/home-cinema.js';
 test('camera crosses board, focuses king and holds before loop',()=>{const a=homeShot(0),b=homeShot(15),c=homeShot(17);assert.ok(Math.hypot(...a.p)>Math.hypot(...b.p));assert.notDeepEqual(homeShot(3).p,homeShot(6).p);assert.deepEqual(b.p,c.p);assert.deepEqual(b.look,[.5,1,.5]);assert.equal(homeShot(HOME_LOOP).fade,0);assert.equal(a.fade,0);});
+
+import * as T from 'three';import {fitKing} from '../src/home-cinema.js';
+test('final king fits in safe upper area across portrait and desktop',()=>{const b=new T.Box3(new T.Vector3(.05,0,.05),new T.Vector3(.95,1.9,.95));for(const aspect of [.39,.46,.7,1.6]){const c=new T.PerspectiveCamera(aspect<.8?48:40,aspect,.1,100),s=homeShot(15);c.position.set(...s.p);c.lookAt(...s.look);fitKing(c,b,aspect);for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){const p=new T.Vector3(x,y,z).project(c);assert.ok(Math.abs(p.x)<.95&&p.y<.95&&p.y>-.35,JSON.stringify({aspect,x:p.x,y:p.y}));}}});

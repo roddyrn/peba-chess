@@ -791,3 +791,5 @@ export const updateRows=[
     "Perfil aún no disponible"
   ]
 ];
+
+updateRows.push(['Animar câmera','Animate camera','Animar cámara'],['Pausar câmera','Pause camera','Pausar cámara']);
