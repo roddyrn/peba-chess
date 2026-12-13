@@ -1,3 +1,4 @@
+import {victoryCatalog} from './victory-achievements.js';
 import {multiplayerCatalog} from './multiplayer-achievements.js';
 import {openingBook} from './openings.js';
 import {detectMove,retrospectiveTechniques} from './tactics.js';
@@ -13,7 +14,7 @@ const book=openingBook();
 if(book.length!==openingIds.length)throw Error('Achievement opening catalog mismatch');
 book.forEach((o,i)=>{const id='opening_'+openingIds[i];expansion[id]={names:[o.names.pt,o.names.en,o.names.es],category:'opening',piece:i%3===0?'n':i%3===1?'b':'p',companion:'k',descriptions:['Complete a sequência teórica do catálogo: '+o.names.pt+'.','Complete the catalog line: '+o.names.en+'.','Completa la secuencia del catálogo: '+o.names.es+'.'],eco:o.eco,line:o.moves.map(m=>m.san).join(' ')};});
 Object.entries(expansion).forEach(([id,item],i)=>{item.color=palette[i%palette.length];item.index=i;});
-Object.assign(expansion,multiplayerCatalog);
+Object.assign(expansion,multiplayerCatalog,victoryCatalog);
 export function expandedMoveMedals(history,color){if(!['w','b'].includes(color)||!history.length)return [];const last=history.at(-1),out=new Set(),patterns=new Set(last.color===color?detectMove(last.before,last).map(t=>t.title):[]);for(const t of retrospectiveTechniques(history.slice(-3)))if(t.color===color)patterns.add(t.title);
-for(const [id,item] of Object.entries(expansion)){if(item.category==='opening'||item.category==='multiplayer')continue;if(!patterns.has(item.pattern))continue;if(id.endsWith('promotion')&&id!=='queenpromotion'&&last.promotion!==({knightpromotion:'n',bishoppromotion:'b',rookpromotion:'r'})[id])continue;out.add(id);}
+for(const [id,item] of Object.entries(expansion)){if(item.category!=='technique'&&item.category!=='mate')continue;if(!patterns.has(item.pattern))continue;if(id.endsWith('promotion')&&id!=='queenpromotion'&&last.promotion!==({knightpromotion:'n',bishoppromotion:'b',rookpromotion:'r'})[id])continue;out.add(id);}
 book.forEach((o,i)=>{if(history.length!==o.moves.length||!history.some(m=>m.color===color)||history[0].before?.split(' ').slice(0,4).join(' ')!==o.positions[0])return;if(o.moves.every((m,j)=>m.from===history[j].from&&m.to===history[j].to&&(m.promotion||'')===(history[j].promotion||'')))out.add('opening_'+openingIds[i]);});return [...out];}
