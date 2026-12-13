@@ -1,2 +1,2 @@
 mode=selective:navigation
-0.6.36 — preferência de interação por dois toques ou arraste 2D/3D.
+0.6.37 — partidas offline, controles, recuperação e registro local.
