@@ -18,7 +18,13 @@ enpassant:['p','p','#975b31','Dê mate com uma captura en passant.','Deliver mat
 firstwin:['k','r','#98702a','Conquiste sua primeira vitória por xeque-mate.','Earn your first checkmate victory.','Consigue tu primera victoria por mate.'],
 strategist:['b','q','#275976','Vença por mate em uma partida com abertura identificada.','Win by mate in a game with a recognized opening.','Gana por mate en una partida con apertura reconocida.'],
 royaloffer:['q','k','#873c56','Vença por mate após perder sua dama.','Win by mate after losing your queen.','Gana por mate tras perder tu dama.'],
-comeback:['k','p','#326a51','Vença por mate após recuperar uma desvantagem material de pelo menos cinco pontos.','Win by mate after recovering from a material deficit of at least five points.','Gana por mate tras recuperar una desventaja material de cinco puntos.']
+comeback:['k','p','#326a51','Vença por mate após recuperar uma desvantagem material de pelo menos cinco pontos.','Win by mate after recovering from a material deficit of at least five points.','Gana por mate tras recuperar una desventaja material de cinco puntos.'],
+guardian:['k','r','#28546e','Proteja seu Elo vinculando sua conta a um e-mail e senha.','Protect your Elo by linking an email and password.','Protege tu Elo vinculando correo y contraseña.'],
+archivist:['b','p','#80572e','Importe e visualize uma partida PGN válida.','Import and view a valid PGN game.','Importa y visualiza una partida PGN válida.'],
+blindmaster:['n','b','#513c83','Conclua um desafio de memorização de abertura sem erros, dicas ou ajuda.','Complete an opening memory challenge without mistakes or hints.','Completa un desafío de memoria sin errores ni ayudas.'],
+resilience:['p','k','#854737','Encerre três partidas consecutivas com derrota. Cada partida é uma oportunidade de aprender.','Finish three consecutive games with a loss. Every game is a chance to learn.','Termina tres partidas seguidas con derrota. Cada partida permite aprender.'],
+triplecrown:['q','r','#98742b','Vença três partidas consecutivas.','Win three consecutive games.','Gana tres partidas consecutivas.'],
+invincible:['k','q','#822e4a','Vença dez partidas consecutivas.','Win ten consecutive games.','Gana diez partidas consecutivas.']
 };
 export function achievementPresentation(id,lang='pt'){if(!Object.hasOwn(art,id))return null;const [piece,companion,color,...descriptions]=art[id],i=Math.max(0,['pt','en','es'].indexOf(lang));return {id,piece,companion,color,title:medals[id][i],description:descriptions[i],label:['Conquista desbloqueada','Achievement unlocked','Logro desbloqueado'][i]};}
 let serial=0,timer;
