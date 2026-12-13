@@ -1,3 +1,4 @@
+import {syncOfflineResults} from './offline-rating.js';
 import {installOfflineAssets} from './offline-assets.js';
 import {createOfflineMatch,replayOffline,applyOfflineMove,applyOfflineAction,offlineDigest,loadOfflineSaved,storeOfflineSaved,offlineRecords,cleanProfile,recoverOfflineState} from './offline-match.js';
 import {installOfflinePairing} from './offline-ui.js';
@@ -362,3 +363,9 @@ function offlineOfferRematch(){if(!offlineReady||!offline?.state.ending)return;t
 function offlineBeginRematch(s){replayOffline(s);const old=offline.state;if(s.moves.length||s.ending||s.id===old.id||s.control!==old.control||JSON.stringify(cleanProfile(s.white))!==JSON.stringify(cleanProfile(old.black))||JSON.stringify(cleanProfile(s.black))!==JSON.stringify(cleanProfile(old.white)))throw Error('Partida offline inválida.');cancelFinale();if($('matchResult').open)$('matchResult').close();offline.color=offline.color==='w'?'b':'w';flipped=offline.color==='b';humanColor=offline.color;offlineRematch=null;offlinePending=null;offlineReady=false;game.reset();selected=last=null;clockOutcome=null;$('rematchStatus').textContent='';$('ratingStatus').textContent='';installOfflinePosition(s);update3d(true);offlineSend('sync',{digest:offlineDigest(s),state:s});}
 setInterval(()=>{if(mode==='offline'&&offlineReady&&offlinePending&&Date.now()-offlinePending.at>8000){offlineReady=false;offlineStatus('Confirmação de lance pendente. Verifique a conexão.');}},1000);
 $('offlineOpen').addEventListener('click',()=>{$('offlineRecordCount').textContent=offlineRecords().length+' partidas offline registradas';});
+
+let offlineSyncBusy=false;
+async function syncOfflineQueue(manual=false){if(offlineSyncBusy||!navigator.onLine||!configured)return;offlineSyncBusy=true;const status=$('offlineSyncStatus');try{const client=await boundedRead(connect(),15000);const a=client.identity();if(!a.uid||a.anonymous||!a.email){if(manual)status.textContent='Entre na conta protegida utilizada na partida pelo Clube online.';return;}const report=await boundedRead(syncOfflineResults(client),30000);status.textContent=report.published+' sincronizada(s) · '+report.waiting+' aguardando adversário · '+report.failed+' com falha.';}catch(e){status.textContent='Sincronização pendente. Tente novamente com internet.';}finally{offlineSyncBusy=false;}}
+$('offlineSyncNow').onclick=()=>void syncOfflineQueue(true);
+window.addEventListener('online',()=>void syncOfflineQueue());
+setInterval(()=>{if(mode!=='offline'&&offlineRecords().some(r=>r.sync==='pending'))void syncOfflineQueue();},60000);
