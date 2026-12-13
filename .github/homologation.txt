@@ -1,2 +1,2 @@
-mode=full
-0.6.43 — galeria em três colunas, detalhes individuais, histórico de primeiro desbloqueio e novas regras de segurança Firebase.
+mode=selective:visuals
+0.6.44 — tentativa automática de áudio, retomada após interrupções, gesto natural e testes de música.
