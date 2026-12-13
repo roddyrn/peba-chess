@@ -1,2 +1,2 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {homeShot} from '../src/home-cinema.js';
-test('home camera moves from wide board to lone king and holds before loop',()=>{const a=homeShot(0),b=homeShot(22),c=homeShot(24);assert.ok(Math.hypot(...a.p)>Math.hypot(...b.p));assert.deepEqual(b.p,c.p);assert.deepEqual(b.look,[.5,1,.5]);assert.equal(homeShot(26).fade,0);assert.equal(a.fade,0);});
+import test from 'node:test';import assert from 'node:assert/strict';import {homeShot,HOME_LOOP} from '../src/home-cinema.js';
+test('camera crosses board, focuses king and holds before loop',()=>{const a=homeShot(0),b=homeShot(15),c=homeShot(17);assert.ok(Math.hypot(...a.p)>Math.hypot(...b.p));assert.notDeepEqual(homeShot(3).p,homeShot(6).p);assert.deepEqual(b.p,c.p);assert.deepEqual(b.look,[.5,1,.5]);assert.equal(homeShot(HOME_LOOP).fade,0);assert.equal(a.fade,0);});

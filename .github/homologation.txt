@@ -1,2 +1,2 @@
 mode=quick
-Validação inicial da infraestrutura; somente prévia, não promove main.
+0.6.30 — câmera cinematográfica, foco superior e carregamento progressivo.
