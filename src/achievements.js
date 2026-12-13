@@ -34,3 +34,7 @@ export function storeMedals(uid,ids){const old=readMedals(uid),fresh=ids.filter(
 export function memoryMaster(s){return s?.kind==='memory'&&s.attempted>0&&s.correct===s.attempted&&s.errors===0&&s.hints===0&&s.assisted===0;}
 export function advanceStreak(previous,id,outcome){const p=previous||{},seen=Array.isArray(p.seen)?p.seen:[];if(typeof id!=='string'||!id||!['victory','defeat','draw'].includes(outcome)||seen.includes(id))return {state:previous,ids:[]};const wins=outcome==='victory'?(Number(p.wins)||0)+1:0,losses=outcome==='defeat'?(Number(p.losses)||0)+1:0;return {state:{wins,losses,seen:[...seen,id]},ids:[...(wins>=3?['triplecrown']:[]),...(wins>=10?['invincible']:[]),...(losses>=3?['resilience']:[])]};}
 export function recordStreak(uid,id,outcome){try{const k='peba-streak-v1:'+uid,p=JSON.parse(localStorage.getItem(k)||'null'),next=advanceStreak(p,id,outcome);if(next.state!==p)localStorage.setItem(k,JSON.stringify(next.state));return next.ids;}catch{return [];}}
+
+// Recover only evidence attributable to the current identity. No inferred historical wins.
+export function recoverableMedals(identity,streak){const ids=[];if(identity?.uid&&!identity.anonymous&&identity.email)ids.push('guardian');if(streak?.wins>=3)ids.push('triplecrown');if(streak?.wins>=10)ids.push('invincible');if(streak?.losses>=3)ids.push('resilience');return ids;}
+export function readStreak(uid){try{return JSON.parse(localStorage.getItem('peba-streak-v1:'+uid)||'null');}catch{return null;}}
