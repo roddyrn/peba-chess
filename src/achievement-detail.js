@@ -55,7 +55,7 @@ invincible:'Vença dez partidas consecutivas. Uma derrota ou empate interrompe a
 };
 export function detailRequirement(id,language,fallback){return language==='pt'?(pt[id]||fallback):fallback;}
 const names={p:'peão',n:'cavalo',b:'bispo',r:'torre',q:'dama',k:'rei'};
-export function relevantEvidence(id,record){if(!record||!record.line||!['computer','online','offline','local'].includes(record.mode))return null;const g=new Chess();try{for(const san of record.line.trim().split(/\s+/))g.move(san);}catch{return null;}const h=g.history({verbose:true});if(h.length!==record.ply||record.fen&&g.fen()!==record.fen)return null;const extra=expansion[id],last=h.at(-1);if(!last)return null;
+export function relevantEvidence(id,record){if(!record||!record.line||!['computer','online','offline','local'].includes(record.mode))return null;if(record.source==='recent')return {sequence:record.line,explanation:'Últimos lances registrados; a causa exata não pôde ser reconstruída.'};const g=new Chess();try{for(const san of record.line.trim().split(/\s+/))g.move(san);}catch{return null;}const h=g.history({verbose:true});if(h.length!==record.ply||record.fen&&g.fen()!==record.fen)return null;const extra=expansion[id],last=h.at(-1);if(!last)return null;
  const format=m=>{const n=Number(m.before.split(' ')[5]);return n+(m.color==='w'?'. ':'... ')+m.san;};
  if(extra?.category==='opening')return {sequence:h.map(format).join(' · '),explanation:'A sequência teórica foi concluída.'};
  if(extra?.pattern){const slice=h.slice(-3),retro=retrospectiveTechniques(slice).filter(t=>t.title===extra.pattern&&t.color===record.color).at(-1);const direct=last.color===record.color?detectMove(last.before,last).find(t=>t.title===extra.pattern):null;
