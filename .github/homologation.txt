@@ -1,2 +1,2 @@
 mode=selective:visuals
-0.6.44 — tentativa automática de áudio, retomada após interrupções, gesto natural e testes de música.
+0.6.45 — 81 brasões vetoriais individuais para técnicas, mates e aberturas; testes de unicidade e galeria.
