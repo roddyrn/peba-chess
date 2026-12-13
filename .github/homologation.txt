@@ -1,2 +1,2 @@
 mode=full
-0.6.40 — seis novas conquistas, sequências persistentes, proteção de Elo, PGN, treino cego e testes de segurança.
+0.6.40 — correção da recuperação offline identificada na Action 90; homologação integral novamente.
