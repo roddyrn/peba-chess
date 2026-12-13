@@ -1,2 +1,2 @@
-mode=selective:visuals
-0.6.49 — restauração da cinematografia da home, recuperação WebGL e teste de avanço da câmera.
+mode=selective:achievements
+0.6.50 — fichas didáticas, requisitos concretos e reconstrução dos lances decisivos.
