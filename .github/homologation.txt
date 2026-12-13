@@ -1,2 +1,2 @@
 mode=full
-0.6.38 — homologação integral: transporte offline, recuperação, revanche, cache, Elo e regras Firebase.
+0.6.39 — celebração de conquistas, portraits vetoriais, fanfarra, cabeçalho, correção PGN e homologação offline acumulada.
