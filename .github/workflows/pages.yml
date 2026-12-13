@@ -1,6 +1,17 @@
 name: Build and Pages
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Modalidade de homologação'
+        type: choice
+        options: [quick, selective, full]
+        default: full
+      suite:
+        description: 'Grupo de testes para modalidade seletiva'
+        type: choice
+        options: [navigation, engine, visuals]
+        default: navigation
   push:
     branches: [teste]
     paths: ['.github/workflows/pages.yml', '.github/homologation.txt']
@@ -12,18 +23,64 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      mode: ${{ steps.plan.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
+      - name: Select validation mode
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          MANUAL_MODE: ${{ inputs.mode }}
+          MANUAL_SUITE: ${{ inputs.suite }}
+        run: |
+          mode=full
+          suite=navigation
+          if [[ "$EVENT" == workflow_dispatch ]]; then
+            mode="$MANUAL_MODE"
+            suite="$MANUAL_SUITE"
+          elif [[ -f .github/homologation.txt ]]; then
+            request="$(head -n 1 .github/homologation.txt)"
+            case "$request" in
+              mode=quick) mode=quick ;;
+              mode=selective:navigation) mode=selective; suite=navigation ;;
+              mode=selective:engine) mode=selective; suite=engine ;;
+              mode=selective:visuals) mode=selective; suite=visuals ;;
+            esac
+          fi
+          case "$mode" in quick|selective|full) ;; *) exit 1 ;; esac
+          case "$suite" in navigation|engine|visuals) ;; *) exit 1 ;; esac
+          version="$(tr -d '[:space:]' < VERSION)"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "suite=$suite" >> "$GITHUB_OUTPUT"
+          echo "### Peba Chess $version — $mode ($suite)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install
+      - uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-22-${{ hashFiles('package.json', 'package-lock.json') }}
+          restore-keys: npm-${{ runner.os }}-22-
+      - run: npm install --prefer-offline --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: |
+            public/models/chess_set.bin
+            public/textures
+          key: peba-assets-${{ runner.os }}-${{ hashFiles('scripts/assets.mjs', 'public/models/chess_set.gltf') }}
       - uses: actions/setup-java@v4
+        if: steps.plan.outputs.mode != 'quick'
         with:
           distribution: temurin
           java-version: '21'
       - run: npm test
+        if: steps.plan.outputs.mode != 'quick'
       - run: npm run test:rules
+        if: steps.plan.outputs.mode == 'full'
       - name: Validate Firebase web configuration
         env:
           VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
@@ -39,18 +96,39 @@ jobs:
           VITE_FIREBASE_DATABASE_URL: ${{ vars.VITE_FIREBASE_DATABASE_URL }}
           VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+      - run: node scripts/verify-public.mjs
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.plan.outputs.mode == 'full'
         with:
           name: character-model-audit
           path: model-audit/report.json
           if-no-files-found: warn
       - run: npm run build:qa
+        if: steps.plan.outputs.mode != 'quick'
       - run: node scripts/verify-dist.mjs
+        if: steps.plan.outputs.mode == 'full'
+      - uses: actions/cache@v4
+        if: steps.plan.outputs.mode != 'quick'
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json', 'package.json') }}
       - run: npx playwright install --with-deps chromium webkit
+        if: steps.plan.outputs.mode != 'quick'
       - run: npm run test:e2e
+        if: steps.plan.outputs.mode == 'full'
+      - name: Targeted browser tests
+        if: steps.plan.outputs.mode == 'selective'
+        env:
+          SUITE: ${{ steps.plan.outputs.suite }}
+        run: |
+          case "$SUITE" in
+            navigation) npx firebase emulators:exec --only auth,database --project demo-peba-chess "npx playwright test e2e/navigation.spec.js" ;; 
+            engine) npx firebase emulators:exec --only auth,database --project demo-peba-chess "npx playwright test e2e/stockfish.spec.js" ;;
+            visuals) npx firebase emulators:exec --only auth,database --project demo-peba-chess "npx playwright test e2e/navigation.spec.js --grep 'royal home|theme|music|visual|cinematic|selection'" ;;
+            *) exit 1 ;;
+          esac
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.plan.outputs.mode != 'quick'
         with:
           name: browser-test-results
           path: test-results/
@@ -74,9 +152,11 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Verify public player release
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           for attempt in $(seq 1 12); do
-            if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/?revision=${{ github.sha }}" -o /tmp/peba-game.html && grep -q 'PEBA CHESS · 0.6.25' /tmp/peba-game.html && ! grep -q 'id="difficultyDiagnostics"' /tmp/peba-game.html && curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/release.json?revision=${{ github.sha }}" -o /tmp/peba-release.json && python -c 'import json; assert json.load(open("/tmp/peba-release.json"))["version"] == "0.6.25"'; then
+            if curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/?revision=${{ github.sha }}" -o /tmp/peba-game.html && grep -Fq "PEBA CHESS · $VERSION" /tmp/peba-game.html && ! grep -q 'id="difficultyDiagnostics"' /tmp/peba-game.html && curl -fsSL --max-time 15 "https://roddyrn.github.io/peba-chess/release.json?revision=${{ github.sha }}" -o /tmp/peba-release.json && python -c 'import json,os; assert json.load(open("/tmp/peba-release.json"))["version"] == os.environ["VERSION"]'; then
               echo 'Player release verified'; exit 0
             fi
             sleep 5

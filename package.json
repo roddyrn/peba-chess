@@ -1,6 +1,6 @@
 {
   "name": "peba-chess",
-  "version": "0.6.25",
+  "version": "0.6.42",
   "private": true,
   "type": "module",
   "scripts": {
@@ -24,7 +24,8 @@
     "firebase": "^11.10.0",
     "qrcode": "^1.5.4",
     "three": "^0.180.0",
-    "stockfish": "19.0.2"
+    "stockfish": "19.0.2",
+    "jsqr": "^1.4.0"
   },
   "devDependencies": {
     "vite": "^6.1.0",

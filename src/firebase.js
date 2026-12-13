@@ -34,6 +34,22 @@ async function init(){
  async saveProfile(name){await set(ref(db,'profilesV1/'+requireUser()),{name});},
  async rating(uid=user?.uid){if(!uid)return null;return (await rankings())[uid]||null;},
  async leaderboard(){return Object.fromEntries(Object.entries(await rankings(true)).sort((a,b)=>b[1].elo-a[1].elo||a[0].localeCompare(b[0])).slice(0,50));},
+ async publishOfflineReceipt(id,receipt){
+  const uid=requireUser();if(!auth.currentUser?.email||auth.currentUser.isAnonymous)throw Error('Entre na conta protegida utilizada na partida.');
+  const color=receipt.white===uid?'white':receipt.black===uid?'black':null;
+  if(!color||receipt.white===receipt.black||!/^offline-[0-9a-f-]{36}$/.test(id))throw Error('Identidade offline divergente.');
+  const same=(a,b)=>!!a&&['white','black','score','ply','digest'].every(k=>a[k]===b[k]);
+  const p=ref(db,'offlineReceiptsV1/'+id+'/'+color),group=ref(db,'offlineReceiptsV1/'+id);
+  const existing=(await get(group)).val();
+  if(existing?.[color]&&!same(existing[color],receipt))throw Error('Confirmação offline anterior divergente.');
+  if(!existing?.[color])try{await set(p,receipt);}catch(e){if(!same((await get(p)).val(),receipt))throw e;}
+  const both=(await get(group)).val();if(!both?.white||!both?.black)return false;
+  if(!same(both.white,receipt)||!same(both.black,receipt))throw Error('Confirmações offline divergentes.');
+  const ledger=ref(db,'clubResultsV1/'+id);let saved=(await get(ledger)).val();
+  if(!saved){try{await set(ledger,{...receipt,completedAt:serverTimestamp()});}catch(e){saved=(await get(ledger)).val();if(!same(saved,receipt))throw e;}}
+  else if(!same(saved,receipt))throw Error('Resultado offline anterior divergente.');
+  ratingCache=null;return true;
+ },
  async confirmResult(id,proof){const p=ref(db,'gamesV2/'+id+'/confirmations/'+requireUser()),existing=(await get(p)).val();if(existing){if(existing.digest!==proof.digest||existing.ply!==proof.ply||existing.score!==proof.score)throw Error('Confirmação anterior divergente');return;}try{await set(p,proof);}catch(e){const saved=(await get(p)).val();if(!saved||saved.digest!==proof.digest||saved.ply!==proof.ply||saved.score!==proof.score)throw e;}},
  async publishResult(id,r,proof){const a=r.confirmations?.[r.white],b=r.confirmations?.[r.black];if(!a||!b||[a,b].some(x=>x.digest!==proof.digest||x.ply!==proof.ply||x.score!==proof.score))return false;const p=ref(db,'clubResultsV1/'+id);if(!(await get(p)).exists())try{await set(p,{white:r.white,black:r.black,...proof,completedAt:serverTimestamp()});}catch(e){if(!(await get(p)).exists())throw e;}ratingCache=null;return true;},
  async create(name,control='0'){const id=crypto.randomUUID();await set(rr(id),{white:requireUser(),whiteName:name,createdAt:serverTimestamp(),...(control!=='0'?{control}:{})});return id},

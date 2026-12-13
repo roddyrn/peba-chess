@@ -1,1 +1,2 @@
-0.6.16 — corrigir acesso ao diagnóstico nos seis testes cinematográficos (Action #64)
+mode=full
+0.6.42 — expansão para 103 conquistas, técnicas durante a partida, aberturas, padrões de mate, galeria categorizada e regras Firebase.

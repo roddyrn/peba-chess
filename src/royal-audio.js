@@ -27,7 +27,7 @@ export class RoyalAudio{
  case 'victory':chord([60,64,67,72,76],0,.14);[48,55,60].forEach(n=>t(hz(n),hz(n),1.1,.048,'sine',.52));break;
  case 'defeat':chord([64,60,57,52],0,.15);break;
  case 'draw':chord([60,65,67],0,.14);break;
- case 'medal':chord([72,76,79,84],1.65,.09);t(1568,1568,.65,.035,'sine',1.99);break;
+ case 'medal':chord([67,72,76,79,84],.35,.11);[48,55,60,64].forEach(n=>t(hz(n),hz(n),1.15,.035,'triangle',.7));t(1568,1568,.9,.035,'sine',.88);t(2093,2093,.65,.018,'sine',1.02);break;
  case 'reveal':t(p*.5,p*1.8,.4,.08,'sine');break;
  case 'step':this.noise(360,.08,.085);t(100,45,.12,.065);break;
  case 'swing':this.noise(2300,.19,.10);t(p*2,p*.6,.19,.04);break;
