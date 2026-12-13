@@ -127,5 +127,26 @@ const O={
  nimzolarsen:['wine','diamond',piece('b',31,84,1.15)+piece('p',31,40,.78)+piece('p',88,79,.72,true)+arrow(42,65,88,22)+spark(85,36,.75)]
 };
 for(const [id,recipe] of Object.entries(O))recipes['opening_'+id]=recipe;
+Object.assign(recipes,{
+ multiplayerfirst:['gold','round',piece('k',31,65,1.05)+piece('k',89,65,1.05,true)+path('M35 92Q60 105 85 92',3)+spark(60,31,.8)],
+ multiplayerpublic:['blue','gate',piece('r',28,52,.9)+piece('r',92,52,.9)+path('M23 98V73Q60 26 97 73V98M41 98V76M79 98V76',3)+piece('k',60,84,.67)],
+ multiplayerprivate:['violet','shield',piece('q',33,50,.85)+piece('k',87,50,.85,true)+'<rect x="43" y="68" width="34" height="26" rx="4"/>'+path('M50 68V61A10 10 0 0 1 70 61V68',4)+'<circle cx="60" cy="80" r="3" fill="#342348" stroke="none"/>'],
+ multiplayerwebrtc:['jade','hex','<rect x="17" y="26" width="31" height="65" rx="6" fill="none" stroke-width="3"/><rect x="72" y="26" width="31" height="65" rx="6" fill="none" stroke-width="3"/>'+piece('n',32,57,.61)+piece('r',88,57,.6,true)+arrow(49,43,70,43,2.5)+arrow(71,73,50,73,2.5)+dot(32,82,2)+dot(88,82,2)],
+ multiplayerlocal:['wine','oct',squares(28,28,4,4,16)+piece('b',43,75,1)+piece('n',79,47,.9,true)+path('M18 92H102',3)],
+ multiplayervictory:['gold','crown',piece('q',60,43,1.05)+path('M34 69H86V82Q60 105 34 82ZM34 73H22V80Q22 90 39 90M86 73H98V80Q98 90 81 90',3)+spark(25,50,.55)+spark(95,50,.55)],
+ multiplayerdraw:['silver','oval',piece('k',31,45,.9)+piece('k',89,45,.9,true)+path('M27 72H93M27 84H93',5)+dot(60,25,3)],
+ multiplayerall:['gold','star',piece('k',60,60,1.05)+piece('r',30,32,.65)+piece('q',90,32,.65)+piece('n',30,91,.65)+piece('b',90,91,.65)+spark(60,92,.7)]
+});
+Object.assign(recipes,{
+ flawlessvictory:['jade','shield',piece('k',60,33,.9)+piece('p',30,76,.8)+piece('p',60,76,.8)+piece('p',90,76,.8)+path('M22 96H98M20 52Q60 65 100 52',3)],
+ enginevictory1:['green','round',piece('p',60,58,1.5)+spark(60,22,.75)+path('M32 91H88',3)],
+ enginevictory2:['bronze','kite',piece('n',60,59,1.25)+piece('p',30,84,.6)+piece('p',90,84,.6)+path('M22 33L34 20M98 33L86 20',3)],
+ enginevictory3:['blue','hex',piece('n',60,53,1.45)+path('M27 88L60 104 93 88M35 78L60 90 85 78',4)+spark(60,20,.5)],
+ enginevictory4:['ruby','tower',piece('r',60,55,1.35)+piece('n',29,83,.65)+piece('n',91,83,.65)+wall(23,99,74)],
+ enginevictory5:['violet','book',piece('b',60,47,1.2)+path('M23 68Q40 62 60 78Q80 62 97 68V91Q80 85 60 101Q40 85 23 91ZM60 78V101',3)+spark(31,38,.5)+spark(89,38,.5)],
+ enginevictory6:['gold','crown',piece('q',60,51,1.25)+path('M24 73Q24 96 60 104Q96 96 96 73',4)+spark(26,58,.6)+spark(94,58,.6)],
+ enginevictory7:['silver','gear',piece('k',60,59,1.2)+path('M22 36H35L43 45M98 36H85L77 45M22 83H35L43 74M98 83H85L77 74',3)+dot(22,36)+dot(98,36)+dot(22,83)+dot(98,83)],
+ allenginelevels:['gold','star',piece('k',60,58,1.25)+[0,1,2,3,4,5,6].map(i=>spark(60+39*Math.sin(i*2*Math.PI/7),60-39*Math.cos(i*2*Math.PI/7),.49)).join('')]
+});
 export const expandedArtIds=()=>Object.keys(recipes);
 export function expandedArt(id){const d=recipes[id];if(!d)return null;const [palette,frame,emblem]=d;return [...palettes[palette],frames[frame],emblem];}

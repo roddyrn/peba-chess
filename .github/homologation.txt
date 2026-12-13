@@ -1,2 +1,2 @@
-mode=selective:visuals
-0.6.45 — revalidar após Action 98: reduzir navegação repetitiva no teste de medalhas, preservar verificações de unicidade e detalhes das três categorias.
+mode=selective:achievements
+0.6.48 — celebrações sequenciais de 3 segundos, nove conquistas de vitória, níveis de dificuldade e regras Firebase.
