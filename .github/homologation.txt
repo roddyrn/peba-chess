@@ -1,2 +1,2 @@
-mode=selective:visuals
-0.6.32 — controle explícito de câmera e enquadramento do rei completo.
+mode=quick
+0.6.33 — animação automática em loop; remoção do botão de câmera.

@@ -98,4 +98,3 @@ main{position:relative;z-index:1}
 @media(max-width:650px){#home .hero{min-height:clamp(275px,41svh,360px);padding-bottom:10px}#home .hero h1{font-size:clamp(37px,10vw,54px)}#home .hero-copy{max-width:88%}#home .hero p{font-size:13px;max-width:220px}#home .choices .choice{background:linear-gradient(130deg,#222b22c9,#171e18dc)}}
 @media(prefers-reduced-motion:reduce){#homeCinema .home-poster,#homeCinema canvas{transition:none}}
 
-#home .home-camera-motion{position:absolute;z-index:3;right:0;top:0;min-height:34px;padding:6px 10px;font-size:11px;color:#e3cda3;background:#141a15d9;border-color:#c9ad7855}#home .home-camera-motion[aria-pressed=true]{color:#e6d4ad}#homeCinema:not([data-ready=true])~main .home-camera-motion{visibility:hidden}
