@@ -1,2 +1,2 @@
 mode=selective:achievements
-0.6.46 — oito conquistas multiplayer, classificação persistente da sala, histórico e segurança.
+0.6.47 — seleção local de arquivo PGN, validação, importação e concessão de Cronista Real.
