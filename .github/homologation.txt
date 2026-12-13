@@ -1,2 +1,2 @@
-mode=quick
-0.6.30 — câmera cinematográfica, foco superior e carregamento progressivo.
+mode=selective:navigation
+0.6.31 — revisão de idiomas e mensagens de novas funcionalidades.
