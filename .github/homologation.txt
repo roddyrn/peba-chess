@@ -1,2 +1,2 @@
 mode=selective:navigation
-0.6.40 — regressão WebRTC: abertura do canal, handshake bilateral e navegação com movimento reduzido nos testes offline.
+0.6.41 — resgate retroativo de conquistas, painel de conta protegida clicável, verificação de identidade e prevenção de duplicidades.
