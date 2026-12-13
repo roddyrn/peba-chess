@@ -1,2 +1,2 @@
-mode=selective:navigation
-0.6.41 — correção do ciclo de vida WebRTC na recuperação, renegociação de identidade e diagnóstico de transporte após Action 93.
+mode=full
+0.6.42 — expansão para 103 conquistas, técnicas durante a partida, aberturas, padrões de mate, galeria categorizada e regras Firebase.
