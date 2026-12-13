@@ -1,2 +1,2 @@
 mode=selective:visuals
-0.6.45 — 81 brasões vetoriais individuais para técnicas, mates e aberturas; testes de unicidade e galeria.
+0.6.45 — revalidar após Action 98: reduzir navegação repetitiva no teste de medalhas, preservar verificações de unicidade e detalhes das três categorias.
