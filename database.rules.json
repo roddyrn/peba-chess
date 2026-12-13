@@ -209,7 +209,7 @@
         ".read": "auth != null && auth.uid === $uid",
         "$medal": {
           ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.val() === true",
-          ".validate": "$medal.matches(/^(checkmate|backrank|smothered|arabian|kingqueen|kingrook|doublecheck|discovered|promotion|underpromotion|castle|enpassant|firstwin|strategist|royaloffer|comeback)$/) && newData.val() === true"
+          ".validate": "$medal.matches(/^(checkmate|backrank|smothered|arabian|kingqueen|kingrook|doublecheck|discovered|promotion|underpromotion|castle|enpassant|firstwin|strategist|royaloffer|comeback|guardian|archivist|blindmaster|resilience|triplecrown|invincible)$/) && newData.val() === true"
         }
       }
     },
