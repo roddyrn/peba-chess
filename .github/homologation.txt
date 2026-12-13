@@ -1,2 +1,2 @@
-mode=full
-0.6.40 — correção da recuperação offline identificada na Action 90; homologação integral novamente.
+mode=selective:navigation
+0.6.40 — regressão WebRTC: abertura do canal, handshake bilateral e navegação com movimento reduzido nos testes offline.
