@@ -1,3 +1,4 @@
+import {expansion} from './achievement-expansion.js';
 import {medals} from './achievements.js';
 import {medalSVG} from './medal-art.js';
 import {pieceSVG} from './pieces.js';
@@ -26,13 +27,13 @@ resilience:['p','k','#854737','Encerre três partidas consecutivas com derrota. 
 triplecrown:['q','r','#98742b','Vença três partidas consecutivas.','Win three consecutive games.','Gana tres partidas consecutivas.'],
 invincible:['k','q','#822e4a','Vença dez partidas consecutivas.','Win ten consecutive games.','Gana diez partidas consecutivas.']
 };
-export function achievementPresentation(id,lang='pt'){if(!Object.hasOwn(art,id))return null;const [piece,companion,color,...descriptions]=art[id],i=Math.max(0,['pt','en','es'].indexOf(lang));return {id,piece,companion,color,title:medals[id][i],description:descriptions[i],label:['Conquista desbloqueada','Achievement unlocked','Logro desbloqueado'][i]};}
+export function achievementPresentation(id,lang='pt'){const extra=expansion[id];if(!Object.hasOwn(art,id)&&!extra)return null;const [piece,companion,color,...descriptions]=extra?[extra.piece,extra.companion,extra.color,...extra.descriptions]:art[id],i=Math.max(0,['pt','en','es'].indexOf(lang));return {id,piece,companion,color,title:medals[id][i],description:descriptions[i],label:['Conquista desbloqueada','Achievement unlocked','Logro desbloqueado'][i]};}
 let serial=0,timer;
 export function showAchievementCards(dialog,ids,{language='pt',sound=()=>{}}={}){
  const items=[...new Set(ids)].map(id=>achievementPresentation(id,language)).filter(Boolean);if(!items.length)return;
  const layer=dialog.querySelector('#achievementToastLayer');if(!layer)return;
- clearTimeout(timer);layer.replaceChildren();layer.hidden=false;
- for(const item of items){const card=document.createElement('article');card.className='achievement-toast';card.dataset.medal=item.id;card.dataset.noTranslate='true';card.style.setProperty('--portrait-color',item.color);const portrait=document.createElement('div');portrait.className='achievement-portrait';portrait.setAttribute('aria-hidden','true');const n=++serial;portrait.innerHTML='<div class="achievement-companion">'+pieceSVG(item.companion,'b','metal','achievement-secondary-'+n)+'</div><div class="achievement-piece">'+pieceSVG(item.piece,'w','metal','achievement-primary-'+n)+'</div><div class="achievement-badge">'+medalSVG(item.id)+'</div>';const body=document.createElement('div');body.className='achievement-copy';const label=document.createElement('small');label.textContent=item.label;const title=document.createElement('strong');title.textContent=item.title;const desc=document.createElement('p');desc.textContent=item.description;body.append(label,title,desc);card.append(portrait,body);layer.append(card);}
+ clearTimeout(timer);if(layer.hidden)layer.replaceChildren();layer.hidden=false;const visible=new Set([...layer.children].map(c=>c.dataset.medal));
+ for(const item of items){if(visible.has(item.id))continue;const card=document.createElement('article');card.className='achievement-toast';card.dataset.medal=item.id;card.dataset.noTranslate='true';card.style.setProperty('--portrait-color',item.color);const portrait=document.createElement('div');portrait.className='achievement-portrait';portrait.setAttribute('aria-hidden','true');const n=++serial;portrait.innerHTML='<div class="achievement-companion">'+pieceSVG(item.companion,'b','metal','achievement-secondary-'+n)+'</div><div class="achievement-piece">'+pieceSVG(item.piece,'w','metal','achievement-primary-'+n)+'</div><div class="achievement-badge">'+medalSVG(item.id)+'</div>';const body=document.createElement('div');body.className='achievement-copy';const label=document.createElement('small');label.textContent=item.label;const title=document.createElement('strong');title.textContent=item.title;const desc=document.createElement('p');desc.textContent=item.description;body.append(label,title,desc);card.append(portrait,body);layer.append(card);}
  try{layer.showPopover?.();}catch{}sound();timer=setTimeout(()=>clearAchievementCards(dialog),14000);
 }
 export function clearAchievementCards(dialog){clearTimeout(timer);const layer=dialog.querySelector('#achievementToastLayer');if(layer){try{layer.hidePopover?.();}catch{}layer.hidden=true;layer.replaceChildren();}}
