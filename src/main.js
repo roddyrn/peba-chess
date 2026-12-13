@@ -246,7 +246,7 @@ $('tacticPrev').onclick=()=>{if(tacticStep>0){tacticStep--;drawTactic();}};$('ta
 window.addEventListener('resize',()=>{if(tacticActive)paintTactic2d();});
 
 initLanguage();installPwaAssistant();installOfflineAssets(__PEBA_VERSION__);installOfflinePairing({profile:offlineProfile,saved:loadOfflineSaved,prepare:prepareOffline,start:startOffline,state:offlineState,message:offlineMessage});paintPieceThemeGallery();paintMedals();document.addEventListener('peba-language',()=>{paintPieceThemeGallery();paintMedals();if(!$('play').hidden){paintAcademy();paintPlayerLabels();paintSelection();syncOpenings(mode==='computer'&&$('coach').checked&&!game.isGameOver());}});
-$('profileAchievements').onclick=$('openAchievements').onclick=async()=>{try{if(configured)net??=await connect();}catch{}paintMedals();$('achievementsDialog').showModal();void syncMedals();};$('closeAchievements').onclick=()=>$('achievementsDialog').close();
+$('profileAchievements').onclick=$('openAchievements').onclick=()=>{paintMedals();$('achievementsDialog').showModal();if(configured)void connect().then(client=>{net??=client;void syncMedals();}).catch(()=>{});};$('closeAchievements').onclick=()=>$('achievementsDialog').close();
 
 function refreshAudioSettings(){royalAudio.configure({music:$('music').checked,effects:$('sound').checked,musicVolume:Number($('musicVolume').value),effectsVolume:Number($('effectsVolume').value),effectTheme:$('soundTheme').value});$('toggleHomeMusic').setAttribute('aria-pressed',String($('music').checked));updateMusicIcon();}
 for(const id of ['music','sound','musicVolume','effectsVolume','soundTheme'])$(id).addEventListener('change',refreshAudioSettings);
