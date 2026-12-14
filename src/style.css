@@ -159,3 +159,5 @@ main:has(#home:not([hidden])){min-height:100dvh;display:flex;flex-direction:colu
 #achievementToastLayer:popover-open,#achievementToastLayer:not([hidden]){width:min(390px,calc(100vw - 24px));grid-template-columns:1fr;max-height:none;overflow:visible;pointer-events:none}#achievementToastLayer *{pointer-events:none}
 
 #homeCinema .home-poster:after{background-image:url('./icon.svg');background-image:var(--home-icon,url('/peba-chess/icon.svg'))}#homeCinema:not([data-ready=true]) .home-poster{animation:homeFallbackDrift 8s ease-in-out infinite alternate}@keyframes homeFallbackDrift{from{transform:scale(1)}to{transform:scale(1.045)}}@media(prefers-reduced-motion:reduce){#homeCinema .home-poster{animation:none!important}}
+
+#pgnReplayPanel{margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px}.pgn-replay-head{display:flex;justify-content:space-between;gap:8px;color:var(--gold);font-size:13px}.pgn-replay-controls{display:grid;grid-template-columns:40px 1fr 40px 1fr;gap:5px}.pgn-replay-controls button{min-height:40px;padding:5px;font-size:12px}
