@@ -1,2 +1,2 @@
-mode=selective:achievements
-0.6.50 — fichas didáticas, requisitos concretos e reconstrução dos lances decisivos.
+mode=selective:pgn
+0.6.53 — destaque de origem e destino, setas e descrição dos lances, metadados PGN e nomes ausentes na ficha Cronista Real.

@@ -10,7 +10,7 @@ on:
       suite:
         description: 'Grupo de testes para modalidade seletiva'
         type: choice
-        options: [navigation, engine, visuals, achievements]
+        options: [navigation, engine, visuals, achievements, pgn]
         default: navigation
   push:
     branches: [teste]
@@ -48,10 +48,11 @@ jobs:
               mode=selective:engine) mode=selective; suite=engine ;;
               mode=selective:visuals) mode=selective; suite=visuals ;;
               mode=selective:achievements) mode=selective; suite=achievements ;;
+              mode=selective:pgn) mode=selective; suite=pgn ;;
             esac
           fi
           case "$mode" in quick|selective|full) ;; *) exit 1 ;; esac
-          case "$suite" in navigation|engine|visuals|achievements) ;; *) exit 1 ;; esac
+          case "$suite" in navigation|engine|visuals|achievements|pgn) ;; *) exit 1 ;; esac
           version="$(tr -d '[:space:]' < VERSION)"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -127,6 +128,7 @@ jobs:
             engine) npx firebase emulators:exec --only auth,database --project demo-peba-chess "npx playwright test e2e/stockfish.spec.js" ;;
             visuals) npx firebase emulators:exec --only auth,database --project demo-peba-chess "npx playwright test e2e/navigation.spec.js --grep 'royal home|theme|music|visual|cinematic|selection'" ;;
             achievements) npx firebase emulators:exec --only auth,database --project demo-peba-chess "npx playwright test e2e/navigation.spec.js --grep 'achievement|medal|multiplayer|online.*room|public.*room'" ;;
+            pgn) npx firebase emulators:exec --only auth,database --project demo-peba-chess "npx playwright test e2e/navigation.spec.js --grep 'PGN'" ;;
             *) exit 1 ;;
           esac
       - uses: actions/upload-artifact@v4
