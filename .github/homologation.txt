@@ -1,2 +1,2 @@
 mode=selective:pgn
-0.6.52 — revalidar Action 107: identificação antecipada da conta, espera limitada e testes PGN com margem de inicialização.
+0.6.53 — destaque de origem e destino, setas e descrição dos lances, metadados PGN e nomes ausentes na ficha Cronista Real.
