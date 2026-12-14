@@ -1,2 +1,2 @@
-mode=selective:navigation
-0.6.51 — seletor PGN sem filtro de extensão/MIME, validação local do conteúdo e testes de importação.
+mode=selective:pgn
+0.6.51 — revalidar importação PGN e persistência da medalha; timeout WebRTC da Action 105 permanece pendente.
