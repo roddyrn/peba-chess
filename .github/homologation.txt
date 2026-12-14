@@ -1,2 +1,2 @@
 mode=selective:pgn
-0.6.51 — revalidar importação PGN e persistência da medalha; timeout WebRTC da Action 105 permanece pendente.
+0.6.52 — reprodução de partidas concluídas, limpeza do importador e identificação de conta antes da conquista.
